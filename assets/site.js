@@ -35,3 +35,7 @@ document.addEventListener('keydown',event=>{const typing=['INPUT','TEXTAREA','SE
 if(refSearch&&location.hash==='#ref-search')focusReferenceSearch();
 
 const searchParam=new URLSearchParams(location.search).get('q');if(refSearch&&searchParam){refSearch.value=searchParam;filterRefs();}
+
+/* Roteiro: um link para a etapa também abre a etapa. */
+function openStage(){const stage=location.hash.startsWith('#etapa-')&&document.getElementById(location.hash.slice(1));if(stage){stage.open=true;stage.scrollIntoView();}}
+addEventListener('hashchange',openStage);openStage();

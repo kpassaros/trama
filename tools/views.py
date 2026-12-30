@@ -17,6 +17,7 @@ ICONS={
 'code':'<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/>',
 'data':'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
 'close':'<path d="m6 6 12 12M6 18 18 6"/>',
+'chevron':'<path d="m6 9 6 6 6-6"/>',
 'check':'<path d="m4 12 5 5L20 6"/>'}
 def svg(key,cls=''):
     return f'<svg class="ui-icon {cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[key]}</svg>'
@@ -50,7 +51,6 @@ def roadmap_body(roadmap,tracks,lessons):
     byid={l['id']:l for l in lessons}; names={t['id']:t['name'] for t in tracks}
     total=sum(l['minutes'] for l in lessons); stages=roadmap['stages']; final=roadmap['final']
     files=''.join(f'<li><a href="dados/{f}" download>{E(label)}</a><span>{E(note)}</span></li>' for f,label,note in DATA_FILES)
-    index=''.join(f'<li><a href="#etapa-{E(s["id"])}">{E(s["name"])}</a></li>' for s in stages)
     parts=[]
     for i,s in enumerate(stages,1):
         groups=[]
@@ -58,12 +58,14 @@ def roadmap_body(roadmap,tracks,lessons):
             l=byid[lid]
             if not groups or groups[-1][0]!=l['track']: groups.append((l['track'],[]))
             groups[-1][1].append(l)
-        cols=''.join(f'<div class="roadmap-track"><h3><a href="trilhas/{t}/index.html">{E(names[t])}</a></h3><ol>'+''.join(f'<li><a href="trilhas/{t}/{l["id"]}.html">{E(l["title"])}</a><span>{l["minutes"]} min</span></li>' for l in ls)+'</ol></div>' for t,ls in groups)
+        rows=''.join(f'<div class="roadmap-track"><h3><a href="trilhas/{t}/index.html">{E(names[t])}</a></h3><ol>'+''.join(f'<li><a href="trilhas/{t}/{l["id"]}.html"><span>{E(l["title"])}</span><small>{l["minutes"]} min</small></a></li>' for l in ls)+'</ol></div>' for t,ls in groups)
         minutes=sum(byid[x]['minutes'] for x in s['lessons'])
+        tools=', '.join(E(names[t]) for t,_ in groups)
         criteria=''.join(f'<li>{E(x)}</li>' for x in s['criteria'])
-        parts.append(f'<section class="roadmap-stage" id="etapa-{E(s["id"])}"><div class="roadmap-stage-head"><span class="eyebrow">ETAPA {i} · {lesson_count(len(s["lessons"]))} · {duration(minutes)} de leitura</span><h2>{E(s["name"])}</h2><p>{E(s["why"])}</p></div><div class="roadmap-tracks">{cols}</div><div class="roadmap-project glass"><h3>Projeto da etapa</h3><p>{E(s["project"])}</p><strong>Está pronto quando</strong><ul>{criteria}</ul><details class="review-item"><summary>Conferir o resultado</summary><p>{E(s["answer"])}</p></details></div></section>')
+        parts.append(f'''<li class="roadmap-stage"><details id="etapa-{E(s["id"])}"{" open" if i==1 else ""}><summary><span class="roadmap-node" aria-hidden="true">{i}</span><span class="roadmap-name"><h2><span class="sr-only">Etapa {i}: </span>{E(s["name"])}</h2><span>{tools}</span></span><span class="roadmap-size"><span>{lesson_count(len(s["lessons"]))}</span> <span>{duration(minutes)}</span></span>{svg('chevron')}</summary><div class="roadmap-open"><p class="roadmap-why">{E(s["why"])}</p><div class="roadmap-lessons">{rows}</div><aside class="roadmap-project" aria-label="Projeto da etapa {i}"><h3>Projeto da etapa</h3><p>{E(s["project"])}</p><h4>Está pronto quando</h4><ul>{criteria}</ul><details class="roadmap-answer"><summary>Conferir o resultado</summary><p>{E(s["answer"])}</p></details></aside></div></details></li>''')
     deliver=''.join(f'<li>{E(x)}</li>' for x in final['deliverables'])
-    return f'''<section class="track-hero"><span class="eyebrow">{len(stages)} ETAPAS · {lesson_count(len(lessons))} · {duration(total)} de leitura</span><h1>{E(roadmap['title'])}</h1><p class="lead">Todas as trilhas em uma ordem que faz sentido, com um projeto por etapa e resultados para você conferir. O tempo de prática é seu e costuma ser maior que o de leitura.</p><div class="hero-actions"><a class="button primary" href="#etapa-{E(stages[0]['id'])}">Começar pela etapa 1 {svg('arrow')}</a><a class="button secondary" href="#dados">Baixar os dados de prática</a></div></section><nav class="roadmap-index" aria-label="Etapas do roteiro"><ol>{index}<li><a href="#projeto-final">{E(final['name'])}</a></li></ol></nav><section class="roadmap-data" id="dados"><h2>Os mesmos dados do começo ao fim</h2><p>Uma loja fictícia com problemas de propósito. Como a base não muda, você compara o resultado de uma ferramenta com o de outra.</p><ul class="roadmap-files">{files}</ul></section>{''.join(parts)}<section class="roadmap-stage" id="projeto-final"><div class="roadmap-stage-head"><span class="eyebrow">PARA FECHAR</span><h2>{E(final['name'])}</h2><p>{E(final['description'])}</p></div><div class="roadmap-project glass"><h3>O que entregar</h3><ul>{deliver}</ul></div></section>'''
+    first=byid[stages[0]['lessons'][0]]
+    return f'''<section class="roadmap-hero"><div><h1>{E(roadmap['title'])}</h1><p class="lead">Todas as trilhas em uma ordem que faz sentido, com um projeto por etapa e resultados para você conferir.</p><p class="roadmap-total">São {len(stages)} etapas, {lesson_count(len(lessons))} e {duration(total)} de leitura. A prática costuma levar mais tempo.</p><div class="hero-actions"><a class="button primary" href="trilhas/{first['track']}/{first['id']}.html">Abrir a primeira aula {svg('arrow')}</a></div></div><section class="roadmap-data" id="dados" aria-labelledby="dados-titulo"><h2 id="dados-titulo">Dados de prática</h2><p>Uma loja fictícia, com erros de propósito. A mesma base serve para todas as etapas.</p><ul>{files}</ul></section></section><ol class="roadmap-path">{''.join(parts)}<li class="roadmap-stage roadmap-final" id="projeto-final"><span class="roadmap-node" aria-hidden="true">{svg('check')}</span><div><h2>{E(final['name'])}</h2><p>{E(final['description'])}</p><h3>O que entregar</h3><ul>{deliver}</ul></div></li></ol>'''
 
 def render_site(cfg,tracks,lessons,refs,out,roadmap=None):
     bytrack={t['id']:[l for l in lessons if l['track']==t['id']] for t in tracks}
