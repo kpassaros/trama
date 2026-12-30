@@ -1,0 +1,71 @@
+{
+  "id": "dbx-005",
+  "track": "databricks",
+  "title": "Laboratório 1: do arquivo à tabela com read_files e CTAS",
+  "level": "Primeiros usos",
+  "minutes": 14,
+  "objective": "Colocar um CSV em um volume, inspecioná-lo e criar uma tabela com tipos definidos por você.",
+  "intro": "O primeiro trabalho real em um lakehouse é transformar um arquivo solto em uma tabela que outras pessoas possam consultar. Esta aula acompanha os laboratórios do curso oficial Get Started with Data Engineering on Databricks, com os dados de prática da Trama.",
+  "prerequisites": "Aulas 1 a 3 desta trilha, SELECT básico e um ambiente de estudo.",
+  "sections": [
+    {
+      "heading": "Prepare um ambiente de estudo",
+      "paragraphs": [
+        "O Databricks Free Edition serve para este laboratório. Ele usa só computação serverless, limita o SQL warehouse ao tamanho 2X-Small, permite até 5 tarefas de job ao mesmo tempo e não pode ser usado comercialmente. Se a cota acabar, a computação para até o limite ser renovado, mas os dados ficam guardados.",
+        "Os exemplos usam o catálogo `estudos` e o schema `trama`. Troque pelos nomes que você pode usar. Criar catálogo exige permissão; se não tiver, use um catálogo existente e crie apenas o schema."
+      ],
+      "code": "CREATE SCHEMA IF NOT EXISTS estudos.trama;\nUSE CATALOG estudos;\nUSE SCHEMA trama;\nCREATE VOLUME IF NOT EXISTS arquivos;\n\nSELECT current_catalog(), current_schema();"
+    },
+    {
+      "heading": "Volume guarda arquivo, tabela guarda dado",
+      "paragraphs": [
+        "O caminho no Unity Catalog é sempre catálogo → schema → objeto. Um volume guarda arquivos como chegaram; uma tabela guarda linhas e colunas com histórico. Baixe clientes.csv no roteiro da Trama e envie para o volume pelo Catalog Explorer."
+      ]
+    },
+    {
+      "heading": "Olhe antes de criar",
+      "paragraphs": [
+        "`read_files` lê o arquivo sem criar tabela. Por padrão, ele inclui uma coluna para dados que não couberam no esquema, em geral chamada `_rescued_data`. Se ela tiver algum valor, investigue antes de seguir: alguma linha não tem o formato esperado."
+      ],
+      "code": "LIST '/Volumes/estudos/trama/arquivos/';\n\nSELECT *\nFROM read_files(\n  '/Volumes/estudos/trama/arquivos/clientes.csv',\n  format => 'csv',\n  header => true\n);"
+    },
+    {
+      "heading": "Crie a tabela declarando o que importa",
+      "paragraphs": [
+        "CREATE TABLE AS SELECT, ou CTAS, lê e grava em um passo. Liste as colunas em vez de usar `*` e fixe os tipos importantes com `schemaHints`. A tabela nasce em formato Delta.",
+        "A tela de upload faz algo parecido sem código e é boa para uma consulta rápida. Para um processo que vai se repetir, prefira o CTAS, que pode ser revisado e guardado no Git."
+      ],
+      "code": "CREATE OR REPLACE TABLE clientes AS\nSELECT customer_id, name, city, segment\nFROM read_files(\n  '/Volumes/estudos/trama/arquivos/clientes.csv',\n  format => 'csv',\n  header => true,\n  schemaHints => 'customer_id STRING'\n);\n\nSELECT COUNT(*) AS linhas,\n       COUNT(DISTINCT customer_id) AS chaves\nFROM clientes;\n-- esperado: 5 e 5"
+    }
+  ],
+  "exercise": "Crie a tabela clientes a partir do CSV. Critérios de aceite: 5 linhas, 5 chaves distintas e nenhuma coluna de dados resgatados na tabela final. Encontre a tabela no Catalog Explorer e anote quem é o dono. Depois repita pela tela de upload, com outro nome, e escreva qual das duas formas você usaria toda semana e por quê.",
+  "pitfalls": [
+    "Usar SELECT * e levar a coluna de dados resgatados para a tabela final.",
+    "Confiar no tipo inferido para códigos e CEPs que começam com zero.",
+    "Rodar um laboratório em um catálogo de produção."
+  ],
+  "review": [
+    {
+      "question": "Qual é a diferença entre volume e tabela?",
+      "answer": "O volume guarda arquivos; a tabela guarda dados estruturados, consultáveis e com histórico."
+    },
+    {
+      "question": "Para que serve schemaHints?",
+      "answer": "Para fixar o tipo de algumas colunas e deixar o restante ser inferido."
+    }
+  ],
+  "references": [
+    {
+      "label": "Databricks — read_files",
+      "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files"
+    },
+    {
+      "label": "Databricks — limites do Free Edition",
+      "url": "https://docs.databricks.com/aws/en/getting-started/free-edition-limitations"
+    },
+    {
+      "label": "Databricks — Unity Catalog",
+      "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/"
+    }
+  ]
+}

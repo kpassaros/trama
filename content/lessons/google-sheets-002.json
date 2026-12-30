@@ -1,0 +1,70 @@
+{
+  "id": "google-sheets-002",
+  "track": "google-sheets",
+  "title": "Cruzar abas e arquivos: busca, IMPORTRANGE e conferência",
+  "level": "Aplicação intermediária",
+  "minutes": 12,
+  "objective": "Trazer dados de outra aba ou arquivo e identificar chaves ausentes e duplicadas.",
+  "intro": "Quase toda planilha de trabalho cruza duas listas. O risco não está na fórmula, e sim na chave: se ela falta ou se repete, o total muda sem aviso.",
+  "prerequisites": "Dados tipados, cabeçalhos e QUERY.",
+  "sections": [
+    {
+      "heading": "Confira a chave primeiro",
+      "paragraphs": [
+        "Em uma aba clientes, a coluna customer_id deve ter um valor por linha. Conte as repetições antes de buscar. Os exemplos usam ponto e vírgula, comum em planilhas configuradas para o Brasil."
+      ],
+      "code": "=CONT.SE(clientes!A:A; A2)\n\n0 → chave ausente\n1 → pode buscar\n2 ou mais → resolva a duplicidade antes"
+    },
+    {
+      "heading": "Busque e mostre a ausência",
+      "paragraphs": [
+        "`PROCV` com o último argumento FALSO exige correspondência exata. Troque só o erro de não encontrado por um texto claro. Se você esconder qualquer erro, uma fórmula quebrada vai parecer um cliente sem cadastro."
+      ],
+      "code": "=SENÃODISP(PROCV(B2; clientes!A:D; 3; FALSO); \"Sem cadastro\")"
+    },
+    {
+      "heading": "Traga dados de outro arquivo",
+      "paragraphs": [
+        "`IMPORTRANGE` recebe o endereço da planilha e o intervalo. Na primeira vez aparece `#REF!` pedindo para permitir o acesso. Depois disso, qualquer editor da planilha de destino consegue puxar dados daquela origem.",
+        "Cada chamada traz no máximo 10 MB, e a atualização pode demorar. Importe um resumo em vez da base inteira e evite uma corrente em que um arquivo importa de outro que importa de um terceiro."
+      ],
+      "code": "=IMPORTRANGE(\"URL_DA_PLANILHA\"; \"resumo!A1:C20\")"
+    },
+    {
+      "heading": "Feche a conta",
+      "paragraphs": [
+        "Compare três números: linhas na origem, linhas encontradas e linhas sem correspondência. A soma das duas últimas precisa ser igual à primeira. Nos dados de prática, com os 11 pedidos únicos, são 10 encontrados e 1 sem cadastro."
+      ]
+    }
+  ],
+  "exercise": "Importe pedidos.csv e clientes.csv em abas separadas, retire a linha repetida do pedido 109 e traga a cidade de cada pedido. Critérios de aceite: 10 pedidos com cidade, 1 Sem cadastro, e receita paga de 1.100,00 em Curitiba, 480,00 em Recife e 90,00 sem cadastro.",
+  "pitfalls": [
+    "Usar PROCV sem pedir correspondência exata.",
+    "Esconder todos os erros com SEERRO.",
+    "Dar edição na planilha de destino sem lembrar que ela alcança a origem."
+  ],
+  "review": [
+    {
+      "question": "O que significa o #REF! na primeira vez que se usa IMPORTRANGE?",
+      "answer": "Que é preciso permitir o acesso entre as duas planilhas."
+    },
+    {
+      "question": "Por que contar a chave antes de buscar?",
+      "answer": "Porque chaves ausentes ou repetidas levam a resultados errados sem mensagem de erro."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — IMPORTRANGE",
+      "url": "https://support.google.com/docs/answer/3093340?hl=pt-BR"
+    },
+    {
+      "label": "Google — PROCV",
+      "url": "https://support.google.com/docs/answer/3093318?hl=pt-BR"
+    },
+    {
+      "label": "Google — lista de funções",
+      "url": "https://support.google.com/docs/table/25273?hl=pt-BR"
+    }
+  ]
+}

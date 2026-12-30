@@ -1,0 +1,71 @@
+{
+  "id": "dbx-006",
+  "track": "databricks",
+  "title": "Laboratório 2: alterar dados, ler o histórico e desfazer um erro",
+  "level": "Primeiros usos",
+  "minutes": 14,
+  "objective": "Usar INSERT, UPDATE e DELETE, consultar uma versão anterior e restaurar a tabela com segurança.",
+  "intro": "Toda escrita em uma tabela Delta cria uma versão. Isso permite responder o que mudou, quando e por quem, e voltar atrás depois de um erro, dentro de um prazo. Esta aula acompanha os laboratórios do curso oficial Get Started with Data Engineering on Databricks, com os dados de prática da Trama.",
+  "prerequisites": "Laboratório 1 concluído, com a tabela clientes criada.",
+  "sections": [
+    {
+      "heading": "Faça três alterações",
+      "paragraphs": [
+        "Cada comando abaixo é atômico: acontece por inteiro ou não acontece. Antes de um UPDATE ou DELETE, rode um SELECT com o mesmo WHERE e confira quantas linhas serão afetadas."
+      ],
+      "code": "INSERT INTO clientes (customer_id, name, city, segment)\nVALUES ('C06', 'Fábio Torres', 'Natal', 'Varejo');\n\nUPDATE clientes\nSET segment = 'Atacado'\nWHERE customer_id = 'C06';\n\nDELETE FROM clientes\nWHERE customer_id = 'C04';\n\nSELECT COUNT(*) FROM clientes;\n-- esperado: 5 (eram 5, entrou 1, saiu 1)"
+    },
+    {
+      "heading": "Leia o histórico",
+      "paragraphs": [
+        "`DESCRIBE HISTORY` mostra versão, horário, operação e autor. A criação é a versão 0 e cada escrita soma uma. A plataforma pode incluir versões próprias, como OPTIMIZE, então leia o número no histórico em vez de contar de cabeça."
+      ],
+      "code": "DESCRIBE HISTORY clientes;"
+    },
+    {
+      "heading": "Compare com o passado",
+      "paragraphs": [
+        "Com `VERSION AS OF` você lê a tabela como ela era, sem alterar a atual. Comparar contagens entre versões ajuda a descobrir qual operação causou uma diferença. Se você rodou o CTAS mais de uma vez, a versão 0 ainda mostra a primeira criação."
+      ],
+      "code": "SELECT 'atual' AS versao, COUNT(*) AS linhas FROM clientes\nUNION ALL\nSELECT 'depois do INSERT', COUNT(*) FROM clientes VERSION AS OF 1;\n-- esperado: 5 e 6 (confira o número da versão no histórico)\n\n-- quem existia e não existe mais?\nSELECT customer_id FROM clientes VERSION AS OF 1\nEXCEPT\nSELECT customer_id FROM clientes;\n-- esperado: C04"
+    },
+    {
+      "heading": "Restaure e respeite o prazo",
+      "paragraphs": [
+        "`RESTORE` cria uma nova versão com o conteúdo antigo, sem apagar o histórico. Ele pede permissão de modificação. Se houver um processo de streaming lendo a tabela, avalie antes: a restauração pode fazê-lo reprocessar dados.",
+        "Aqui está um detalhe que muitos materiais simplificam. O registro do histórico fica 30 dias por padrão, mas os arquivos de dados antigos podem ser removidos por VACUUM depois de 7 dias. A documentação recomenda contar só com os últimos 7 dias para viagem no tempo, a menos que você aumente as duas retenções. Histórico não é backup."
+      ],
+      "code": "RESTORE TABLE clientes TO VERSION AS OF 0;\n\nSELECT COUNT(*) FROM clientes;\n-- esperado: 5, com C04 de volta e sem C06"
+    }
+  ],
+  "exercise": "Simule um acidente: rode um UPDATE sem WHERE que troque a cidade de todos os clientes. Use o histórico para achar a versão anterior, mostre a diferença com uma consulta e restaure. Critério de aceite: as cidades voltam ao original e o histórico mostra a operação RESTORE.",
+  "pitfalls": [
+    "Rodar UPDATE ou DELETE sem testar o WHERE em um SELECT.",
+    "Contar com 30 dias de viagem no tempo quando os arquivos podem sumir em 7.",
+    "Tratar o histórico da tabela como backup."
+  ],
+  "review": [
+    {
+      "question": "RESTORE apaga as versões mais novas?",
+      "answer": "Não. Ele grava uma nova versão com o conteúdo da versão escolhida."
+    },
+    {
+      "question": "Por que não contar com 30 dias de viagem no tempo por padrão?",
+      "answer": "Porque os arquivos de dados antigos podem ser removidos após 7 dias, mesmo que o registro do histórico ainda exista."
+    }
+  ],
+  "references": [
+    {
+      "label": "Databricks — histórico de tabelas",
+      "url": "https://docs.databricks.com/aws/en/tables/history"
+    },
+    {
+      "label": "Databricks — VACUUM",
+      "url": "https://docs.databricks.com/aws/en/delta/vacuum"
+    },
+    {
+      "label": "Databricks — Delta Lake",
+      "url": "https://docs.databricks.com/aws/en/delta/"
+    }
+  ]
+}

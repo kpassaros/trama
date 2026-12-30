@@ -10,7 +10,7 @@ O conteúdo está separado da interface. Não é necessário editar HTML, CSS ou
 4. Escreva seções (`heading`, `paragraphs` e `code` opcional), prática opcional (`exercise` pode ser omitido), armadilhas, revisão e fontes oficiais.
 5. Rode `python tools/build.py` ou, no Windows, `py -3.12 tools/build.py`.
 
-O nome do arquivo deve coincidir com o ID. A ordem atual das aulas vem da ordenação dos nomes dos arquivos; use números com zeros à esquerda. Não renomeie IDs de aulas publicadas sem cuidar de links existentes.
+Inclua também o ID da aula em uma etapa de `content/roadmap.json`: o build falha se alguma aula ficar fora do roteiro ou aparecer duas vezes. O nome do arquivo deve coincidir com o ID. A ordem atual das aulas vem da ordenação dos nomes dos arquivos; use números com zeros à esquerda. Não renomeie IDs de aulas publicadas sem cuidar de links existentes.
 
 ## 2. Acrescentar uma nova trilha
 
@@ -34,7 +34,11 @@ Use `petrol` ou `iris` para manter a identidade visual. Inclua ao menos uma aula
 
 Em `content/reference.json`, copie um item e dê um ID único. Campos: `id`, `tool`, `category`, `name`, `description`, `code`, `dialect` , `use` (quando usar), `result` (saída esperada), `steps` (array de passos), `pitfall` (cuidado) e `source` (`label` e `url` HTTPS). Conceitos sem código executável devem indicar claramente que são diagramas ou modelos mentais, não comandos.
 
-## 4. Revisar e publicar
+## 4. Roteiro e dados de prática
+
+`content/roadmap.json` define as etapas: `lessons` (ordem das aulas), `project`, `criteria` e `answer`. Os CSVs ficam em `content/data/` e são publicados em `dados/`. Se mudar um valor nos CSVs ou um resultado prometido em uma aula, atualize também `tools/qa_dados.py`, que recalcula os números em SQLite.
+
+## 5. Revisar e publicar
 
 O build recria `public/`: nunca edite somente o HTML gerado, porque será sobrescrito. Abra `public/index.html` ou use o servidor local, confira o card da trilha, ordem de aulas, revisão, código e links. A inclusão gera catálogo, busca, contagens, páginas e links entre aulas automaticamente.
 

@@ -1,0 +1,68 @@
+{
+  "id": "looker-studio-002",
+  "track": "looker-studio",
+  "title": "Campos calculados e combinação de dados com o total certo",
+  "level": "Primeiros usos",
+  "minutes": 12,
+  "objective": "Criar uma razão com a agregação correta e combinar duas fontes sem multiplicar linhas.",
+  "intro": "Um gráfico bonito com a agregação errada é difícil de perceber. Esta aula mostra os dois erros mais comuns: tirar a média de percentuais e combinar tabelas com granularidades diferentes.",
+  "prerequisites": "Conector, fonte de dados, dimensões e métricas.",
+  "sections": [
+    {
+      "heading": "O nome mudou de novo",
+      "paragraphs": [
+        "O Looker Studio voltou a se chamar Data Studio, e a documentação atual usa esse nome. Tutoriais e telas antigas podem mostrar o outro. Ele continua sendo um produto diferente do Looker, que usa LookML."
+      ]
+    },
+    {
+      "heading": "Agregue antes de dividir",
+      "paragraphs": [
+        "Uma razão precisa da soma de cima e da soma de baixo, separadas. Escreva a agregação dentro da fórmula. Assim o total é recalculado, e não vira a média das linhas."
+      ],
+      "code": "-- ticket médio\nSUM(receita) / SUM(pedidos)\n\n-- Curitiba: 1100 / 3 = 366,67\n-- Recife:    480 / 3 = 160,00\n-- Total das duas: 1580 / 6 = 263,33"
+    },
+    {
+      "heading": "Onde criar o campo",
+      "paragraphs": [
+        "Um campo criado na fonte de dados fica disponível em todos os relatórios que usam essa fonte. Um campo criado no gráfico existe só ali, mas funciona sobre dados combinados. Definições oficiais ficam na fonte; experimentos ficam no gráfico."
+      ]
+    },
+    {
+      "heading": "Combine com a mesma granularidade",
+      "paragraphs": [
+        "Uma combinação junta até cinco tabelas por inner, left, right, full outer ou cross join, sempre comparando campos por igualdade. Antes de juntar, a ferramenta agrupa cada tabela pelas dimensões escolhidas nela.",
+        "Escolha as dimensões de modo que cada tabela tenha uma linha por chave. Se uma delas tiver várias linhas por chave, o valor da outra se repete. Linhas idênticas também podem ser agrupadas em uma só, então inclua um identificador quando cada registro importar."
+      ]
+    }
+  ],
+  "exercise": "Monte um relatório com receita e pedidos por cidade a partir dos dados de prática. Critérios de aceite: ticket médio de 366,67 em Curitiba, 160,00 em Recife e 263,33 no total das duas. Agora crie a versão errada, com a média simples dos dois valores: ela também dá 263,33, porque as duas cidades têm 3 pedidos. Inclua o grupo sem cadastro, com 1 pedido de 90,00, e a diferença aparece: 238,57 na conta certa e 205,56 na média simples.",
+  "pitfalls": [
+    "Usar a média de uma coluna de percentuais como total.",
+    "Combinar pedidos com itens sem agrupar os itens antes.",
+    "Conferir uma fórmula com um caso em que a versão errada também acerta."
+  ],
+  "review": [
+    {
+      "question": "Por que escrever SUM(a) / SUM(b) em vez de a / b?",
+      "answer": "Para que o total seja calculado a partir das somas, e não da soma ou média das razões de cada linha."
+    },
+    {
+      "question": "O que acontece com cada tabela antes da combinação?",
+      "answer": "Ela é agrupada e agregada pelas dimensões escolhidas."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Cloud — campos calculados",
+      "url": "https://docs.cloud.google.com/data-studio/about-calculated-fields"
+    },
+    {
+      "label": "Google Cloud — como funcionam as combinações",
+      "url": "https://docs.cloud.google.com/data-studio/how-blends-work"
+    },
+    {
+      "label": "Google Cloud — agregação",
+      "url": "https://docs.cloud.google.com/data-studio/aggregation-article"
+    }
+  ]
+}

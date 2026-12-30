@@ -1,0 +1,81 @@
+{
+  "id": "looker-003",
+  "track": "looker",
+  "title": "Testes de dados e controle de acesso no modelo",
+  "level": "Aplicação intermediária",
+  "minutes": 12,
+  "objective": "Escrever um teste que protege uma métrica e limitar linhas por atributo de usuário.",
+  "intro": "Um modelo compartilhado muda com o tempo. Testes avisam quando uma alteração muda um número conhecido, e filtros de acesso garantem que cada pessoa veja apenas o que lhe cabe.",
+  "prerequisites": "Explores, joins e medidas em LookML.",
+  "sections": [
+    {
+      "heading": "Escolha um número que não muda",
+      "paragraphs": [
+        "Use um período encerrado e conferido fora do Looker. Nos dados de prática, a receita paga do primeiro trimestre de 2026 é 1.670,00. Se um teste usar um período ainda aberto, ele falhará por motivos normais e as pessoas passarão a ignorá-lo."
+      ]
+    },
+    {
+      "heading": "Escreva o teste",
+      "paragraphs": [
+        "O teste executa uma consulta e verifica se a expressão é verdadeira em todas as linhas. Os campos na expressão precisam do nome completo, com a view. A consulta do teste é limitada a 5.000 linhas. O exemplo supõe que a view tenha uma medida `paid_revenue` e a data `created`."
+      ],
+      "codeBlocks": [
+        {
+          "language": "text",
+          "label": "LookML · teste de dados",
+          "code": "test: receita_paga_t1_2026 {\n  explore_source: orders {\n    column: paid_revenue { field: orders.paid_revenue }\n    filters: [orders.created_quarter: \"2026-Q1\"]\n  }\n  assert: valor_reconciliado {\n    expression: ${orders.paid_revenue} = 1670 ;;\n  }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Limite as linhas por usuário",
+      "paragraphs": [
+        "`access_filter` liga um campo a um atributo do usuário. Quem tem o atributo cidade igual a Recife vê só Recife. A restrição vale apenas no Explore em que foi declarada, então repita em cada um que expõe os mesmos dados.",
+        "Toda pessoa que abre o Explore precisa ter valor nesse atributo, inclusive administradores. Quem não tem recebe um erro, o que é mais seguro do que ver tudo."
+      ],
+      "codeBlocks": [
+        {
+          "language": "text",
+          "label": "LookML · filtro de acesso",
+          "code": "explore: customers {\n  access_filter: {\n    field: customers.city\n    user_attribute: cidade\n  }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Trate o modelo como código",
+      "paragraphs": [
+        "Trabalhe em um ramo do Git, valide o LookML, rode os testes e peça revisão antes de publicar. Na descrição da mudança, diga qual métrica foi afetada e qual número deveria mudar. Uma medida renomeada pode quebrar relatórios que você não conhece."
+      ]
+    }
+  ],
+  "exercise": "Escreva dois testes: um para a receita reconciliada e outro para a unicidade do pedido. Depois liste todos os Explores que mostram dados de clientes e marque quais precisam do filtro. Critério de aceite: nenhum Explore com dados de clientes fica sem uma decisão registrada. Sem acesso ao Looker, entregue os arquivos e marque a execução como pendente.",
+  "pitfalls": [
+    "Testar um período ainda aberto.",
+    "Aplicar o filtro de acesso em um Explore e esquecer os outros.",
+    "Mudar a definição de uma medida sem avisar quem a usa."
+  ],
+  "review": [
+    {
+      "question": "Um access_filter vale para todo o modelo?",
+      "answer": "Não. Vale apenas para o Explore em que foi declarado."
+    },
+    {
+      "question": "Por que usar um período encerrado em um teste?",
+      "answer": "Porque o valor esperado não deve mudar, então uma falha indica um problema real."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Cloud — parâmetro test",
+      "url": "https://docs.cloud.google.com/looker/docs/reference/param-model-test"
+    },
+    {
+      "label": "Google Cloud — access_filter",
+      "url": "https://docs.cloud.google.com/looker/docs/reference/param-explore-access-filter"
+    },
+    {
+      "label": "Google Cloud — controle de acesso",
+      "url": "https://docs.cloud.google.com/looker/docs/access-control-and-permission-management"
+    }
+  ]
+}

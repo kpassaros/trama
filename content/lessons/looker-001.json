@@ -12,7 +12,7 @@
       "heading": "Modelo semântico antes do dashboard",
       "paragraphs": [
         "LookML descreve dimensões, agregações, cálculos e relações em um banco SQL. O Looker usa essas definições para gerar SQL e consultar a origem. Isso permite reutilizar regras de negócio, mas não elimina a necessidade de validar os dados e as relações.",
-        "Uma view descreve campos associados a uma tabela ou consulta. O model organiza conexão e Explores. Um Explore expõe um caminho de consulta para o usuário. O projeto é composto de arquivos e costuma ser versionado em Git; não confunda esses objetos com uma página do Looker Studio / Data Studio."
+        "Uma view descreve campos associados a uma tabela ou consulta. O model organiza conexão e Explores. Um Explore expõe um caminho de consulta para o usuário. O projeto é composto de arquivos e costuma ser versionado em Git; não confunda esses objetos com uma página do Data Studio (antigo Looker Studio)."
       ]
     },
     {
@@ -47,7 +47,7 @@
   "exercise": "Desenhe orders e order_items com dois pedidos fictícios. Escreva a definição de receita e mostre onde um join um-para-muitos poderia duplicá-la. Se tiver Looker, valide o projeto e confira SQL gerado; se não tiver, entregue a especificação e marque a execução como pendente.",
   "pitfalls": [
     "Achar que primary_key cria uma restrição física de unicidade no banco.",
-    "Confundir Looker/LookML com a ferramenta de relatórios Looker Studio / Data Studio.",
+    "Confundir Looker/LookML com a ferramenta de relatórios Data Studio (antigo Looker Studio).",
     "Validar apenas sintaxe e não a reconciliação de valores."
   ],
   "review": [

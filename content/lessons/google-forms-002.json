@@ -1,0 +1,64 @@
+{
+  "id": "google-forms-002",
+  "track": "google-forms",
+  "title": "Seções, caminhos e validação de respostas",
+  "level": "Primeiros usos",
+  "minutes": 10,
+  "objective": "Mostrar só as perguntas que fazem sentido para cada pessoa e impedir respostas em formato errado.",
+  "intro": "Um formulário curto recebe mais respostas boas. Com seções e regras, cada pessoa vê apenas o que se aplica a ela e corrige o erro na hora.",
+  "prerequisites": "Um formulário simples com destino de respostas definido.",
+  "sections": [
+    {
+      "heading": "Desenhe o caminho no papel",
+      "paragraphs": [
+        "Antes de abrir o editor, desenhe as perguntas e as bifurcações. Cada caminho precisa chegar ao fim, e nenhuma pergunta obrigatória pode ficar em uma seção que não se aplica."
+      ],
+      "code": "Seção 1: Você já é cliente?\n  Sim → Seção 2: número do pedido → Seção 4\n  Não → Seção 3: como nos conheceu? → Seção 4\nSeção 4: comentário → Enviar"
+    },
+    {
+      "heading": "Direcione pela resposta",
+      "paragraphs": [
+        "Crie as seções e, na pergunta, abra Mais → Ir para a seção com base na resposta. Isso funciona em perguntas de múltipla escolha e de lista suspensa. No fim de cada seção, confira para onde ela segue; sem esse ajuste, a pessoa passa por seções que não eram dela."
+      ]
+    },
+    {
+      "heading": "Valide o formato",
+      "paragraphs": [
+        "Respostas curtas aceitam regras de número, texto, tamanho e expressão regular. Caixas de seleção podem exigir uma quantidade mínima, máxima ou exata. Escreva uma mensagem que mostre um exemplo válido."
+      ],
+      "code": "Pergunta: Número do pedido\nValidação: expressão regular → corresponde a\n^[0-9]{3}$\nMensagem: Use os 3 números do pedido, por exemplo 101."
+    },
+    {
+      "heading": "Teste cada caminho",
+      "paragraphs": [
+        "Publique para um grupo pequeno e percorra todos os caminhos, inclusive com respostas erradas. Confira também a planilha: perguntas puladas aparecem como células vazias, e isso significa não se aplica, e não falta de resposta."
+      ]
+    }
+  ],
+  "exercise": "Construa o formulário do diagrama. Critérios de aceite: quem responde Não nunca vê o número do pedido, o valor 10A é recusado com a mensagem e 101 é aceito. Envie uma resposta por caminho e confira a planilha.",
+  "pitfalls": [
+    "Esquecer de definir para onde cada seção segue.",
+    "Usar uma mensagem de erro genérica.",
+    "Interpretar uma célula vazia como resposta negativa."
+  ],
+  "review": [
+    {
+      "question": "Quais tipos de pergunta permitem ir para uma seção com base na resposta?",
+      "answer": "Múltipla escolha e lista suspensa."
+    },
+    {
+      "question": "O que uma célula vazia pode significar na planilha de respostas?",
+      "answer": "Que a pergunta foi pulada por não se aplicar àquele caminho."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — perguntas com base nas respostas",
+      "url": "https://support.google.com/docs/answer/141062?hl=pt-BR"
+    },
+    {
+      "label": "Google — regras de validação",
+      "url": "https://support.google.com/docs/answer/3378864?hl=pt-BR"
+    }
+  ]
+}

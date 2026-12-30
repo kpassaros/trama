@@ -1,0 +1,70 @@
+{
+  "id": "google-cloud-003",
+  "track": "google-cloud",
+  "title": "Do arquivo ao relatório: Cloud Storage, BigQuery e uma arquitetura simples",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Escolher uma classe de armazenamento, decidir entre tabela externa e nativa e desenhar um fluxo com responsáveis.",
+  "intro": "Uma boa arquitetura pequena cabe em uma página e responde quatro perguntas: onde o arquivo chega, onde é tratado, quem consome e quanto custa manter.",
+  "prerequisites": "Projetos, IAM e consultas no BigQuery.",
+  "sections": [
+    {
+      "heading": "Escolha a classe pelo uso",
+      "paragraphs": [
+        "Standard não tem prazo mínimo nem taxa de leitura e serve para o que é lido com frequência. Nearline é para acesso cerca de uma vez por mês, com mínimo de 30 dias. Coldline é para uma vez por trimestre, com mínimo de 90. Archive é para menos de uma vez por ano, com mínimo de 365.",
+        "As três últimas cobram pela leitura. Guardar em Archive um arquivo que você lê toda semana pode sair mais caro que Standard."
+      ]
+    },
+    {
+      "heading": "Externa ou nativa?",
+      "paragraphs": [
+        "Uma tabela externa deixa o arquivo no Cloud Storage e o consulta de lá. Uma tabela nativa copia os dados para o BigQuery. Use a externa para explorar ou para dados que mudam na origem; use a nativa para consultas frequentes e para aproveitar partição e clustering.",
+        "Quem consulta uma tabela externa comum precisa de permissão na tabela e nos arquivos. As tabelas BigLake dispensam o acesso direto aos arquivos."
+      ],
+      "code": "CREATE OR REPLACE EXTERNAL TABLE estudos.pedidos_ext (\n  order_id INT64,\n  customer_id STRING,\n  order_date DATE,\n  status STRING,\n  total_amount NUMERIC\n)\nOPTIONS (\n  format = 'CSV',\n  uris = ['gs://SEU_BUCKET/pedidos/*.csv'],\n  skip_leading_rows = 1\n);"
+    },
+    {
+      "heading": "Desenhe com as mesmas três camadas",
+      "paragraphs": [
+        "O padrão bronze, prata e ouro não pertence a uma única ferramenta. Aqui, o arquivo original fica no bucket, a tabela tratada e a tabela de consumo ficam no BigQuery, e o relatório lê apenas a última."
+      ],
+      "code": "gs://.../pedidos/*.csv   (como chegou)\n  → estudos.pedidos_prata (sem repetição, tipos corretos)\n  → estudos.receita_mes   (pronta para consumo)\n  → relatório no Data Studio\n\nAcesso: analista lê só receita_mes\nCusto: limite de bytes + alerta de orçamento\nResponsável: nome e contato"
+    },
+    {
+      "heading": "Registre as escolhas",
+      "paragraphs": [
+        "Para cada decisão, escreva a alternativa que você descartou e o motivo. Inclua volume esperado, frequência, tempo aceitável de atraso, quem acessa e quando apagar. Quando algo mudar, você saberá se a decisão ainda vale."
+      ]
+    }
+  ],
+  "exercise": "Desenhe o fluxo dos dados de prática em uma página e escreva o SQL da camada tratada. Critérios de aceite: 11 pedidos na camada tratada, receita mensal de 650, 470 e 550, e uma justificativa para a classe de armazenamento. O Cloud Storage pode exigir faturamento ativo: se não quiser ativar, faça o desenho e valide o SQL com dados em uma CTE.",
+  "pitfalls": [
+    "Escolher a classe mais barata por GB sem olhar a frequência de leitura.",
+    "Dar acesso ao bucket inteiro para quem só precisa do relatório.",
+    "Copiar uma arquitetura grande para um problema pequeno."
+  ],
+  "review": [
+    {
+      "question": "Qual classe tem prazo mínimo de 90 dias?",
+      "answer": "Coldline."
+    },
+    {
+      "question": "Que vantagem uma tabela nativa tem para consultas frequentes?",
+      "answer": "Ela pode usar partição e clustering, e os dados já estão no armazenamento do BigQuery."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Cloud — classes de armazenamento",
+      "url": "https://docs.cloud.google.com/storage/docs/storage-classes"
+    },
+    {
+      "label": "Google Cloud — tabelas externas do Cloud Storage",
+      "url": "https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage"
+    },
+    {
+      "label": "Google Cloud — tabelas BigLake",
+      "url": "https://docs.cloud.google.com/bigquery/docs/create-cloud-storage-table-biglake"
+    }
+  ]
+}

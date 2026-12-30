@@ -1,11 +1,11 @@
 {
   "id": "looker-studio-001",
   "track": "looker-studio",
-  "title": "Looker Studio / Data Studio: conexão não substitui conferência",
+  "title": "Data Studio (antigo Looker Studio): conexão não substitui conferência",
   "level": "Fundamentos",
   "minutes": 8,
   "objective": "Conectar uma propriedade GA4 autorizada, diferenciar dimensões e métricas e revisar as credenciais antes de compartilhar um relatório.",
-  "intro": "Um dashboard é a ponta visível de várias decisões: fonte, acesso, período, agregação e apresentação. Esta trilha usa as denominações Looker Studio / Data Studio para facilitar a busca; não é a mesma trilha de modelagem Looker e LookML.",
+  "intro": "Um dashboard é a ponta visível de várias decisões: fonte, acesso, período, agregação e apresentação. Esta trilha usa as denominações Data Studio (antigo Looker Studio) para facilitar a busca; não é a mesma trilha de modelagem Looker e LookML.",
   "prerequisites": "Conta do Google e noções de arquivos e tabelas",
   "sections": [
     {
@@ -62,7 +62,7 @@
   ],
   "references": [
     {
-      "label": "Looker Studio / Data Studio — conectar ao GA4",
+      "label": "Data Studio (antigo Looker Studio) — conectar ao GA4",
       "url": "https://docs.cloud.google.com/data-studio/connect-to-google-analytics"
     },
     {

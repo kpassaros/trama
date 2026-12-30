@@ -11,7 +11,8 @@
     {
       "heading": "Declare o contrato",
       "paragraphs": [
-        "Defina público, perguntas aceitas, fontes permitidas, respostas proibidas, política de não saber e forma de encaminhamento. Não publique um agente que possa expor conteúdo privado ou executar ações sem autorização."
+        "Defina público, perguntas aceitas, fontes permitidas, respostas proibidas, política de não saber e forma de encaminhamento. Não publique um agente que possa expor conteúdo privado ou executar ações sem autorização.",
+        "Em 2026 o Copilot Studio passou a ter duas bases para construir agentes. A padrão usa tópicos e gatilhos e continua suportada. A do Microsoft Copilot, ainda em prévia, é montada a partir de instruções em linguagem natural, habilidades e memória, e não oferece todos os canais e formas de autenticação da padrão. Escolha antes de começar: é possível atualizar um agente da base padrão para a nova, mas não voltar."
       ]
     },
     {
@@ -51,6 +52,10 @@
     {
       "label": "Microsoft Learn — criar agentes",
       "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-fundamentals"
+    },
+    {
+      "label": "Microsoft Learn — bases para agentes no Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview"
     }
   ]
 }

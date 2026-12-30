@@ -1,0 +1,70 @@
+{
+  "id": "pa-003",
+  "track": "power-automate",
+  "title": "Aprovações do pedido à decisão registrada",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Construir uma aprovação com os dois resultados tratados, prazo definido e registro da decisão.",
+  "intro": "Uma aprovação só termina quando a decisão chega a quem pediu e fica registrada. O caminho da recusa e o do silêncio merecem o mesmo cuidado que o da aprovação.",
+  "prerequisites": "Gatilhos, ações, condições e o padrão Try/Catch com escopos.",
+  "sections": [
+    {
+      "heading": "Monte o caminho principal",
+      "paragraphs": [
+        "Comece com uma lista que tenha solicitante, valor, justificativa, status e decisão. O gatilho é a criação de um item. A ação Iniciar e aguardar uma aprovação envia o pedido e segura o fluxo até haver resposta.",
+        "Coloque no texto da aprovação tudo o que a pessoa precisa para decidir: quem pede, quanto, por que e o link do item. Se ela precisar procurar o contexto, vai demorar ou aprovar no escuro."
+      ]
+    },
+    {
+      "heading": "Trate os dois resultados",
+      "paragraphs": [
+        "Depois da aprovação, use uma Condição comparando a resposta com `Approve`. No ramo verdadeiro, grave o status, quem decidiu, quando e o comentário. No ramo falso, faça o mesmo registro e avise quem pediu, com o motivo."
+      ],
+      "code": "Item criado\n  → Iniciar e aguardar uma aprovação\n  → Condição: resposta é igual a Approve?\n      Sim → status = Aprovado; gravar responsável e data; avisar\n      Não → status = Recusado; gravar motivo; avisar"
+    },
+    {
+      "heading": "Defina o que acontece sem resposta",
+      "paragraphs": [
+        "Uma execução dura no máximo 30 dias, contados desde o início, e isso inclui aprovações pendentes. Passado o prazo, as etapas que ainda esperam expiram. Se a decisão pode demorar mais, a documentação orienta usar dois fluxos com a ação Criar uma aprovação (v2) e guardar os pedidos no Dataverse.",
+        "Mesmo em prazos curtos, defina um tempo limite na ação e um caminho para quando ele estourar: lembrar, escalar para outra pessoa ou encerrar como expirado. Silêncio não é aprovação."
+      ]
+    },
+    {
+      "heading": "Proteja a decisão de falhas",
+      "paragraphs": [
+        "Coloque a gravação do resultado dentro de um escopo e crie outro escopo que só rode quando o primeiro falhar ou expirar. Registre o erro e avise o responsável pelo fluxo. Use Terminar com status de falha para que o histórico não mostre sucesso onde houve erro.",
+        "O fluxo é desligado se falhar continuamente por 14 dias, e pode ser desligado se passar 90 dias sem ser acionado. Um processo raro, como uma aprovação anual, precisa de um teste periódico."
+      ]
+    }
+  ],
+  "exercise": "Monte uma aprovação de reembolso com dados fictícios. Teste quatro casos: aprovado, recusado com motivo, sem resposta até um prazo curto e falha ao gravar o resultado. Critério de aceite: nos quatro, a lista mostra o status correto e alguém foi avisado.",
+  "pitfalls": [
+    "Construir só o ramo da aprovação.",
+    "Tratar falta de resposta como aprovação.",
+    "Deixar o fluxo na conta pessoal de alguém que pode sair da equipe."
+  ],
+  "review": [
+    {
+      "question": "Quanto tempo uma execução pode esperar por uma aprovação?",
+      "answer": "No máximo 30 dias desde o início da execução. Depois disso, a etapa pendente expira."
+    },
+    {
+      "question": "Como tratar uma decisão que leva mais de 30 dias?",
+      "answer": "Com dois fluxos e a ação Criar uma aprovação (v2), guardando as aprovações no Dataverse."
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft Learn — criar uma aprovação",
+      "url": "https://learn.microsoft.com/en-us/power-automate/modern-approvals"
+    },
+    {
+      "label": "Microsoft Learn — limites de fluxos",
+      "url": "https://learn.microsoft.com/en-us/power-automate/limits-and-config"
+    },
+    {
+      "label": "Microsoft Learn — tratamento de erros",
+      "url": "https://learn.microsoft.com/en-us/power-automate/guidance/coding-guidelines/error-handling"
+    }
+  ]
+}

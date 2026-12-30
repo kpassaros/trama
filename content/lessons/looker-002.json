@@ -1,0 +1,82 @@
+{
+  "id": "looker-002",
+  "track": "looker",
+  "title": "Explores e joins: some uma vez só",
+  "level": "Primeiros usos",
+  "minutes": 13,
+  "objective": "Declarar um join com a relação correta e reconhecer uma soma inflada por multiplicação de linhas.",
+  "intro": "Ao juntar pedidos com itens, cada pedido aparece uma vez por item. Somar o valor do pedido depois disso conta o mesmo dinheiro várias vezes. O Looker sabe evitar isso, desde que o modelo diga a verdade.",
+  "prerequisites": "Views, dimensões, medidas e joins em SQL.",
+  "sections": [
+    {
+      "heading": "Veja o erro em SQL",
+      "paragraphs": [
+        "Nos dados de prática, a receita paga correta é 1.670,00. Juntando com os itens e somando o valor do pedido, o resultado sobe para 2.630,00, porque quatro pedidos pagos têm dois itens. Nenhuma mensagem de erro aparece."
+      ],
+      "codeBlocks": [
+        {
+          "language": "sql",
+          "label": "SQL · pedidos já sem a linha repetida",
+          "code": "SELECT SUM(o.total_amount) AS receita_inflada\nFROM orders o\nJOIN order_items i ON i.order_id = o.order_id\nWHERE o.status = 'paid';\n-- 2630.00, e não 1670.00"
+        }
+      ]
+    },
+    {
+      "heading": "Declare chave e relação",
+      "paragraphs": [
+        "O join abaixo parte de pedidos e chega a itens, então a relação é one_to_many. Se você omitir `relationship`, o Looker assume many_to_one, o que aqui estaria errado. O tipo padrão do join é left_outer.",
+        "Cada view precisa de uma chave primária. Como um pedido pode ter vários itens, a chave da view de itens combina pedido e produto."
+      ],
+      "codeBlocks": [
+        {
+          "language": "text",
+          "label": "LookML · views em arquivos próprios e explore no model",
+          "code": "view: order_items {\n  sql_table_name: analytics.order_items ;;\n\n  dimension: pk {\n    primary_key: yes\n    hidden: yes\n    type: string\n    sql: CONCAT(CAST(${TABLE}.order_id AS STRING), '-', ${TABLE}.product) ;;\n  }\n\n  dimension: order_id {\n    type: number\n    sql: ${TABLE}.order_id ;;\n  }\n\n  measure: units {\n    type: sum\n    sql: ${TABLE}.quantity ;;\n  }\n}\n\nexplore: orders {\n  join: order_items {\n    type: left_outer\n    relationship: one_to_many\n    sql_on: ${orders.order_id} = ${order_items.order_id} ;;\n  }\n}"
+        }
+      ]
+    },
+    {
+      "heading": "Entenda a proteção",
+      "paragraphs": [
+        "Com chaves e relação corretas, o Looker usa agregações simétricas para somar cada pedido uma única vez, mesmo após o join. Isso exige chave única e sem nulos em todas as views do join e um banco que suporte o recurso.",
+        "Se a chave declarada se repetir na realidade, o cálculo falha ou engana. Por isso, teste a unicidade no banco antes de declarar."
+      ]
+    },
+    {
+      "heading": "Confira em três passos",
+      "paragraphs": [
+        "Consulte a receita só com pedidos. Depois acrescente um campo de itens e veja se a receita continua igual. Por fim, abra a aba SQL do Explore e leia o que foi gerado. Se o total mudou, revise a relação e a chave antes de mexer na medida."
+      ]
+    }
+  ],
+  "exercise": "Reproduza a conta em qualquer banco SQL com pedidos.csv e itens.csv, depois de remover a linha repetida do pedido 109. Critérios de aceite: 1.670,00 sem join e 2.630,00 com join ingênuo. Escreva uma consulta que mostre as unidades vendidas e a receita correta juntas. Se tiver Looker, repita no Explore; se não, marque essa parte como pendente.",
+  "pitfalls": [
+    "Omitir relationship e aceitar o padrão sem pensar.",
+    "Declarar como chave uma coluna que se repete.",
+    "Corrigir o total com DISTINCT sobre o valor, o que elimina pedidos diferentes de mesmo valor."
+  ],
+  "review": [
+    {
+      "question": "Qual relação o Looker assume se você não declarar nenhuma?",
+      "answer": "many_to_one."
+    },
+    {
+      "question": "Do que as agregações simétricas dependem?",
+      "answer": "De chaves primárias únicas e sem nulos em todas as views do join, da relação correta e de um banco compatível."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Cloud — joins em LookML",
+      "url": "https://docs.cloud.google.com/looker/docs/working-with-joins"
+    },
+    {
+      "label": "Google Cloud — parâmetro relationship",
+      "url": "https://docs.cloud.google.com/looker/docs/reference/param-explore-join-relationship"
+    },
+    {
+      "label": "Google Cloud — quando medidas não passam pelo join",
+      "url": "https://docs.cloud.google.com/looker/docs/best-practices/how-to-troubleshoot-when-measures-dont-come-through-a-join"
+    }
+  ]
+}

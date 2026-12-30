@@ -5,11 +5,11 @@
       "name": "Databricks",
       "category": "Dados & engenharia",
       "icon": "DB",
-      "description": "Do mapa do ambiente a SQL, Delta Lake, jobs e recuperação operacional.",
+      "description": "Do mapa do ambiente a cinco laboratórios: arquivo, histórico, carga incremental, medalhão e automação.",
       "topics": [
-        "Ambiente, notebooks e compute",
-        "SQL Warehouse e governança",
-        "Delta Lake, qualidade e jobs"
+        "Ambiente, SQL Warehouse e Unity Catalog",
+        "Delta Lake, histórico e carga incremental",
+        "Arquitetura medalhão, jobs e pipelines"
       ],
       "color": "petrol"
     },
@@ -177,9 +177,9 @@
       "color": "petrol",
       "description": "Organize arquivos e colaboração com papéis explícitos, acesso mínimo e revisão de compartilhamento.",
       "topics": [
-        "Drive, Docs, Gmail e Calendar",
-        "Compartilhamento e responsabilidade",
-        "Colaboração e governança"
+        "Papéis e compartilhamento",
+        "Drives compartilhados e Agenda",
+        "Revisão de acessos e governança"
       ]
     },
     {
@@ -223,13 +223,13 @@
     },
     {
       "id": "looker-studio",
-      "name": "Looker Studio / Data Studio",
+      "name": "Data Studio (antigo Looker Studio)",
       "category": "Análise & BI",
       "icon": "data",
       "color": "petrol",
       "description": "Conecte fontes, confira agregações e compartilhe dashboards sem expor dados indevidamente.",
       "topics": [
-        "Google Looker Studio / Data Studio",
+        "Data Studio, antigo Looker Studio",
         "Conector GA4 e credenciais",
         "Dimensões, métricas e validação"
       ]

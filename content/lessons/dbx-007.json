@@ -1,0 +1,67 @@
+{
+  "id": "dbx-007",
+  "track": "databricks",
+  "title": "Laboratório 3: carga incremental com COPY INTO",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Carregar arquivos novos sem duplicar os antigos e provar que a carga pode ser repetida.",
+  "intro": "Na prática, os arquivos chegam aos poucos. A carga precisa pegar só o que é novo e continuar correta se alguém a rodar duas vezes. Esta aula acompanha os laboratórios do curso oficial Get Started with Data Engineering on Databricks, com os dados de prática da Trama.",
+  "prerequisites": "Laboratórios 1 e 2 e noção de granularidade.",
+  "sections": [
+    {
+      "heading": "Crie o destino antes",
+      "paragraphs": [
+        "Diferente do CTAS, `COPY INTO` escreve em uma tabela que já existe. Defina os tipos aqui. A coluna com o caminho do arquivo ajuda a rastrear a origem de cada linha."
+      ],
+      "code": "CREATE TABLE IF NOT EXISTS pedidos_bronze (\n  order_id INT,\n  customer_id STRING,\n  order_date DATE,\n  status STRING,\n  total_amount DECIMAL(10,2),\n  arquivo STRING\n);"
+    },
+    {
+      "heading": "Carregue a primeira parte",
+      "paragraphs": [
+        "Envie só pedidos-parte1.csv para uma pasta chamada pedidos dentro do volume e rode a carga. A conversão de tipos fica explícita no SELECT."
+      ],
+      "code": "COPY INTO pedidos_bronze\nFROM (\n  SELECT CAST(order_id AS INT) AS order_id,\n         customer_id,\n         CAST(order_date AS DATE) AS order_date,\n         status,\n         CAST(total_amount AS DECIMAL(10,2)) AS total_amount,\n         _metadata.file_path AS arquivo\n  FROM '/Volumes/estudos/trama/arquivos/pedidos/'\n)\nFILEFORMAT = CSV\nFORMAT_OPTIONS ('header' = 'true');\n-- primeira execução: 7 linhas"
+    },
+    {
+      "heading": "Prove que pode repetir",
+      "paragraphs": [
+        "Rode o mesmo comando outra vez: nenhuma linha deve entrar. Agora envie pedidos-parte2.csv e rode de novo: entram só as 5 linhas novas, e o total passa a 12.",
+        "Essa propriedade se chama idempotência. Ela vale por arquivo, não por conteúdo. O pedido 109 aparece repetido dentro da parte 2, e as duas linhas entram. Remover duplicidade de negócio é trabalho da próxima camada."
+      ],
+      "code": "SELECT COUNT(*) AS linhas,\n       COUNT(DISTINCT order_id) AS pedidos\nFROM pedidos_bronze;\n-- esperado depois das duas partes: 12 e 11"
+    },
+    {
+      "heading": "Conheça os limites",
+      "paragraphs": [
+        "Um arquivo já carregado é ignorado mesmo que seja alterado depois. Se a origem corrige arquivos, peça um nome novo a cada versão. A opção `force` recarrega tudo e, por isso, pode duplicar.",
+        "Antes de carregar um lote desconhecido, `VALIDATE` confere os dados sem gravar. Para pastas com um número muito grande de arquivos, a documentação recomenda o Auto Loader, que você verá por trás das tabelas de streaming no laboratório 5."
+      ]
+    }
+  ],
+  "exercise": "Execute as três rodadas e registre quantas linhas entraram em cada uma. Critério de aceite: 7, depois 0, depois 5. Em seguida altere uma linha de pedidos-parte1.csv no volume, mantendo o nome, rode de novo e explique por que nada mudou.",
+  "pitfalls": [
+    "Usar force para resolver um arquivo corrigido e duplicar o restante.",
+    "Achar que COPY INTO remove pedidos repetidos.",
+    "Sobrescrever arquivos de origem mantendo o mesmo nome."
+  ],
+  "review": [
+    {
+      "question": "O que COPY INTO usa para saber o que já foi carregado?",
+      "answer": "Os arquivos já processados. Ele não compara o conteúdo das linhas."
+    },
+    {
+      "question": "Por que há 12 linhas e 11 pedidos?",
+      "answer": "Porque o pedido 109 vem repetido na origem, e a camada de entrada guarda os dados como chegaram."
+    }
+  ],
+  "references": [
+    {
+      "label": "Databricks — COPY INTO",
+      "url": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into"
+    },
+    {
+      "label": "Databricks — padrões de carga com Auto Loader",
+      "url": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/patterns"
+    }
+  ]
+}

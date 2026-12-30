@@ -1,0 +1,68 @@
+{
+  "id": "google-forms-003",
+  "track": "google-forms",
+  "title": "Publicar, encerrar e cuidar das respostas",
+  "level": "Aplicação intermediária",
+  "minutes": 10,
+  "objective": "Controlar quem responde, evitar duplicidade sem coletar dados demais e encerrar a coleta com um plano.",
+  "intro": "A coleta não termina no último envio. É preciso saber quem podia responder, o que foi guardado e quando apagar.",
+  "prerequisites": "Seções, validação e planilha vinculada.",
+  "sections": [
+    {
+      "heading": "Publique para as pessoas certas",
+      "paragraphs": [
+        "O formulário só pode ser acessado depois de publicado. Em Gerenciar, escolha quem pode responder. Quem edita o formulário e quem responde são grupos diferentes, então confira os dois antes de enviar o link."
+      ]
+    },
+    {
+      "heading": "Uma resposta por pessoa tem um custo",
+      "paragraphs": [
+        "Limitar a uma resposta exige que a pessoa entre com uma Conta do Google. Isso reduz repetições, mas exclui quem não tem conta. Coletar o e-mail verificado identifica a pessoa, então explique o motivo e não chame a pesquisa de anônima.",
+        "Se a identidade não importa, não a peça. Uma pergunta como tipo de cliente costuma bastar para a análise."
+      ]
+    },
+    {
+      "heading": "Encerre de propósito",
+      "paragraphs": [
+        "Você pode fechar manualmente, definir uma data ou um número máximo de respostas. Escreva a mensagem que aparece depois do encerramento, com um contato. Com limite por quantidade, algumas respostas a mais podem entrar se várias pessoas enviarem ao mesmo tempo."
+      ]
+    },
+    {
+      "heading": "Decida o destino dos dados",
+      "paragraphs": [
+        "Antes de publicar, defina quem vê as respostas, por quanto tempo elas ficam e quem apaga. Lembre que há dois lugares: o formulário e a planilha vinculada. Apagar em um não apaga no outro, e cópias exportadas também contam."
+      ],
+      "code": "Finalidade: avaliar a entrega\nDados pessoais: nenhum\nQuem acessa: equipe de atendimento\nEncerramento: 30/06\nApagar até: 30/09, no formulário, na planilha e nas cópias\nResponsável: Ana"
+    }
+  ],
+  "exercise": "Escreva a ficha acima para um formulário seu e publique para um grupo de teste. Critérios de aceite: uma conta fora do grupo não consegue responder, o formulário encerrado mostra a mensagem escolhida e a ficha tem responsável e data de exclusão.",
+  "pitfalls": [
+    "Chamar de anônimo um formulário que coleta e-mail.",
+    "Apagar as respostas do formulário e esquecer a planilha.",
+    "Deixar a coleta aberta sem ninguém acompanhando."
+  ],
+  "review": [
+    {
+      "question": "O que é necessário para limitar a uma resposta por pessoa?",
+      "answer": "Que a pessoa esteja conectada a uma Conta do Google."
+    },
+    {
+      "question": "Onde as respostas podem continuar depois de apagadas no formulário?",
+      "answer": "Na planilha vinculada e em cópias exportadas."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — publicar e compartilhar formulários",
+      "url": "https://support.google.com/docs/answer/2839588?hl=pt-BR"
+    },
+    {
+      "label": "Google — gerenciar respostas",
+      "url": "https://support.google.com/docs/answer/139706?hl=pt-BR"
+    },
+    {
+      "label": "Google — destino das respostas",
+      "url": "https://support.google.com/docs/answer/2917686?hl=pt-BR"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "title": "Roteiro completo",
+  "stages": [
+    {
+      "id": "consulta",
+      "name": "Consultar com segurança",
+      "why": "SQL vem primeiro porque quase todas as outras ferramentas usam as mesmas ideias: granularidade, chave, filtro e agregação.",
+      "lessons": [
+        "sql-001",
+        "sql-002",
+        "sql-003",
+        "sql-004",
+        "sql-005",
+        "sql-006",
+        "sql-007"
+      ],
+      "project": "Carregue pedidos.csv e clientes.csv em qualquer banco SQL e responda: quanto entrou em pedidos pagos, por mês e por cidade?",
+      "criteria": [
+        "A linha repetida foi encontrada com uma consulta, não a olho.",
+        "O pedido sem cadastro aparece no resultado por cidade.",
+        "As duas quebras somam o mesmo total."
+      ],
+      "answer": "Receita paga de 1.670,00 em 7 pedidos. Por mês: janeiro 650,00, fevereiro 470,00 e março 550,00. Por cidade: Curitiba 1.100,00, Recife 480,00 e sem cadastro 90,00. Se deu 1.880,00, o pedido 109 foi somado duas vezes."
+    },
+    {
+      "id": "preparar",
+      "name": "Preparar e conferir em planilhas",
+      "why": "Agora o mesmo raciocínio em ferramentas que quase todo escritório usa, com tratamento de erro e conferência.",
+      "lessons": [
+        "excel-001",
+        "excel-002",
+        "excel-003",
+        "pq-001",
+        "pq-002",
+        "pq-003",
+        "google-sheets-001",
+        "google-sheets-002",
+        "google-sheets-003"
+      ],
+      "project": "Repita a análise da etapa 1 em Excel com Power Query ou no Google Sheets, partindo dos arquivos originais.",
+      "criteria": [
+        "O tratamento roda de novo quando um arquivo novo chega.",
+        "Existe uma lista de pendências com o motivo de cada uma.",
+        "O total confere com a etapa 1."
+      ],
+      "answer": "Pendências esperadas: pedido 109 repetido, pedido 108 sem status e pedido 107 com o cliente C09 fora do cadastro. O ticket médio dos pagos é 238,57."
+    },
+    {
+      "id": "analisar",
+      "name": "Modelar e mostrar indicadores",
+      "why": "Com dados limpos, o foco passa a ser a definição da métrica e a leitura de quem vai decidir.",
+      "lessons": [
+        "pbi-001",
+        "pbi-002",
+        "pbi-003",
+        "ga4-001",
+        "ga4-002",
+        "ga4-003",
+        "looker-studio-001",
+        "looker-studio-002",
+        "looker-studio-003",
+        "looker-001",
+        "looker-002",
+        "looker-003"
+      ],
+      "project": "Monte uma página no Power BI ou no Data Studio que responda: a receita paga está crescendo e de onde ela vem? Inclua os itens vendidos sem inflar a receita.",
+      "criteria": [
+        "Receita, pedidos e ticket médio são medidas, não números digitados.",
+        "O total continua certo quando itens.csv entra no modelo.",
+        "A página informa fonte, regra e data da atualização."
+      ],
+      "answer": "Março cresceu 17,0% sobre fevereiro. Ticket médio: Curitiba 366,67, Recife 160,00, geral 238,57. Se a receita foi a 2.630,00, a relação com itens está multiplicando pedidos."
+    },
+    {
+      "id": "plataforma",
+      "name": "Construir em uma plataforma de dados",
+      "why": "O que era um arquivo vira um fluxo que roda sozinho, pode ser repetido e se recupera de falhas.",
+      "lessons": [
+        "dbx-001",
+        "dbx-002",
+        "dbx-003",
+        "dbx-004",
+        "dbx-005",
+        "dbx-006",
+        "dbx-007",
+        "dbx-008",
+        "dbx-009",
+        "fabric-001",
+        "fabric-002",
+        "fabric-003",
+        "google-cloud-001",
+        "google-cloud-002",
+        "google-cloud-003"
+      ],
+      "project": "Construa bronze, prata e ouro com pedidos-parte1.csv e pedidos-parte2.csv, chegando em momentos diferentes. Databricks Free Edition é o caminho sugerido.",
+      "criteria": [
+        "Rodar a carga duas vezes não muda o resultado.",
+        "As diferenças entre as camadas estão explicadas por escrito.",
+        "Uma falha provocada foi recuperada sem repetir tudo."
+      ],
+      "answer": "Bronze: 7 linhas, depois 12. Prata: 11 pedidos, 1 sem cadastro e 1 com status desconhecido. Ouro: 1.670,00. A diferença de 210,00 para a soma dos pagos na bronze é o pedido 109."
+    },
+    {
+      "id": "automatizar",
+      "name": "Integrar, automatizar e colaborar",
+      "why": "Dados só ajudam quando chegam a quem precisa, com permissão correta e um responsável por cada decisão.",
+      "lessons": [
+        "api-001",
+        "api-002",
+        "api-003",
+        "google-forms-001",
+        "google-forms-002",
+        "google-forms-003",
+        "google-workspace-001",
+        "google-workspace-002",
+        "google-workspace-003",
+        "pa-001",
+        "pa-002",
+        "pa-003"
+      ],
+      "project": "Crie um pedido de reembolso do início ao fim: formulário, aprovação, registro da decisão e aviso a quem pediu.",
+      "criteria": [
+        "Aprovação, recusa, falta de resposta e falha foram testadas.",
+        "Quem responde o formulário não vê as respostas dos outros.",
+        "O segredo de qualquer integração fica fora do código e do texto do fluxo."
+      ],
+      "answer": "Não há um número único aqui. O projeto está certo quando os quatro caminhos terminam com o status correto na lista e alguém avisado. Se um deles termina em silêncio, volte à aula de aprovações."
+    },
+    {
+      "id": "criar",
+      "name": "Criar interfaces e agentes",
+      "why": "A última etapa entrega uma experiência para outras pessoas: página, app ou agente, com os mesmos cuidados de dados e acesso.",
+      "lessons": [
+        "html-01",
+        "html-02",
+        "html-03",
+        "css-01",
+        "css-02",
+        "css-03",
+        "javascript-01",
+        "javascript-02",
+        "javascript-03",
+        "apps-001",
+        "apps-002",
+        "apps-003",
+        "cop-001",
+        "cop-002",
+        "cop-003"
+      ],
+      "project": "Crie uma página ou um app que consulte pedidos por cliente e status. Depois defina um agente que responda dúvidas sobre a política de reembolso.",
+      "criteria": [
+        "Funciona com teclado, em tela pequena e quando não há resultados.",
+        "Uma falha na fonte mostra uma mensagem clara.",
+        "O agente recusa pedidos fora do escopo nos 12 casos de avaliação."
+      ],
+      "answer": "Busca por C01 e status pago devolve os pedidos 101 e 109, somando 360,00. Busca por C04 não devolve nada, e a tela precisa dizer isso."
+    }
+  ],
+  "final": {
+    "name": "Projeto final",
+    "description": "Escolha uma pergunta do seu trabalho ou estudo e percorra o caminho inteiro com dados fictícios ou públicos: origem, tratamento, métrica, entrega e manutenção. Use pelo menos uma ferramenta de quatro etapas diferentes.",
+    "deliverables": [
+      "Uma página com a pergunta, a decisão que ela apoia e as definições usadas.",
+      "O fluxo funcionando, com uma conferência que mostre quando algo está errado.",
+      "O registro de uma falha provocada e de como você a recuperou.",
+      "Uma apresentação de cinco minutos para alguém que não conhece as ferramentas."
+    ]
+  }
+}

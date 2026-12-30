@@ -1481,7 +1481,7 @@
     },
     {
       "id": "ref-071",
-      "tool": "Looker Studio / Data Studio",
+      "tool": "Data Studio (antigo Looker Studio)",
       "name": "Conectar fonte GA4",
       "category": "Conexões",
       "description": "Use o conector Google Analytics para expor campos de uma propriedade autorizada em uma fonte de relatório.",
@@ -1496,14 +1496,14 @@
       ],
       "pitfall": "O conector usa cotas da Data API e não replica todas as funcionalidades das explorações.",
       "source": {
-        "label": "Looker Studio / Data Studio — conectar ao GA4",
+        "label": "Data Studio (antigo Looker Studio) — conectar ao GA4",
         "url": "https://docs.cloud.google.com/data-studio/connect-to-google-analytics"
       },
       "editorialStatus": "initial-release"
     },
     {
       "id": "ref-072",
-      "tool": "Looker Studio / Data Studio",
+      "tool": "Data Studio (antigo Looker Studio)",
       "name": "Credenciais da fonte",
       "category": "Permissões",
       "description": "Escolha como o relatório autoriza acesso aos dados da origem antes de publicar qualquer link.",
@@ -1518,7 +1518,7 @@
       ],
       "pitfall": "Credenciais do proprietário podem expor dados a quem não tem acesso direto à origem; mantenha o relatório privado até revisar.",
       "source": {
-        "label": "Looker Studio / Data Studio — conectar ao GA4",
+        "label": "Data Studio (antigo Looker Studio) — conectar ao GA4",
         "url": "https://docs.cloud.google.com/data-studio/connect-to-google-analytics"
       },
       "editorialStatus": "initial-release"
@@ -1560,7 +1560,7 @@
         "Confira o model e as relações do Explore.",
         "Valide estrutura e depois reconcilie valores no banco."
       ],
-      "pitfall": "Looker e Looker Studio / Data Studio são caminhos diferentes; este mapa não é uma configuração válida para colar num arquivo.",
+      "pitfall": "Looker e Data Studio (antigo Looker Studio) são caminhos diferentes; este mapa não é uma configuração válida para colar num arquivo.",
       "source": {
         "label": "Looker — introdução ao LookML",
         "url": "https://docs.cloud.google.com/looker/docs/what-is-lookml"
@@ -1610,6 +1610,216 @@
         "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets"
       },
       "editorialStatus": "initial-release"
+    },
+    {
+      "id": "ref-077",
+      "tool": "Databricks",
+      "category": "Ingestão",
+      "name": "read_files",
+      "description": "Lê arquivos de um volume como se fossem uma tabela, sem gravar nada.",
+      "code": "SELECT *\nFROM read_files(\n  '/Volumes/estudos/trama/arquivos/clientes.csv',\n  format => 'csv',\n  header => true\n);",
+      "dialect": "Databricks SQL",
+      "source": {
+        "label": "Databricks — read_files",
+        "url": "https://docs.databricks.com/aws/en/sql/language-manual/functions/read_files"
+      },
+      "use": "Inspecionar um arquivo antes de criar a tabela.",
+      "result": "As linhas do arquivo e, por padrão, uma coluna com dados que não couberam no esquema.",
+      "steps": [
+        "O caminho segue /Volumes/catálogo/schema/volume.",
+        "As opções usam a forma nome => valor.",
+        "Use schemaHints para fixar o tipo de algumas colunas."
+      ],
+      "pitfall": "Selecione as colunas pelo nome ao criar a tabela final, para não levar a coluna de dados resgatados."
+    },
+    {
+      "id": "ref-078",
+      "tool": "Databricks",
+      "category": "Ingestão",
+      "name": "COPY INTO",
+      "description": "Carrega em uma tabela existente apenas os arquivos que ainda não foram processados.",
+      "code": "COPY INTO pedidos_bronze\nFROM '/Volumes/estudos/trama/arquivos/pedidos/'\nFILEFORMAT = CSV\nFORMAT_OPTIONS ('header' = 'true', 'inferSchema' = 'true');",
+      "dialect": "Databricks SQL",
+      "source": {
+        "label": "Databricks — COPY INTO",
+        "url": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into"
+      },
+      "use": "Cargas repetidas de uma pasta que recebe arquivos novos.",
+      "result": "Na primeira vez, as linhas de todos os arquivos. Ao repetir sem arquivos novos, zero linhas.",
+      "steps": [
+        "A tabela de destino precisa existir.",
+        "Os arquivos já carregados são ignorados.",
+        "VALIDATE confere os dados sem gravar."
+      ],
+      "pitfall": "Um arquivo alterado com o mesmo nome não é recarregado, e linhas repetidas dentro dos arquivos não são removidas. Confira se os tipos inferidos combinam com os da tabela."
+    },
+    {
+      "id": "ref-079",
+      "tool": "Databricks",
+      "category": "Delta Lake",
+      "name": "DESCRIBE HISTORY / VERSION AS OF / RESTORE",
+      "description": "Mostra as versões de uma tabela, lê uma versão antiga e volta a ela.",
+      "code": "DESCRIBE HISTORY clientes;\n\nSELECT * FROM clientes VERSION AS OF 1;\n\nRESTORE TABLE clientes TO VERSION AS OF 1;",
+      "dialect": "Databricks SQL / Delta Lake",
+      "source": {
+        "label": "Databricks — histórico de tabelas",
+        "url": "https://docs.databricks.com/aws/en/tables/history"
+      },
+      "use": "Investigar uma mudança inesperada ou desfazer uma escrita errada.",
+      "result": "O histórico, os dados daquela versão e, após o RESTORE, uma nova versão com o conteúdo antigo.",
+      "steps": [
+        "Encontre o número da versão no histórico.",
+        "Leia a versão antiga e confirme que é a correta.",
+        "Restaure e confira a contagem de linhas."
+      ],
+      "pitfall": "Por padrão, conte apenas com os últimos 7 dias, porque arquivos de dados antigos podem ser removidos. Histórico não é backup."
+    },
+    {
+      "id": "ref-080",
+      "tool": "Databricks",
+      "category": "Qualidade",
+      "name": "CONSTRAINT … EXPECT",
+      "description": "Declara uma regra de qualidade em um pipeline declarativo.",
+      "code": "CREATE OR REFRESH MATERIALIZED VIEW pedidos_validos (\n  CONSTRAINT valor_positivo\n    EXPECT (total_amount >= 0)\n    ON VIOLATION DROP ROW\n)\nAS SELECT * FROM pedidos_bronze_ldp;",
+      "dialect": "Databricks SQL · pipelines",
+      "source": {
+        "label": "Databricks — regras de qualidade",
+        "url": "https://docs.databricks.com/aws/en/ldp/expectations"
+      },
+      "use": "Contar, descartar ou barrar linhas inválidas durante a atualização.",
+      "result": "A tabela sem as linhas inválidas e a contagem de violações nas métricas do pipeline.",
+      "steps": [
+        "Sem ON VIOLATION, a linha entra e é contada.",
+        "DROP ROW descarta a linha.",
+        "FAIL UPDATE interrompe a atualização."
+      ],
+      "pitfall": "Só funciona dentro de um pipeline. Descartar linhas sem acompanhar a contagem esconde problemas na origem."
+    },
+    {
+      "id": "ref-081",
+      "tool": "Power BI / DAX",
+      "category": "Segurança",
+      "name": "RLS com USERPRINCIPALNAME",
+      "description": "Filtra as linhas que cada pessoa vê a partir de quem abriu o relatório.",
+      "code": "[UserEmail] = USERPRINCIPALNAME()",
+      "dialect": "DAX · regra de papel",
+      "source": {
+        "label": "Microsoft Learn — RLS com Power BI",
+        "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+      },
+      "use": "Mostrar a cada pessoa apenas a região ou a equipe dela.",
+      "result": "Quem tem o papel Leitor no workspace vê só as linhas em que a expressão é verdadeira.",
+      "steps": [
+        "Crie o papel no Power BI Desktop.",
+        "Escreva a regra na tabela de acesso.",
+        "Associe as pessoas ao papel no serviço e teste."
+      ],
+      "pitfall": "Administrador, Membro e Colaborador do workspace não são restringidos pelo RLS."
+    },
+    {
+      "id": "ref-082",
+      "tool": "Power Query / M",
+      "category": "Erros",
+      "name": "try … otherwise / catch",
+      "description": "Trata um erro com um valor padrão ou com uma função que lê a falha.",
+      "code": "try Number.FromText([valor], \"en-US\") otherwise null\n\ntry Number.FromText([valor], \"en-US\") catch (e) => e[Message]",
+      "dialect": "Power Query M",
+      "source": {
+        "label": "Microsoft Learn — erros em M",
+        "url": "https://learn.microsoft.com/en-us/powerquery-m/m-spec-error-handling"
+      },
+      "use": "Converter uma coluna com alguns valores inválidos sem perder o registro deles.",
+      "result": "O número convertido ou, em caso de erro, null na primeira forma e a mensagem na segunda.",
+      "steps": [
+        "try avalia a expressão.",
+        "otherwise devolve um valor fixo se houver erro.",
+        "catch recebe os detalhes do erro."
+      ],
+      "pitfall": "Não troque erros por zero sem registrar quais linhas falharam."
+    },
+    {
+      "id": "ref-083",
+      "tool": "Google Sheets",
+      "category": "Integração",
+      "name": "IMPORTRANGE",
+      "description": "Traz um intervalo de outra planilha.",
+      "code": "=IMPORTRANGE(\"URL_DA_PLANILHA\"; \"resumo!A1:C20\")",
+      "dialect": "Google Planilhas · separador ;",
+      "source": {
+        "label": "Google — IMPORTRANGE",
+        "url": "https://support.google.com/docs/answer/3093340?hl=pt-BR"
+      },
+      "use": "Reunir resumos de arquivos diferentes.",
+      "result": "O intervalo importado, depois que o acesso entre as planilhas for permitido.",
+      "steps": [
+        "Informe o endereço da planilha.",
+        "Informe a aba e o intervalo.",
+        "Na primeira vez, clique em Permitir acesso."
+      ],
+      "pitfall": "Depois da permissão, qualquer editor do destino pode puxar dados da origem."
+    },
+    {
+      "id": "ref-084",
+      "tool": "Data Studio (antigo Looker Studio)",
+      "category": "Cálculo",
+      "name": "Razão com agregação",
+      "description": "Calcula uma razão que continua certa no total.",
+      "code": "SUM(receita) / SUM(pedidos)",
+      "dialect": "Data Studio · campo calculado",
+      "source": {
+        "label": "Google Cloud — campos calculados",
+        "url": "https://docs.cloud.google.com/data-studio/about-calculated-fields"
+      },
+      "use": "Ticket médio, taxa de conversão e outras divisões.",
+      "result": "A razão recalculada em cada linha e no total, em vez da média das linhas.",
+      "steps": [
+        "Some o numerador.",
+        "Some o denominador.",
+        "Divida as somas."
+      ],
+      "pitfall": "A média simples de percentuais só acerta por coincidência, quando os grupos têm o mesmo tamanho."
+    },
+    {
+      "id": "ref-085",
+      "tool": "Looker / LookML",
+      "category": "Relações",
+      "name": "join com relationship",
+      "description": "Declara como duas views se relacionam para que as somas não se repitam.",
+      "code": "explore: orders {\n  join: order_items {\n    type: left_outer\n    relationship: one_to_many\n    sql_on: ${orders.order_id} = ${order_items.order_id} ;;\n  }\n}",
+      "dialect": "LookML",
+      "source": {
+        "label": "Google Cloud — joins em LookML",
+        "url": "https://docs.cloud.google.com/looker/docs/working-with-joins"
+      },
+      "use": "Consultar pedidos e itens no mesmo Explore.",
+      "result": "Receita correta mesmo com vários itens por pedido, se as chaves primárias forem únicas.",
+      "steps": [
+        "Declare uma chave primária em cada view.",
+        "Escolha a relação do ponto de vista do Explore.",
+        "Compare o total antes e depois do join."
+      ],
+      "pitfall": "Sem relationship, o Looker assume many_to_one, o que infla somas quando a relação real é outra."
+    },
+    {
+      "id": "ref-086",
+      "tool": "Google Cloud / BigQuery",
+      "category": "Custo",
+      "name": "PARTITION BY / require_partition_filter",
+      "description": "Divide a tabela e obriga as consultas a filtrar a coluna de partição.",
+      "code": "CREATE TABLE estudos.pedidos_part\nPARTITION BY order_date\nOPTIONS (require_partition_filter = TRUE)\nAS SELECT * FROM estudos.pedidos;",
+      "dialect": "GoogleSQL",
+      "source": {
+        "label": "Google Cloud — criar tabelas particionadas",
+        "url": "https://docs.cloud.google.com/bigquery/docs/creating-partitioned-tables"
+      },
+      "use": "Tabelas grandes consultadas quase sempre por período.",
+      "result": "Consultas com filtro leem só as partições necessárias; sem filtro, são recusadas.",
+      "steps": [
+        "Escolha uma coluna de data usada nos filtros.",
+        "Crie a tabela a partir da original.",
+        "Compare os bytes estimados antes e depois."
+      ],
+      "pitfall": "No sandbox, partições por data vencem 60 dias após a data da partição. Dados antigos podem sumir assim que são carregados."
     }
   ]
 }

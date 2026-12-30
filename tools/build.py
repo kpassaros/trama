@@ -33,6 +33,15 @@ def validate(tracks,lessons,refs):
         if not source.get('url','').startswith('https://'): raise ValueError('Fonte precisa ser HTTPS: '+str(source))
     return track_ids
 
+def validate_roadmap(roadmap,lessons):
+    """O roteiro precisa conter cada aula exatamente uma vez."""
+    listed=[x for s in roadmap['stages'] for x in s['lessons']]; known={l['id'] for l in lessons}
+    if len(listed)!=len(set(listed)): raise ValueError('Aula repetida no roteiro')
+    if set(listed)!=known: raise ValueError('Roteiro e aulas divergem: '+', '.join(sorted(set(listed)^known)))
+    for s in roadmap['stages']:
+        for key in ('id','name','why','project','criteria','answer'):
+            if not s.get(key): raise ValueError(f'Campo obrigatório ausente no roteiro: {key}')
+
 def validate_config(cfg):
     for key in ('portfolio_url','contact_url','linkedin_url'):
         value=cfg.get('creator',{}).get(key)
@@ -59,6 +68,8 @@ def build():
     lessons=[read(p) for p in sorted((ROOT/'content/lessons').glob('*.json'))]
     refs=read(ROOT/'content/reference.json')['items']
     validate(tracks,lessons,refs)
+    roadmap=read(ROOT/'content/roadmap.json')
+    validate_roadmap(roadmap,lessons)
     # Gate de configuração: enabled não dispensa consentimento individual no navegador.
     validate_config(cfg)
     if OUT.exists(): shutil.rmtree(OUT)
@@ -69,6 +80,7 @@ def build():
         target=encoded.with_suffix('')
         if not target.exists(): target.write_bytes(base64.b64decode(encoded.read_text(),validate=True))
         encoded.unlink()
+    shutil.copytree(ROOT/'content/data',OUT/'dados',dirs_exist_ok=True)
     if (ROOT/'docs').exists():
         shutil.copytree(ROOT/'docs',OUT/'docs',dirs_exist_ok=True)
         for encoded in (OUT/'docs').rglob('*.base64'):
@@ -76,7 +88,7 @@ def build():
             if not target.exists(): target.write_bytes(base64.b64decode(encoded.read_text(),validate=True))
             encoded.unlink()
     from views import render_site
-    render_site(cfg,tracks,lessons,refs,OUT)
+    render_site(cfg,tracks,lessons,refs,OUT,roadmap)
     print(f'Gerado: {len(tracks)} trilhas, {len(lessons)} aulas, {len(refs)} referências rápidas. Saída: public/')
 if __name__=='__main__':
     try: build()

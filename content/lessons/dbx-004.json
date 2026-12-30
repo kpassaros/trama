@@ -11,7 +11,8 @@
     {
       "heading": "Defina contrato da execução",
       "paragraphs": [
-        "Documente entrada, intervalo de processamento, saída, owner, frequência e atraso tolerado. Separe reexecução de backfill e identifique quais etapas podem rodar em paralelo. Use parâmetros explícitos em vez de valores fixos ocultos."
+        "Documente entrada, intervalo de processamento, saída, owner, frequência e atraso tolerado. Separe reexecução de backfill e identifique quais etapas podem rodar em paralelo. Use parâmetros explícitos em vez de valores fixos ocultos.",
+        "Na interface e na documentação atuais, o recurso se chama Lakeflow Jobs; materiais antigos usam o nome Workflows. O laboratório 5 desta trilha monta um job completo e mostra como reparar uma falha."
       ]
     },
     {
