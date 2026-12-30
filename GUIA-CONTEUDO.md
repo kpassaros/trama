@@ -38,13 +38,17 @@ Em `content/reference.json`, copie um item e dê um ID único. Campos: `id`, `to
 
 `content/roadmap.json` define as etapas: `lessons` (ordem das aulas), `project`, `criteria` e `answer`. Os CSVs ficam em `content/data/` e são publicados em `dados/`. Se mudar um valor nos CSVs ou um resultado prometido em uma aula, atualize também `tools/qa_dados.py`, que recalcula os números em SQLite.
 
+### Vídeo de uma aula
+
+Coloque três arquivos com o mesmo nome em `content/videos/`: `.mp4` (até cerca de 6 MB), `.vtt` (legenda) e `.jpg` (capa). Na aula, preencha `"video": {"file": "sql-002", "seconds": 121, "summary": "..."}`. O build falha se faltar algum arquivo. O vídeo só é baixado quando a pessoa clica. O GitHub Pages aceita até 1 GB por site.
+
 ## 5. Revisar e publicar
 
 O build recria `public/`: nunca edite somente o HTML gerado, porque será sobrescrito. Abra `public/index.html` ou use o servidor local, confira o card da trilha, ordem de aulas, revisão, código e links. A inclusão gera catálogo, busca, contagens, páginas e links entre aulas automaticamente.
 
 O workflow do GitHub Pages também roda o build a cada push em `main`, quando o repositório e Pages estiverem configurados. Um commit não garante deploy: confira os checks e o endereço publicado. A publicação inicial está disponível no GitHub Pages; cada atualização deve ser conferida separadamente.
 
-O formato atual cobre aulas com texto, código, exercícios opcionais, revisão e fontes. Recursos novos como quizzes com correção, vídeos próprios ou CMS podem exigir alteração dos templates. Não adicione progresso individual ou coleta de dados sem nova autorização.
+O formato atual cobre aulas com texto, código, exercícios opcionais, revisão e fontes. Recursos novos como quizzes com correção ou CMS podem exigir alteração dos templates. Não adicione progresso individual ou coleta de dados sem nova autorização.
 
 ### Ícones e exemplos em linguagens diferentes
 

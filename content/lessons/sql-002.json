@@ -6,6 +6,11 @@
   "minutes": 11,
   "objective": "Escolher um tipo de JOIN e conferir a cardinalidade antes de interpretar totais.",
   "intro": "Um join combina linhas por uma chave. O risco menos óbvio não é o comando falhar: é a consulta retornar linhas duplicadas porque a relação entre as tabelas não é a esperada. Desenhe a granularidade de cada lado antes de combinar.",
+  "video": {
+    "file": "sql-002",
+    "seconds": 121,
+    "summary": "Por que um total passa de 1.670,00 para 2.630,00 depois de um JOIN, e como corrigir em dois passos."
+  },
   "prerequisites": "Conforto com SELECT e WHERE.",
   "sections": [
     {

@@ -30,3 +30,6 @@ Texto de ensino e exemplos editoriais vinculam documentação oficial por aula e
 
 ## Material de estudo do Databricks
 Os laboratórios da trilha Databricks seguem a sequência de temas do curso *Get Started with Data Engineering on Databricks*, da Databricks Academy. Textos, dados e exercícios foram escritos para a Trama, e nenhum arquivo do curso é redistribuído. Databricks é marca da Databricks, Inc.; o projeto não tem vínculo com a empresa.
+
+## Vídeos das aulas
+Roteiro, animação e música foram feitos para a Trama. A narração é sintética, gerada no Gemini. O jazz de fundo é uma composição original tocada com os instrumentos do banco GeneralUser GS, de S. Christian Collins, cuja licença permite o uso em músicas próprias, inclusive comerciais.
