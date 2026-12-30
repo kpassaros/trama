@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:01.000 --> 00:00:05.299
+Uma loja recebeu mil seiscentos e setenta reais em pedidos pagos.
+
+2
+00:00:05.639 --> 00:00:09.759
+Depois de um JOIN, o mesmo total virou dois mil seiscentos e trinta.
+
+3
+00:00:10.160 --> 00:00:13.500
+Nenhum erro apareceu na tela. De onde saiu essa diferença?
+
+4
+00:00:14.349 --> 00:00:15.929
+Primeiro, o que é um JOIN?
+
+5
+00:00:16.250 --> 00:00:18.929
+É o comando que combina as linhas de duas tabelas.
+
+6
+00:00:19.190 --> 00:00:23.130
+Para isso, ele compara uma coluna que existe nas duas. Essa coluna é a chave.
+
+7
+00:00:23.980 --> 00:00:28.260
+A primeira tabela é a de pedidos. Cada pedido aparece uma única vez.
+
+8
+00:00:28.560 --> 00:00:31.840
+O pedido cento e um, por exemplo, vale cento e cinquenta reais.
+
+9
+00:00:32.690 --> 00:00:37.510
+A segunda tabela é a de itens. Aqui, cada linha é um produto, e não um pedido.
+
+10
+00:00:37.830 --> 00:00:42.409
+Por isso, o cento e um aparece duas vezes: uma para os cadernos e outra para as canetas.
+
+11
+00:00:43.259 --> 00:00:48.319
+Agora, o JOIN. Ele pega o pedido cento e um e procura todas as linhas de itens com esse número.
+
+12
+00:00:48.639 --> 00:00:51.100
+Como encontra duas, o resultado também tem duas.
+
+13
+00:00:51.380 --> 00:00:54.820
+E o valor do pedido, cento e cinquenta, é copiado em cada uma delas.
+
+14
+00:00:55.670 --> 00:01:00.230
+Quando você soma essa coluna, o pedido conta trezentos reais, em vez de cento e cinquenta.
+
+15
+00:01:01.080 --> 00:01:05.140
+O mesmo acontece com todo pedido que tem mais de um item. Nesta loja, são quatro.
+
+16
+00:01:05.439 --> 00:01:10.359
+Juntos, eles colocam novecentos e sessenta reais a mais no total. É essa a diferença.
+
+17
+00:01:11.209 --> 00:01:14.049
+Talvez você pense em usar DISTINCT para tirar as repetições.
+
+18
+00:01:14.309 --> 00:01:18.649
+Só que essas linhas não são iguais: o produto muda. Então o DISTINCT não remove nenhuma.
+
+19
+00:01:19.499 --> 00:01:21.619
+A solução é resumir antes de juntar.
+
+20
+00:01:21.959 --> 00:01:25.959
+No primeiro passo, agrupamos os itens por pedido e somamos as quantidades.
+
+21
+00:01:26.299 --> 00:01:30.199
+O cento e um, que tinha duas linhas, passa a ter só uma, com quinze unidades.
+
+22
+00:01:30.579 --> 00:01:33.260
+No segundo passo, fazemos o JOIN com essa tabela resumida.
+
+23
+00:01:33.560 --> 00:01:37.460
+Agora é uma linha para uma linha, e o total volta a ser mil seiscentos e setenta.
+
+24
+00:01:38.330 --> 00:01:42.170
+Leve este teste para o seu trabalho: conte as linhas antes e depois do JOIN.
+
+25
+00:01:42.630 --> 00:01:44.890
+Aqui, eram sete e viraram onze.
+
+26
+00:01:45.369 --> 00:01:48.929
+Se o número cresceu sem você esperar, pare e procure a chave que se repete.
+
+27
+00:01:49.779 --> 00:01:50.979
+Agora é a sua vez.
+
+28
+00:01:51.379 --> 00:01:54.259
+Abra a aula no Trama e repita a conta com os mesmos dados.
