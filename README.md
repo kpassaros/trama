@@ -1,7 +1,10 @@
 # trama
 ### Conhecimento em conexão. Código com contexto.
 
-![Trama — rede de conhecimento](assets/brand/trama-logo.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/trama-logo-inverse.svg">
+  <img alt="Trama" src="assets/brand/trama-logo.svg" width="420">
+</picture>
 
 ![HTML](https://img.shields.io/badge/HTML-20505A?style=flat-square&logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-7563AD?style=flat-square&logo=css&logoColor=white)
