@@ -32,6 +32,8 @@ for file in files:
  assert len(p.links)==6
  for link in p.links:
   assert link['target']=='_blank' and {'noopener','noreferrer'}<=set(link['rel'].split())
+if cfg['analytics']['enabled']:
+ assert f"de até {cfg['analytics']['consent_days']} dias" in (R/'public/privacidade.html').read_text(),'Prazo do aviso difere da configuração'
 js=(R/'assets/analytics.js').read_text()
 assert 'send_page_view:false' in js and 'allow_google_signals:false' in js
 assert 'allow_ad_personalization_signals:false' in js and "script.referrerPolicy='no-referrer'" in js
