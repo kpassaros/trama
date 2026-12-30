@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:03.435
+A Ana fez três pedidos nesta loja.
+
+00:00:03.435 --> 00:00:06.800
+Quanto cada compra mudou em relação à anterior?
+
+00:00:07.520 --> 00:00:11.860
+Com GROUP BY, você perderia as linhas e ficaria só com o total.
+
+00:00:11.860 --> 00:00:13.720
+E aqui precisamos das três.
+
+00:00:14.570 --> 00:00:16.981
+É para isso que servem as funções de janela.
+
+00:00:16.981 --> 00:00:21.090
+Elas fazem a conta olhando para um conjunto de linhas, mas não juntam nada.
+
+00:00:21.350 --> 00:00:25.250
+Entram três linhas, saem três linhas, com uma coluna a mais.
+
+00:00:26.180 --> 00:00:30.940
+A palavra que abre a janela é OVER. Dentro dela, você responde duas perguntas.
+
+00:00:31.790 --> 00:00:36.209
+A primeira: quais linhas fazem parte do mesmo grupo? É o PARTITION BY.
+
+00:00:36.209 --> 00:00:39.870
+Aqui, separamos por cliente, e a conta recomeça a cada um.
+
+00:00:40.590 --> 00:00:45.430
+A segunda: em que ordem? É o ORDER BY. Aqui, usamos a data.
+
+00:00:46.280 --> 00:00:51.560
+Com ROW NUMBER, cada pedido da Ana ganha uma posição: um, dois e três.
+
+00:00:52.430 --> 00:00:54.775
+Com LAG, cada linha enxerga a anterior.
+
+00:00:54.775 --> 00:00:59.465
+O primeiro pedido foi de cento e cinquenta reais, e antes dele não havia nada.
+
+00:00:59.465 --> 00:01:01.690
+Por isso, o valor anterior vem vazio.
+
+00:01:01.870 --> 00:01:05.382
+O segundo foi de oitenta, e enxerga os cento e cinquenta.
+
+00:01:05.382 --> 00:01:08.770
+O terceiro foi de duzentos e dez, e enxerga os oitenta.
+
+00:01:09.620 --> 00:01:11.815
+Com SUM, você consegue o acumulado:
+
+00:01:11.815 --> 00:01:16.580
+cento e cinquenta, depois duzentos e trinta, depois quatrocentos e quarenta.
+
+00:01:16.740 --> 00:01:22.980
+Diga na consulta que a soma vai do início até a linha atual, para o resultado não depender do padrão do banco.
+
+00:01:23.830 --> 00:01:26.362
+A janela também ajuda a tratar repetições.
+
+00:01:26.362 --> 00:01:30.400
+No arquivo original da loja, o pedido cento e nove veio duas vezes.
+
+00:01:30.400 --> 00:01:32.450
+São doze linhas para onze pedidos.
+
+00:01:33.300 --> 00:01:36.607
+Numere as linhas de cada pedido e fique só com a número um.
+
+00:01:36.607 --> 00:01:38.120
+O arquivo volta a ter onze.
+
+00:01:38.460 --> 00:01:39.133
+Mas atenção:
+
+00:01:39.133 --> 00:01:43.900
+se as linhas repetidas forem diferentes, é você quem precisa decidir qual delas vale.
+
+00:01:44.850 --> 00:01:47.743
+Antes de usar uma janela, responda em voz alta:
+
+00:01:47.743 --> 00:01:49.774
+separo por quê, e ordeno por quê?
+
+00:01:49.774 --> 00:01:53.590
+Se puder haver empate, acrescente uma segunda coluna na ordem.
+
+00:01:53.970 --> 00:01:58.690
+Agora é a sua vez. Abra a aula no Trama e numere os pedidos de cada cliente.

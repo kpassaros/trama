@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.449
+O maior pedido desta loja é de quinhentos reais.
+
+00:00:04.449 --> 00:00:06.820
+Mas a consulta respondeu noventa.
+
+00:00:07.120 --> 00:00:10.960
+O comando estava certo. O problema estava no tipo da coluna.
+
+00:00:11.890 --> 00:00:14.571
+O valor tinha sido gravado como texto.
+
+00:00:14.571 --> 00:00:19.370
+E texto é comparado como em um dicionário, um caractere de cada vez.
+
+00:00:19.670 --> 00:00:21.206
+Nove vem depois de cinco.
+
+00:00:21.206 --> 00:00:24.830
+Por isso, para o banco, noventa ficou maior que quinhentos.
+
+00:00:25.700 --> 00:00:31.180
+A solução é converter o texto em número antes de comparar. O comando é o CAST.
+
+00:00:31.580 --> 00:00:34.860
+Depois da conversão, o maior valor volta a ser quinhentos.
+
+00:00:35.710 --> 00:00:37.754
+Só que a conversão pode falhar.
+
+00:00:37.754 --> 00:00:42.370
+Se alguém digitou a combinar no campo de valor, não existe número ali.
+
+00:00:42.730 --> 00:00:46.410
+Antes de converter, procure os valores que não parecem número.
+
+00:00:47.260 --> 00:00:50.577
+Com texto, o problema mais comum é invisível.
+
+00:00:50.577 --> 00:00:56.400
+Para muitos bancos, pago com um espaço no final é diferente de pago sem espaço.
+
+00:00:56.860 --> 00:01:01.691
+O TRIM remove os espaços das pontas. O LOWER coloca tudo em minúsculas.
+
+00:01:01.691 --> 00:01:03.800
+Assim, a comparação fica justa.
+
+00:01:04.650 --> 00:01:07.845
+Agora, as datas. Zero cinco, barra, zero um:
+
+00:01:07.845 --> 00:01:12.130
+é cinco de janeiro ou primeiro de maio? Depende de quem lê.
+
+00:01:12.390 --> 00:01:17.170
+Escreva primeiro o ano, depois o mês e o dia. Assim, não sobra dúvida.
+
+00:01:18.020 --> 00:01:23.533
+Para filtrar março, comece no dia primeiro de março e pare antes de primeiro de abril.
+
+00:01:23.533 --> 00:01:25.520
+Nesta loja, são quatro pedidos.
+
+00:01:25.880 --> 00:01:31.880
+Se você parar no dia trinta e um e a coluna também guardar a hora, pode perder quase todo o último dia.
+
+00:01:32.730 --> 00:01:33.817
+Um último cuidado:
+
+00:01:33.817 --> 00:01:38.650
+os nomes dessas funções mudam de um banco para outro, principalmente os de data.
+
+00:01:38.950 --> 00:01:41.430
+Confira na documentação do banco que você usa.
+
+00:01:42.320 --> 00:01:46.303
+Quando um resultado parecer estranho, olhe primeiro o tipo da coluna.
+
+00:01:46.303 --> 00:01:50.460
+Muitas vezes, a conta está certa, e o dado é que está no formato errado.
+
+00:01:50.960 --> 00:01:51.953
+Agora é a sua vez.
+
+00:01:51.953 --> 00:01:55.430
+Abra a aula no Trama e encontre essas funções para o seu banco.

@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.800
+Uma loja tem onze pedidos. Sete estão pagos.
+
+00:00:05.240 --> 00:00:09.160
+Você pede ao banco os que não estão pagos, e ele devolve três.
+
+00:00:09.780 --> 00:00:14.800
+Sete mais três são dez. Onde foi parar o pedido que falta?
+
+00:00:15.650 --> 00:00:18.270
+Antes de responder, vamos entender a consulta.
+
+00:00:18.750 --> 00:00:23.071
+A primeira pergunta é sempre a mesma: o que representa uma linha?
+
+00:00:23.071 --> 00:00:25.530
+Nesta tabela, cada linha é um pedido.
+
+00:00:26.820 --> 00:00:29.676
+O SELECT escolhe as colunas que você quer ver.
+
+00:00:29.676 --> 00:00:32.780
+Por exemplo, o número do pedido, a data e o valor.
+
+00:00:33.440 --> 00:00:35.940
+O FROM diz de qual tabela elas vêm.
+
+00:00:37.150 --> 00:00:42.750
+O WHERE escolhe as linhas. Vamos pedir só os pedidos pagos de janeiro.
+
+00:00:42.910 --> 00:00:47.044
+A loja teve três pedidos em janeiro, mas um deles está pendente.
+
+00:00:47.044 --> 00:00:50.790
+Então o resultado tem dois: o cento e um e o cento e três.
+
+00:00:52.020 --> 00:00:53.395
+Repare no filtro de data.
+
+00:00:53.395 --> 00:00:57.520
+Ele começa em primeiro de janeiro e vai até antes de primeiro de fevereiro.
+
+00:00:58.100 --> 00:01:01.480
+Assim, o mês inteiro entra, até o último minuto do dia trinta e um.
+
+00:01:02.890 --> 00:01:05.062
+O ORDER BY coloca o resultado em ordem.
+
+00:01:05.062 --> 00:01:08.570
+Sem ele, o banco pode devolver as linhas em qualquer sequência.
+
+00:01:09.170 --> 00:01:11.530
+Use quando a ordem fizer parte da pergunta.
+
+00:01:12.560 --> 00:01:17.620
+Agora, o pedido que sumiu. É o cento e oito, e o status dele está vazio.
+
+00:01:18.280 --> 00:01:20.699
+No banco, esse vazio se chama NULL.
+
+00:01:20.699 --> 00:01:25.260
+Ele não quer dizer zero, nem texto em branco. Quer dizer: não sei.
+
+00:01:26.190 --> 00:01:31.710
+Quando você pergunta se um valor desconhecido é diferente de pago, a resposta também é desconhecida.
+
+00:01:32.330 --> 00:01:35.403
+E o WHERE só mantém as linhas em que a resposta é sim.
+
+00:01:35.403 --> 00:01:38.590
+Por isso, o cento e oito fica de fora, sem nenhum aviso.
+
+00:01:39.920 --> 00:01:42.644
+Para encontrar esse pedido, use IS NULL.
+
+00:01:42.644 --> 00:01:45.640
+Usar o sinal de igual com NULL não funciona.
+
+00:01:46.260 --> 00:01:48.240
+Com ele na conta, voltamos aos onze.
+
+00:01:49.490 --> 00:01:54.254
+Leve este hábito para o seu trabalho: some as partes e compare com o total.
+
+00:01:54.254 --> 00:01:57.430
+Se faltar alguma linha, procure os valores vazios.
+
+00:01:58.230 --> 00:01:59.337
+Agora é a sua vez.
+
+00:01:59.337 --> 00:02:03.030
+Abra a aula no Trama e faça a mesma consulta para fevereiro.

@@ -6,6 +6,7 @@
   "minutes": 9,
   "objective": "Montar uma consulta pequena e previsível usando seleção de colunas, filtros e ordenação.",
   "intro": "Pergunta de trabalho: quais pedidos pagos foram feitos em determinado período? SQL transforma a pergunta em seleção, filtragem e apresentação. Os nomes e linhas dos exemplos são didáticos. A sintaxe deste exemplo é comum a Databricks SQL, PostgreSQL e SQL Server, mas sempre confirme a versão do seu banco.",
+  "video": {"file": "sql-001", "seconds": 130, "summary": "Por que sete pagos mais três não pagos não somam onze pedidos, e como achar o que falta."},
   "prerequisites": "Nenhum.",
   "sections": [
     {

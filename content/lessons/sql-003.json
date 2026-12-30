@@ -6,6 +6,7 @@
   "minutes": 10,
   "objective": "Agrupar dados na granularidade certa e diferenciar WHERE de HAVING.",
   "intro": "Uma tabela transacional tem várias linhas por entidade. Para responder “total por mês e status”, agrupe pelas dimensões da pergunta e agregue as medidas. O resultado passa a ter uma linha por combinação das colunas agrupadas.",
+  "video": {"file": "sql-003", "seconds": 130, "summary": "Por que duas contagens da mesma tabela dão onze e dez, e quando usar WHERE ou HAVING."},
   "prerequisites": "SELECT, filtros e a noção de granularidade.",
   "sections": [
     {

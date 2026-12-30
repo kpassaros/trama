@@ -6,6 +6,7 @@
   "minutes": 12,
   "objective": "Separar uma consulta em etapas nomeadas, tornar regras explícitas e tratar nulos com intenção.",
   "intro": "Quando a consulta cresce, dividir o raciocínio em etapas ajuda a conferir a origem de cada métrica. Um CTE (`WITH`) nomeia uma subconsulta dentro da mesma instrução; não é, por padrão, uma tabela permanente nem garantia de materialização.",
+  "video": {"file": "sql-004", "seconds": 126, "summary": "Como dividir uma pergunta em etapas com nome, e o que fazer com quem não comprou."},
   "prerequisites": "Filtros, agregações e tratamento básico de NULL.",
   "sections": [
     {

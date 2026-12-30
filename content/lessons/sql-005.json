@@ -6,6 +6,7 @@
   "minutes": 13,
   "objective": "Usar OVER para calcular rankings e comparações mantendo cada linha do resultado.",
   "intro": "GROUP BY reduz muitas linhas a uma por grupo. Uma função de janela calcula sobre linhas relacionadas e mantém linhas individuais. Isso serve para ranking por cliente, diferença para o período anterior ou acumulado, mas é necessário declarar partição, ordenação e, em alguns casos, janela móvel.",
+  "video": {"file": "sql-005", "seconds": 125, "summary": "Como comparar cada compra com a anterior, somar aos poucos e tirar linhas repetidas."},
   "prerequisites": "CTEs, ordenação determinística e SELECT.",
   "sections": [
     {
