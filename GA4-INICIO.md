@@ -31,7 +31,7 @@ Status: integração preparada na branch de revisão com ID `G-4SFQY2C6J3` infor
 
 ## Consentimento e privacidade implementados
 - Basic opt-in: nenhuma tag ou ping GA4 antes de aceite. Recusar não limita o portal.
-- Aviso em `privacidade.html`; escolha, versão e validade por até 180 dias no armazenamento local. Com armazenamento bloqueado, a escolha pode valer só na página atual.
+- Aviso em `privacidade.html`; escolha, versão e validade por até 365 dias (`consent_days` em `config.json`) no armazenamento local. Com armazenamento bloqueado, a escolha pode valer só na página atual.
 - Preferências no rodapé: revogação bloqueia novos disparos, remove cookies da Trama acessíveis ao site e recarrega páginas que já carregaram a tag. Não apaga dados já enviados. Alterações em outra aba são observadas por `storage`.
 - URL enviada é canônica sem parâmetros/hash; referrer enviado é reduzido à origem. Parâmetros/hash livres são removidos do endereço atual antes de carregar a tag, sem recarregar a página. A busca inicial já foi aplicada.
 - Cookies GA4 usam prefixo `trama`, domínio host-only e caminho `/trama/`, sem remover cookies do portfólio. Publicidade/Google Signals desativados no código.

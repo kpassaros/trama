@@ -14,6 +14,8 @@ try{
  const cmd=(method,params={})=>new Promise((resolve,reject)=>{const id=next++;const timer=setTimeout(()=>{pending.delete(id);reject(Error('Timeout '+method));},10000);pending.set(id,{resolve:x=>{clearTimeout(timer);resolve(x);},reject:e=>{clearTimeout(timer);reject(e);}});ws.send(JSON.stringify({id,method,params}));});
  const evaluate=async expression=>{const x=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(x.exceptionDetails)throw Error(x.exceptionDetails.text);return x.result.value;};
  await cmd('Page.enable');await cmd('Page.setLifecycleEventsEnabled',{enabled:true});await cmd('Runtime.enable');
+ // Entrada já respondida: o bloqueio de aceite é coberto em qa_analytics_browser.mjs.
+ await cmd('Page.addScriptToEvaluateOnNewDocument',{source:`try{localStorage.setItem('trama.analytics.consent.v1',JSON.stringify({version:1,choice:'denied',expiresAt:Date.now()+86400000}))}catch{}`});
  const load=async(file,width=1440,theme='dark')=>{
   await cmd('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<650});
   const url=pathToFileURL(path.join(root,'public',file)).href;
