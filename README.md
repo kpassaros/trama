@@ -20,11 +20,13 @@ A proposta é encurtar essa distância, sem substituir as fontes oficiais nem ap
 
 | Estudar | Consultar | Aplicar com consciência |
 |---|---|---|
-| 20 trilhas independentes e 44 aulas iniciais | 76 referências pesquisáveis com sintaxe colorida | Intenção, saída esperada, passos e armadilhas |
+| 20 trilhas e 70 aulas, ligadas por um roteiro em 6 etapas | 86 referências pesquisáveis com sintaxe colorida | Intenção, saída esperada, passos e armadilhas |
 | Objetivos, pré-requisitos e revisão | SQL, DAX, M, Excel, Power Fx, HTTP, automação, Fabric e web | Fontes oficiais e limites de ambiente |
-| Exemplos e exercícios opcionais | Código copiável, busca e filtros | Dados fictícios, sem credenciais |
+| Dados de prática com gabarito conferido | Código copiável, busca e filtros | Dados fictícios, sem credenciais |
 
-Trilhas iniciais: **Databricks, SQL, Microsoft Fabric, Power BI, Power Query, Excel, APIs & HTTP, Power Automate, Power Apps, Copilot Studio, HTML, CSS e JavaScript**.
+Trilhas: **SQL, Excel, Power Query, Google Sheets, Power BI, GA4, Data Studio, Looker, Databricks, Microsoft Fabric, Google Cloud, APIs & HTTP, Google Forms, Google Workspace, Power Automate, HTML, CSS, JavaScript, Power Apps e Copilot Studio**.
+
+**Por onde começar:** a página [Roteiro completo](https://kpassaros.github.io/trama/roteiro.html) ordena todas as aulas em seis etapas. Cada etapa tem um projeto com critérios de aceite e resultado para conferir, sempre com os mesmos dados fictícios.
 
 > O catálogo continuará crescendo por revisão editorial. As frentes futuras de Python, engenharia, arquitetura e ciência de dados estão no [plano de curadoria](PLANO-CURADORIA.md); não são cursos já concluídos.
 
@@ -56,6 +58,7 @@ As capturas abaixo são da versão aprovada. São servidas pelo endereço do Git
 
 ```text
 content/catalog.json + content/lessons/*.json + content/reference.json
+             + content/roadmap.json + content/data/*.csv
                               ↓
        tools/build.py → views.py + highlight.py
                               ↓
@@ -92,6 +95,7 @@ python -m py_compile tools/build.py tools/views.py tools/highlight.py
 node --check assets/site.js
 node --check assets/analytics.js
 python tools/qa_static.py
+python tools/qa_dados.py
 python tools/qa_regressions.py
 python tools/qa_analytics_static.py
 node tools/qa_examples.mjs
@@ -127,6 +131,10 @@ A licença da fonte não se estende automaticamente ao código, conteúdo ou mar
 
 No envio automatizado inicial, arquivos binários usam representações `.base64`, decodificadas pelo build sem dependência externa. O ZIP completo também contém os binários prontos. O site servido usa WOFF e WebP reais, não essas representações textuais. Se existir uma versão binária no source, ela tem prioridade sobre a representação codificada.
 
-## Ecossistema Google — conteúdo inicial
+## Ecossistema Google
 
-Inclui Workspace, Sheets, Forms, GA4, Looker Studio / Data Studio, Looker / LookML e Google Cloud. Cada trilha nova começa com uma aula e duas consultas, sem alegação de currículo completo. O guia [GA4 do zero](GA4-INICIO.md) mantém o caminho de criação da propriedade e documenta a integração opt-in, eventos e testes reais ainda pendentes. A atualização permanece em branch de revisão até merge/publicação.
+Inclui Workspace, Sheets, Forms, GA4, Data Studio (antigo Looker Studio), Looker / LookML e Google Cloud, com três aulas por trilha. O guia [GA4 do zero](GA4-INICIO.md) mantém o caminho de criação da propriedade e documenta a integração opt-in, os eventos e os testes reais ainda pendentes.
+
+## Databricks
+
+A trilha tem quatro aulas de base e cinco laboratórios. Os laboratórios seguem a sequência do curso oficial *Get Started with Data Engineering on Databricks*, com textos, dados e exercícios próprios da Trama. Os notebooks do curso não fazem parte deste repositório.

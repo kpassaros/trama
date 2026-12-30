@@ -1,3 +1,12 @@
+# Validação — roteiro completo e 26 aulas novas (dezembro de 2026)
+
+- O build gera 20 trilhas, 70 aulas, 86 referências e o roteiro. Ele falha se uma aula ficar fora do roteiro ou aparecer duas vezes.
+- `tools/qa_dados.py` recalcula em SQLite os totais que as aulas e o roteiro prometem para os dados de prática.
+- As fontes oficiais das aulas novas foram lidas em dezembro de 2026.
+- Não houve execução em contas reais de Databricks, Power BI, Power Platform, Looker, BigQuery ou Google Workspace. Os exemplos dessas ferramentas seguem a documentação e devem ser testados no seu ambiente.
+
+---
+
 # Validação local — Google, links profissionais e GA4 opt-in
 
 Atualização preparada para revisão em branch, não aprovada como release. O visual base da Trama já havia sido aprovado pelo autor. O build contém 20 trilhas, 44 aulas iniciais, 76 referências e 67 páginas HTML, incluindo privacidade.

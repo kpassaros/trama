@@ -1,0 +1,72 @@
+{
+  "id": "pq-003",
+  "track": "power-query",
+  "title": "Erros e mesclagens: separe o que falhou antes de carregar",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Tratar erros de conversão com try e catch, guardar os registros rejeitados e conferir uma mesclagem.",
+  "intro": "Um erro de tipo em uma linha pode derrubar a atualização inteira, e trocar todo erro por zero esconde o problema. A saída é decidir, por coluna, o que é aceitável e deixar o restante visível.",
+  "prerequisites": "Etapas aplicadas, tipos de dados e noções de M.",
+  "sections": [
+    {
+      "heading": "Entenda o que try devolve",
+      "paragraphs": [
+        "Sozinho, `try` devolve um registro que indica se houve erro e traz o valor ou os detalhes da falha. Com `otherwise`, ele devolve um valor padrão. Com `catch`, chama uma função que pode ler o erro e decidir o que fazer.",
+        "Use `otherwise null` quando a ausência for aceitável e o motivo não importar. Use `catch` quando você precisar registrar a mensagem."
+      ],
+      "code": "// valor padrão quando a conversão falha\ntry Number.FromText(\"abc\", \"en-US\") otherwise null\n\n// mensagem do erro, para auditoria\ntry Number.FromText(\"abc\", \"en-US\") catch (e) => e[Message]"
+    },
+    {
+      "heading": "Separe aceitos e rejeitados",
+      "paragraphs": [
+        "Crie uma coluna convertida e uma coluna com o motivo. A partir delas, faça duas consultas por referência: uma carrega os registros válidos e a outra lista os rejeitados com a causa. Assim o total de linhas sempre fecha: aceitos mais rejeitados é igual ao que entrou.",
+        "Informe a localidade na conversão. O texto 1.234 pode ser mil duzentos e trinta e quatro ou um vírgula duzentos e trinta e quatro, dependendo da cultura usada."
+      ],
+      "code": "let\n    Fonte = #table({\"pedido\", \"valor\"}, {{\"101\", \"150.00\"}, {\"102\", \"erro\"}}),\n    ComValor = Table.AddColumn(Fonte, \"valor_num\",\n        each try Number.FromText([valor], \"en-US\") otherwise null, type nullable number),\n    ComMotivo = Table.AddColumn(ComValor, \"motivo\",\n        each if [valor_num] = null then \"valor inválido\" else null, type nullable text)\nin\n    ComMotivo"
+    },
+    {
+      "heading": "Mesclar é um JOIN: confira a chave",
+      "paragraphs": [
+        "`Table.NestedJoin` cria uma coluna com a tabela relacionada, que você expande depois. `JoinKind.LeftOuter` mantém todas as linhas da esquerda; `JoinKind.LeftAnti` mostra só as que não encontraram par.",
+        "Antes de expandir, verifique se a chave é única na tabela da direita. Se não for, a expansão multiplica linhas e infla as somas. Compare a contagem de linhas antes e depois."
+      ],
+      "code": "let\n    Orfaos = Table.NestedJoin(\n        Pedidos, {\"customer_id\"},\n        Clientes, {\"customer_id\"},\n        \"cliente\", JoinKind.LeftAnti)\nin\n    Table.RowCount(Orfaos)\n// dados de prática: 1 (pedido 107, cliente C09)"
+    },
+    {
+      "heading": "Remover duplicidade é uma decisão",
+      "paragraphs": [
+        "`Table.Distinct` sobre a tabela inteira remove linhas idênticas. Sobre uma única coluna, mantém uma linha por chave e descarta as outras, mesmo que tenham valores diferentes. Primeiro liste as chaves repetidas, depois decida qual registro vale."
+      ]
+    }
+  ],
+  "exercise": "Importe pedidos.csv e clientes.csv. Critérios de aceite: 12 linhas na entrada, 11 depois de remover a linha idêntica do pedido 109, 1 pedido sem cliente cadastrado e 1 pedido sem status. Entregue uma consulta de pedidos válidos e outra de pendências com o motivo.",
+  "pitfalls": [
+    "Trocar todos os erros por zero e somar como se fossem valores reais.",
+    "Expandir uma mesclagem sem conferir se a chave da direita é única.",
+    "Remover duplicatas por chave sem comparar as colunas restantes."
+  ],
+  "review": [
+    {
+      "question": "Quando preferir catch a otherwise?",
+      "answer": "Quando você precisa ler ou registrar os detalhes do erro, e não apenas trocar o valor."
+    },
+    {
+      "question": "Para que serve JoinKind.LeftAnti em uma auditoria?",
+      "answer": "Para listar as linhas da esquerda que não têm correspondência na direita."
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft Learn — tratamento de erros em M",
+      "url": "https://learn.microsoft.com/en-us/powerquery-m/m-spec-error-handling"
+    },
+    {
+      "label": "Microsoft Learn — referência da linguagem M",
+      "url": "https://learn.microsoft.com/en-us/powerquery-m/"
+    },
+    {
+      "label": "Microsoft Learn — boas práticas do Power Query",
+      "url": "https://learn.microsoft.com/en-us/power-query/best-practices"
+    }
+  ]
+}

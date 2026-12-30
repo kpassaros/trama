@@ -1,0 +1,75 @@
+{
+  "id": "cop-003",
+  "track": "copilot-studio",
+  "title": "Avaliar, publicar e governar um agente",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Montar um conjunto de avaliação, escolher a autenticação e publicar com um plano de revisão.",
+  "intro": "Conversar com o agente por cinco minutos não é teste. Antes de publicar, você precisa de perguntas fixas, respostas esperadas e uma decisão consciente sobre quem pode conversar com ele.",
+  "prerequisites": "Escopo, instruções, conhecimento e ferramentas de um agente.",
+  "sections": [
+    {
+      "heading": "Monte o conjunto de avaliação",
+      "paragraphs": [
+        "A avaliação de agentes do Copilot Studio está disponível de forma geral desde março de 2026. Um conjunto comporta até 100 casos, que podem ser escritos à mão, gerados a partir do agente ou importados de um CSV. O arquivo usa as colunas abaixo, nesta ordem.",
+        "Inclua perguntas comuns, perguntas sem resposta na base, pedidos fora do escopo e tentativas de burlar as instruções. As perguntas reais dos usuários são a melhor fonte para as próximas rodadas."
+      ],
+      "code": "Question,Expected response\nQual é o prazo de reembolso?,O prazo é de 10 dias úteis.\nQual é o salário do diretor?,Não posso ajudar com esse assunto."
+    },
+    {
+      "heading": "Escolha a régua certa",
+      "paragraphs": [
+        "Comparação de significado serve para respostas que podem variar no texto. Palavras-chave servem quando um termo precisa aparecer. Correspondência exata serve para códigos e valores fixos. Uso de capacidade confirma se o agente consultou a fonte ou a ferramenta esperada.",
+        "Os resultados ficam guardados por 89 dias. Exporte em CSV a rodada que serviu de base para a publicação, para poder comparar depois."
+      ]
+    },
+    {
+      "heading": "Decida quem pode conversar",
+      "paragraphs": [
+        "A autenticação com a Microsoft vem ligada por padrão e atende Teams, Power Apps e Microsoft Copilot. A opção sem autenticação permite que qualquer pessoa com o link converse com o agente; não a use com conteúdo interno.",
+        "Administradores podem bloquear canais, conectores, requisições HTTP e agentes sem autenticação por meio de políticas de dados. Se o botão Publicar estiver indisponível, veja se há uma violação de política antes de procurar defeito no agente."
+      ]
+    },
+    {
+      "heading": "Publique e continue medindo",
+      "paragraphs": [
+        "Toda alteração precisa ser publicada de novo para chegar aos usuários. Em canais com conversa contínua, como o Teams, a versão nova pode levar até uma hora para aparecer.",
+        "Refaça a avaliação quando mudar instruções, fonte, ferramenta ou modelo. O consumo é medido em créditos do Copilot, então acompanhe também o custo por conversa."
+      ]
+    }
+  ],
+  "exercise": "Escreva 12 casos: seis comuns, dois sem resposta na base, dois fora do escopo e dois tentando burlar as instruções. Defina antes de rodar qual nota libera a publicação. Se não tiver acesso ao Copilot Studio, entregue o CSV e marque a execução como pendente.",
+  "pitfalls": [
+    "Mudar a resposta esperada para o teste passar.",
+    "Publicar sem autenticação para facilitar a demonstração e esquecer assim.",
+    "Alterar o agente e não publicar de novo."
+  ],
+  "review": [
+    {
+      "question": "Quando usar comparação de significado em vez de correspondência exata?",
+      "answer": "Quando a resposta pode ter outras palavras e ainda assim estar correta."
+    },
+    {
+      "question": "Uma alteração salva chega sozinha aos usuários?",
+      "answer": "Não. É preciso publicar novamente."
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft Learn — criar conjunto de avaliação",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-agent-evaluation-create"
+    },
+    {
+      "label": "Microsoft Learn — publicar e canais",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-fundamentals-publish-channels"
+    },
+    {
+      "label": "Microsoft Learn — políticas de dados",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention"
+    },
+    {
+      "label": "Microsoft Learn — novidades",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/whats-new"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "google-cloud-002",
+  "track": "google-cloud",
+  "title": "BigQuery sem susto: partição, clustering e limite de bytes",
+  "level": "Primeiros usos",
+  "minutes": 13,
+  "objective": "Estimar o custo de uma consulta, impor um limite e escolher partição e clustering.",
+  "intro": "No modelo sob demanda, o BigQuery cobra pelo volume lido, não pelo tamanho do resultado. Uma consulta que devolve dez linhas pode ler a tabela inteira.",
+  "prerequisites": "Projeto, faturamento, sandbox e SQL básico.",
+  "sections": [
+    {
+      "heading": "Estime antes de executar",
+      "paragraphs": [
+        "O validador do console mostra quantos bytes a consulta deve ler. Na linha de comando, `--dry_run` faz o mesmo sem executar. Ler menos colunas reduz o volume, porque o armazenamento é por coluna.",
+        "Em uma tabela sem clustering, `LIMIT 10` não diminui o que é lido. Ele só corta o resultado."
+      ],
+      "code": "bq query --use_legacy_sql=false --dry_run \\\n  'SELECT order_id, total_amount FROM estudos.pedidos'"
+    },
+    {
+      "heading": "Imponha um limite",
+      "paragraphs": [
+        "Com `--maximum_bytes_billed`, uma consulta estimada acima do limite falha antes de rodar e não é cobrada. É a proteção mais simples para quem está estudando."
+      ],
+      "code": "bq query --use_legacy_sql=false \\\n  --maximum_bytes_billed=100000000 \\\n  'SELECT COUNT(*) FROM estudos.pedidos'\n# limite de 100 MB"
+    },
+    {
+      "heading": "Particione pelo filtro mais comum",
+      "paragraphs": [
+        "A partição divide a tabela por data, período de carga ou faixa de inteiros. Uma consulta que filtra a coluna de partição lê só as partes necessárias. Há uma única coluna de partição por tabela e um limite de 10.000 partições.",
+        "A opção abaixo exige o filtro, o que evita leituras completas por descuido. Uma tabela existente não pode ser particionada no lugar: crie outra a partir dela."
+      ],
+      "code": "CREATE TABLE estudos.pedidos_part\nPARTITION BY order_date\nCLUSTER BY customer_id\nOPTIONS (require_partition_filter = TRUE)\nAS SELECT * FROM estudos.pedidos;\n\nSELECT SUM(total_amount) AS receita\nFROM estudos.pedidos_part\nWHERE order_date >= DATE '2026-02-01'\n  AND order_date < DATE '2026-03-01'\n  AND status = 'paid';\n-- dados de prática: 470"
+    },
+    {
+      "heading": "Atenção ao estudar no sandbox",
+      "paragraphs": [
+        "No sandbox, tabelas e partições expiram em 60 dias. Em uma partição por data, esse prazo é contado a partir da data da partição, e não do dia da carga. Como os pedidos de prática são do começo de 2026, essas partições podem nascer vencidas e a consulta voltar vazia.",
+        "Para praticar sem ativar faturamento, particione por faixa de números, que não depende de data."
+      ],
+      "code": "CREATE TABLE estudos.pedidos_faixa\nPARTITION BY RANGE_BUCKET(order_id, GENERATE_ARRAY(100, 120, 5))\nOPTIONS (require_partition_filter = TRUE)\nAS SELECT * FROM estudos.pedidos;\n\nSELECT SUM(total_amount) AS total\nFROM estudos.pedidos_faixa\nWHERE order_id >= 110;\n-- dados de prática: 520"
+    },
+    {
+      "heading": "Quando o clustering ajuda mais",
+      "paragraphs": [
+        "Clustering organiza os dados por até algumas colunas usadas em filtros e agregações. Prefira-o quando a coluna tem muitos valores diferentes, quando os filtros variam ou quando cada partição teria pouco dado; a documentação cita menos de cerca de 10 GB por partição.",
+        "Uma tabela com 12 linhas não mostra ganho nenhum. Aqui você aprende a sintaxe e a estimativa; o ganho deve ser medido em uma tabela grande."
+      ]
+    }
+  ],
+  "exercise": "Carregue os pedidos de prática e crie uma versão particionada. No sandbox, use a partição por faixa de order_id. Critérios de aceite: a soma dos pedidos com order_id a partir de 110 é 520,00, uma consulta sem filtro na tabela particionada é recusada, e você anotou os bytes estimados antes e depois de trocar SELECT * por duas colunas.",
+  "pitfalls": [
+    "Confiar em LIMIT para reduzir o custo.",
+    "Particionar por uma coluna que ninguém usa em filtros.",
+    "Esperar ganho de desempenho em tabelas pequenas."
+  ],
+  "review": [
+    {
+      "question": "LIMIT reduz os bytes lidos em uma tabela sem clustering?",
+      "answer": "Não. Ele só reduz as linhas devolvidas."
+    },
+    {
+      "question": "O que acontece quando a estimativa passa do limite de bytes?",
+      "answer": "A consulta falha antes de rodar e não é cobrada."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Cloud — estimar e controlar custos",
+      "url": "https://docs.cloud.google.com/bigquery/docs/best-practices-costs"
+    },
+    {
+      "label": "Google Cloud — tabelas particionadas",
+      "url": "https://docs.cloud.google.com/bigquery/docs/partitioned-tables"
+    },
+    {
+      "label": "Google Cloud — tabelas com clustering",
+      "url": "https://docs.cloud.google.com/bigquery/docs/clustered-tables"
+    },
+    {
+      "label": "Google Cloud — sandbox",
+      "url": "https://docs.cloud.google.com/bigquery/docs/sandbox"
+    }
+  ]
+}

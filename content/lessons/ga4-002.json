@@ -1,0 +1,69 @@
+{
+  "id": "ga4-002",
+  "track": "ga4",
+  "title": "Plano de eventos: do que você quer saber ao que você envia",
+  "level": "Primeiros usos",
+  "minutes": 12,
+  "objective": "Escrever um plano de medição, escolher o tipo de evento e validar parâmetros no DebugView.",
+  "intro": "Medir tudo produz ruído. Um plano de eventos liga cada dado coletado a uma pergunta e evita descobrir, meses depois, que o parâmetro importante nunca foi enviado.",
+  "prerequisites": "Conta, propriedade, fluxo e noções de consentimento.",
+  "sections": [
+    {
+      "heading": "Comece pela decisão",
+      "paragraphs": [
+        "Para cada pergunta, escreva qual decisão ela apoia. Se nenhuma decisão muda, não colete. Depois defina o evento, os parâmetros e um exemplo real de valor."
+      ],
+      "code": "Pergunta: quais referências ajudam mais?\nDecisão: quais ampliar primeiro\nEvento: copy_reference\nParâmetros: reference_id = ref-017, tool = SQL\nNão enviar: código copiado, texto da busca, e-mail"
+    },
+    {
+      "heading": "Escolha o tipo de evento",
+      "paragraphs": [
+        "O GA4 tem quatro grupos: coletados automaticamente, de medição otimizada, recomendados e personalizados. Procure nessa ordem. Os recomendados têm nomes e parâmetros definidos pelo Google e aproveitam melhor os relatórios. Crie um personalizado só quando nenhum outro servir.",
+        "Eventos personalizados normalmente não aparecem nos relatórios padrão com seus parâmetros. Planeje também como você vai analisá-los."
+      ]
+    },
+    {
+      "heading": "Marque o que importa",
+      "paragraphs": [
+        "Um evento principal, ou key event, é um evento que você marca como importante para o negócio. Marque poucos. Conversão é outro conceito: ela é criada a partir de um evento principal e usada com o Google Ads para medir campanhas.",
+        "A marcação pode levar de minutos a algumas horas para valer."
+      ]
+    },
+    {
+      "heading": "Valide antes de confiar",
+      "paragraphs": [
+        "Com o modo de depuração ligado, o DebugView mostra os eventos de um dispositivo em sequência. O Tempo real mostra os últimos 30 minutos. Confira o nome, cada parâmetro, se o evento dispara uma única vez por ação e se nada é enviado quando a pessoa recusa a coleta."
+      ]
+    }
+  ],
+  "exercise": "Escreva um plano com cinco eventos para um site fictício. Critérios de aceite: cada evento tem pergunta, decisão, parâmetros com exemplo e uma linha do que não enviar; no máximo dois são eventos principais. Se tiver uma propriedade de teste, valide um deles no DebugView e guarde o registro.",
+  "pitfalls": [
+    "Criar um evento personalizado que já existe como recomendado.",
+    "Marcar quase tudo como evento principal.",
+    "Conferir só o nome do evento e esquecer os parâmetros."
+  ],
+  "review": [
+    {
+      "question": "Qual é a diferença entre evento principal e conversão?",
+      "answer": "O evento principal marca uma ação importante no Analytics. A conversão é criada a partir dele para medir campanhas com o Google Ads."
+    },
+    {
+      "question": "Quando criar um evento personalizado?",
+      "answer": "Quando nenhum evento automático, de medição otimizada ou recomendado atende à necessidade."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — eventos no GA4",
+      "url": "https://support.google.com/analytics/answer/9322688?hl=pt-BR"
+    },
+    {
+      "label": "Google — configurar um evento principal",
+      "url": "https://support.google.com/analytics/answer/12966437?hl=en"
+    },
+    {
+      "label": "Google — conversões e eventos principais",
+      "url": "https://support.google.com/analytics/answer/13965727?hl=en"
+    }
+  ]
+}

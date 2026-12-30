@@ -1,0 +1,71 @@
+{
+  "id": "apps-003",
+  "track": "power-apps",
+  "title": "Delegação e permissões: o app que funciona com muitos dados",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Reconhecer uma fórmula não delegável, testá-la com limite baixo e separar interface de permissão.",
+  "intro": "O app funciona com 50 registros e devolve respostas erradas com 50 mil, sem mostrar erro. Isso é delegação. Entender esse limite é o que separa um protótipo de um app que se pode usar.",
+  "prerequisites": "Telas, formulários, Filter, LookUp e uma fonte de dados conectada.",
+  "sections": [
+    {
+      "heading": "Quem faz o trabalho?",
+      "paragraphs": [
+        "Em uma consulta delegável, a fonte de dados filtra e devolve só o resultado. Quando algo na fórmula não pode ser delegado, o Power Apps traz os primeiros registros e faz a conta no aparelho. O que ficou além desse limite nunca é examinado.",
+        "O limite padrão é 500 registros. A documentação atual indica que ele pode ser aumentado até 10.000 nas configurações do app. Aumentar o limite adia o problema e deixa o app mais lento, mas não corrige a fórmula."
+      ]
+    },
+    {
+      "heading": "Reescreva para delegar",
+      "paragraphs": [
+        "O que é delegável depende da fonte. Em geral, `Filter`, `Sort` e `LookUp` com comparações simples e `StartsWith` funcionam em fontes delegáveis. Transformar a coluna dentro do filtro, com `Lower` ou `Left`, impede a delegação.",
+        "Prefira comparar a coluna como ela é guardada. Calcule valores fixos antes, em uma variável, e use a variável no filtro."
+      ],
+      "code": "// Não delegável: transforma a coluna em cada linha\nFilter(Pedidos, Left(Cliente, 3) = \"Ana\")\n\n// Delegável em fontes que suportam StartsWith\nFilter(Pedidos, StartsWith(Cliente, txtBusca.Text))"
+    },
+    {
+      "heading": "Faça o erro aparecer cedo",
+      "paragraphs": [
+        "Nas configurações do app, mude o limite de linhas de dados para 1 durante os testes. Qualquer fórmula não delegada passa a devolver um único registro e fica evidente. Volte ao valor normal ao terminar.",
+        "O editor também mostra um triângulo amarelo e sublinha o trecho não delegável. A falta de aviso não é garantia: coleções e dados importados do Excel não geram esse alerta."
+      ]
+    },
+    {
+      "heading": "Esconder botão não é permissão",
+      "paragraphs": [
+        "Uma tela oculta ou um botão desabilitado melhora a experiência, mas não protege os dados. Quem tem acesso à fonte pode chegar a eles por outro caminho. Configure as permissões na própria fonte, como papéis do Dataverse ou permissões da lista.",
+        "Compartilhar o app e dar acesso à fonte são ações diferentes. Teste com uma segunda conta que tenha apenas o papel de usuário final."
+      ]
+    }
+  ],
+  "exercise": "Crie uma galeria com busca por cliente. Coloque o limite de linhas em 1 e compare as duas fórmulas da aula. Critério de aceite: a versão com StartsWith continua devolvendo todos os resultados em uma fonte delegável. Depois abra o app com uma conta sem permissão de edição na fonte e confirme que a gravação é recusada com mensagem clara.",
+  "pitfalls": [
+    "Aumentar o limite de linhas e considerar a delegação resolvida.",
+    "Testar só com a conta de quem criou o app.",
+    "Carregar tudo em uma coleção para sumir com o aviso."
+  ],
+  "review": [
+    {
+      "question": "O que acontece com registros além do limite em uma fórmula não delegável?",
+      "answer": "Eles não são examinados. O resultado pode ficar incompleto sem nenhuma mensagem de erro."
+    },
+    {
+      "question": "Como forçar o problema de delegação a aparecer no teste?",
+      "answer": "Mudando o limite de linhas de dados para 1."
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft Learn — delegação em apps de tela",
+      "url": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/delegation-overview"
+    },
+    {
+      "label": "Microsoft Learn — visão geral do Power Fx",
+      "url": "https://learn.microsoft.com/en-us/power-platform/power-fx/overview"
+    },
+    {
+      "label": "Microsoft Learn — conectar ao Dataverse",
+      "url": "https://learn.microsoft.com/en-gb/power-apps/maker/canvas-apps/connections/connection-common-data-service"
+    }
+  ]
+}

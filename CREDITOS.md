@@ -27,3 +27,6 @@ Componentes enviados pelo usuário do Uiverse: zeeshan_2112 (inclinação/reflex
 ## Conteúdo
 
 Texto de ensino e exemplos editoriais vinculam documentação oficial por aula e referência. Marca de terceiros identifica a ferramenta estudada, não endosso ou parceria.
+
+## Material de estudo do Databricks
+Os laboratórios da trilha Databricks seguem a sequência de temas do curso *Get Started with Data Engineering on Databricks*, da Databricks Academy. Textos, dados e exercícios foram escritos para a Trama, e nenhum arquivo do curso é redistribuído. Databricks é marca da Databricks, Inc.; o projeto não tem vínculo com a empresa.

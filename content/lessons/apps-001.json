@@ -23,7 +23,8 @@
     {
       "heading": "Delegação muda escala",
       "paragraphs": [
-        "Algumas operações são delegáveis ao conector; outras calculam localmente sobre limite parcial. Ícones/avisos e limites dependem da operação/conector. Teste com mais linhas que o limite e não conclua completude com amostra pequena."
+        "Algumas operações são delegáveis ao conector; outras calculam localmente sobre limite parcial. Ícones/avisos e limites dependem da operação/conector. Teste com mais linhas que o limite e não conclua completude com amostra pequena.",
+        "O limite padrão é de 500 registros. A aula 3 desta trilha mostra como testar e corrigir uma fórmula não delegável."
       ]
     }
   ],

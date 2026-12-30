@@ -1,0 +1,71 @@
+{
+  "id": "pbi-003",
+  "track": "power-bi",
+  "title": "Publicar com segurança: RLS, atualização e conferência",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Restringir linhas por usuário, testar a restrição e manter a atualização agendada funcionando.",
+  "intro": "Um relatório correto no seu computador ainda pode falhar em produção de duas formas silenciosas: mostrar dados para quem não deveria ver ou parar de atualizar sem ninguém notar. Esta aula trata das duas.",
+  "prerequisites": "Modelo estrela, medidas DAX e um workspace de estudo.",
+  "sections": [
+    {
+      "heading": "Segurança em nível de linha começa no modelo",
+      "paragraphs": [
+        "Row-level security (RLS) filtra as linhas que cada pessoa enxerga. O papel é criado no Power BI Desktop, em Modelagem → Gerenciar funções, com uma expressão DAX que devolve verdadeiro ou falso por linha. As pessoas são associadas ao papel depois, no serviço, em Segurança do modelo semântico.",
+        "No RLS dinâmico, uma tabela de acesso liga o usuário à região e `USERPRINCIPALNAME()` identifica quem abriu o relatório. Monte essa tabela com o valor que a função realmente devolve, porque ele pode ser diferente do e-mail da pessoa. No editor de regras, separe os argumentos com vírgula em qualquer idioma."
+      ],
+      "code": "-- Papel estático, na tabela Clientes\n[Cidade] = \"Recife\"\n\n-- Papel dinâmico, na tabela Acesso\n-- Acesso filtra Clientes por uma relação do modelo\n[UserEmail] = USERPRINCIPALNAME()"
+    },
+    {
+      "heading": "Quem o RLS não restringe",
+      "paragraphs": [
+        "RLS só vale para quem tem o papel Leitor (Viewer) no workspace. Administrador, Membro e Colaborador têm permissão de edição no modelo e continuam vendo tudo. Dar Colaborador para facilitar o acesso de alguém desfaz a restrição.",
+        "RLS esconde linhas, não colunas. Para esconder uma coluna sensível existe a segurança em nível de objeto. Quem pertence a dois papéis vê a união dos dois, e quem não está em nenhum papel de um modelo com RLS não vê dados."
+      ]
+    },
+    {
+      "heading": "Teste o papel antes de compartilhar",
+      "paragraphs": [
+        "No serviço, use Testar como função e confira o total do papel contra um valor que você já conhece. Com os dados de prática da Trama, o papel Recife deve mostrar receita paga de 480,00 e o total sem restrição deve ser 1.670,00.",
+        "Repita o teste com uma pessoa real no papel Leitor. O teste como função tem limites: por exemplo, não cobre relatórios paginados nem modelos DirectQuery com SSO."
+      ]
+    },
+    {
+      "heading": "Atualização agendada também precisa de dono",
+      "paragraphs": [
+        "No Power BI Pro são até 8 atualizações agendadas por dia; em Premium por usuário e em capacidade Premium ou Fabric, até 48. Algumas fontes precisam de gateway, principalmente as que ficam na rede da empresa.",
+        "O agendamento é desativado depois de quatro falhas seguidas, e é pausado após dois meses sem ninguém abrir um relatório do modelo. Mostre a data da última atualização no próprio relatório e defina quem consulta o histórico de atualização."
+      ]
+    }
+  ],
+  "exercise": "Crie um papel para a cidade Recife no modelo com clientes e pedidos de prática. Critério de aceite: receita paga de 480,00 com o papel e 1.670,00 sem ele, usando uma linha por pedido. Depois escreva, em três linhas, quem recebe aviso de falha, onde está a credencial e o que fazer se o agendamento for desativado.",
+  "pitfalls": [
+    "Dar o papel Colaborador a quem deveria ver só uma região.",
+    "Testar o RLS apenas com a própria conta de administrador.",
+    "Confiar que o relatório está atualizado porque ele abre sem erro."
+  ],
+  "review": [
+    {
+      "question": "Uma pessoa com papel Membro no workspace é filtrada pelo RLS?",
+      "answer": "Não. O RLS só restringe quem tem o papel Leitor."
+    },
+    {
+      "question": "O que acontece depois de quatro falhas seguidas de atualização?",
+      "answer": "O Power BI desativa o agendamento. É preciso corrigir a causa e ligá-lo de novo."
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft Learn — RLS com Power BI",
+      "url": "https://learn.microsoft.com/en-us/fabric/security/service-admin-row-level-security"
+    },
+    {
+      "label": "Microsoft Learn — atualização agendada",
+      "url": "https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-scheduled-refresh"
+    },
+    {
+      "label": "Microsoft Learn — papéis em workspaces",
+      "url": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces"
+    }
+  ]
+}

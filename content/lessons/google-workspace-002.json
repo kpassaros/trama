@@ -1,0 +1,70 @@
+{
+  "id": "google-workspace-002",
+  "track": "google-workspace",
+  "title": "Drives compartilhados e Agenda: colaboração que sobrevive à saída de alguém",
+  "level": "Primeiros usos",
+  "minutes": 11,
+  "objective": "Escolher entre Meu Drive e drive compartilhado, definir níveis de acesso e compartilhar uma agenda sem expor detalhes.",
+  "intro": "Arquivos importantes não deveriam depender da conta de uma pessoa. Drives compartilhados resolvem a propriedade, e um bom uso da Agenda evita troca de mensagens sobre disponibilidade.",
+  "prerequisites": "Papéis de leitor, comentador e editor.",
+  "sections": [
+    {
+      "heading": "De quem é o arquivo?",
+      "paragraphs": [
+        "No Meu Drive, o arquivo pertence a uma pessoa. No drive compartilhado, pertence ao drive: quem criou continua registrado como criador, mas não é o dono. Quando alguém sai da equipe, o conteúdo fica.",
+        "Drives compartilhados dependem da edição do Workspace e das regras do administrador. Em uma conta pessoal, use a aula como referência e simule a decisão com pastas."
+      ]
+    },
+    {
+      "heading": "Cinco níveis, uma pergunta",
+      "paragraphs": [
+        "Pergunte o que a pessoa precisa fazer. Leitor vê. Comentador comenta. Colaborador cria e edita, mas não move nem exclui o que já existe. Administrador de conteúdo também move e exclui. Administrador cuida dos participantes e do próprio drive.",
+        "Para um projeto em andamento, a equipe costuma precisar de Colaborador ou Administrador de conteúdo. Quando o projeto termina, reduza para Leitor ou Comentador."
+      ]
+    },
+    {
+      "heading": "Organize por finalidade",
+      "paragraphs": [
+        "A recomendação do Google é um drive por projeto ou equipe, com nome padronizado, e drives separados para conteúdo interno e externo. Se uma pessoa de fora precisa de um único arquivo, compartilhe o arquivo, não o drive.",
+        "Adicione grupos em vez de pessoas quando possível. Assim, entrar ou sair da equipe muda o acesso em um só lugar."
+      ],
+      "code": "[Interno] Projeto Loja Trama\n  01 Planejamento\n  02 Dados e relatórios\n  03 Entregas\n\n[Externo] Loja Trama - Fornecedores\n  Somente o que pode sair da equipe"
+    },
+    {
+      "heading": "Agenda também tem níveis",
+      "paragraphs": [
+        "É possível mostrar apenas livre ou ocupado, mostrar os detalhes, permitir alterações ou permitir também gerenciar o compartilhamento. Para combinar horários, livre ou ocupado costuma bastar. Títulos de eventos revelam mais do que parece, como entrevistas e consultas."
+      ]
+    }
+  ],
+  "exercise": "Desenhe a estrutura para um projeto com três pessoas internas e um fornecedor. Critérios de aceite: cada pessoa tem o menor nível que permite o trabalho, o fornecedor não vê a pasta interna e existe uma data para rever os acessos.",
+  "pitfalls": [
+    "Adicionar um fornecedor ao drive inteiro para entregar um arquivo.",
+    "Dar Administrador a todos para evitar pedidos.",
+    "Compartilhar a agenda com detalhes quando só a disponibilidade importa."
+  ],
+  "review": [
+    {
+      "question": "Quem é o dono de um arquivo em um drive compartilhado?",
+      "answer": "O próprio drive, e não a pessoa que criou o arquivo."
+    },
+    {
+      "question": "Um Colaborador pode excluir arquivos existentes?",
+      "answer": "Não. Mover e excluir exige Administrador de conteúdo ou Administrador."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — acesso em drives compartilhados",
+      "url": "https://support.google.com/a/users/answer/12380484?hl=pt-BR"
+    },
+    {
+      "label": "Google — práticas para drives compartilhados",
+      "url": "https://support.google.com/a/users/answer/13015138?hl=pt-BR"
+    },
+    {
+      "label": "Google — permissões da Agenda",
+      "url": "https://support.google.com/calendar/answer/15716974?hl=en"
+    }
+  ]
+}

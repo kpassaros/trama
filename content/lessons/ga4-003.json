@@ -1,0 +1,70 @@
+{
+  "id": "ga4-003",
+  "track": "ga4",
+  "title": "Aquisição e engajamento sem conclusões apressadas",
+  "level": "Aplicação intermediária",
+  "minutes": 13,
+  "objective": "Diferenciar aquisição de usuários e de tráfego, calcular a taxa de engajamento e escrever uma conclusão honesta.",
+  "intro": "Dois relatórios parecidos podem mostrar números diferentes e os dois estarem certos. A diferença está no escopo: um fala de pessoas novas, o outro fala de sessões.",
+  "prerequisites": "Eventos, evento principal e noção de sessão.",
+  "sections": [
+    {
+      "heading": "Usuário ou sessão?",
+      "paragraphs": [
+        "Aquisição de usuários mostra de onde vieram as pessoas na primeira vez e usa dimensões como Primeira origem do usuário. Aquisição de tráfego mostra de onde veio cada sessão e usa Origem da sessão.",
+        "Alguém pode descobrir o site por uma busca e voltar três vezes pelo LinkedIn. No primeiro relatório conta a busca; no segundo aparecem as visitas do LinkedIn. O Google orienta a não comparar os valores dos dois relatórios."
+      ]
+    },
+    {
+      "heading": "O que conta como engajada",
+      "paragraphs": [
+        "Uma sessão é engajada se durar mais de 10 segundos, ou tiver um evento principal, ou tiver duas ou mais visualizações de página. A taxa de engajamento é a parte das sessões que foram engajadas, e a taxa de rejeição é o restante.",
+        "Marcar um evento muito comum como principal aumenta a taxa de engajamento sem que nada tenha melhorado para as pessoas."
+      ],
+      "code": "Sessões: 80\nEngajadas: 52\nTaxa de engajamento: 52 / 80 = 65%\nTaxa de rejeição: 28 / 80 = 35%"
+    },
+    {
+      "heading": "Desconfie de grupos pequenos",
+      "paragraphs": [
+        "Com 4 sessões, uma única visita muda a taxa em 25 pontos. Mostre sempre a quantidade ao lado do percentual e compare períodos de mesmo tamanho. Consentimento recusado e bloqueadores deixam parte das visitas de fora."
+      ]
+    },
+    {
+      "heading": "Escreva a conclusão em três partes",
+      "paragraphs": [
+        "Separe o que foi observado, o que pode explicar e o que você vai fazer para confirmar. Isso evita transformar coincidência em causa."
+      ],
+      "code": "Observado: LinkedIn teve 80 sessões e 65% de engajamento;\n           busca teve 200 sessões e 48%.\nHipótese: o post levava direto para uma aula.\nPróximo passo: repetir com outra aula e comparar\n               em um período igual."
+    }
+  ],
+  "exercise": "Com os números do exemplo, calcule quantas sessões engajadas a busca teve e a taxa geral dos dois canais juntos. Gabarito: 96 sessões engajadas na busca e 148 em 280 no total, ou cerca de 52,9%. Explique por que a média simples de 65% e 48% estaria errada.",
+  "pitfalls": [
+    "Comparar números de aquisição de usuários e de tráfego como se fossem a mesma coisa.",
+    "Tirar a média de percentuais de grupos com tamanhos diferentes.",
+    "Afirmar causa a partir de uma única semana."
+  ],
+  "review": [
+    {
+      "question": "Qual é o escopo do relatório de aquisição de tráfego?",
+      "answer": "A sessão. O de aquisição de usuários olha para a primeira visita da pessoa."
+    },
+    {
+      "question": "Quais condições tornam uma sessão engajada?",
+      "answer": "Durar mais de 10 segundos, ter um evento principal ou ter duas ou mais visualizações."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — aquisição de usuários e de tráfego",
+      "url": "https://support.google.com/analytics/answer/14731736?hl=en"
+    },
+    {
+      "label": "Google — taxa de engajamento e de rejeição",
+      "url": "https://support.google.com/analytics/answer/12195621?hl=en"
+    },
+    {
+      "label": "Google — escopos das dimensões de origem",
+      "url": "https://support.google.com/analytics/answer/11080067?hl=en"
+    }
+  ]
+}

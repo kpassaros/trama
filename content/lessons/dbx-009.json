@@ -1,0 +1,81 @@
+{
+  "id": "dbx-009",
+  "track": "databricks",
+  "title": "Laboratório 5: automatizar com Lakeflow Jobs e pipelines declarativos",
+  "level": "Aplicação intermediária",
+  "minutes": 17,
+  "objective": "Agendar o fluxo com dependências, recuperar uma falha e reescrevê-lo de forma declarativa com regras de qualidade.",
+  "intro": "O mesmo fluxo pode ser descrito de duas formas: passo a passo, em um job, ou pelo resultado esperado, em um pipeline declarativo. Conhecer as duas ajuda a escolher. Esta aula acompanha os laboratórios do curso oficial Get Started with Data Engineering on Databricks, com os dados de prática da Trama.",
+  "prerequisites": "Laboratórios 1 a 4 e a aula sobre jobs e recuperação.",
+  "sections": [
+    {
+      "heading": "Atualize o vocabulário",
+      "paragraphs": [
+        "Os nomes mudaram e muitos tutoriais ainda usam os antigos. Workflows agora é Lakeflow Jobs. Delta Live Tables, ou DLT, agora aparece como Lakeflow pipelines, construído sobre o Spark Declarative Pipelines. Em Python, `import dlt` pode ser trocado por `from pyspark import pipelines as dp`."
+      ]
+    },
+    {
+      "heading": "Monte o job com duas tarefas",
+      "paragraphs": [
+        "Coloque a carga da bronze em um notebook e a prata com a ouro em outro. Em Jobs & Pipelines, crie um job, adicione a primeira tarefa e depois a segunda, dependendo da primeira e com a condição de rodar só se todas tiverem sucesso.",
+        "O gatilho pode ser um horário ou um evento, como a chegada de arquivos. Rode manualmente antes de agendar e configure o aviso de falha."
+      ],
+      "code": "bronze (COPY INTO)\n  → prata_ouro (só se bronze tiver sucesso)\n\nGatilho: diário às 6h, ou chegada de arquivo\nAviso: falha → responsável pelo fluxo"
+    },
+    {
+      "heading": "Quebre e repare",
+      "paragraphs": [
+        "Mude o nome de uma coluna na segunda tarefa e rode o job. A primeira termina bem e a segunda falha. Corrija e use Reparar execução: por padrão, só as tarefas sem sucesso e as que dependem delas rodam de novo.",
+        "O reparo executa a tarefa desde o início. Se ela tiver gravado parte dos dados com INSERT simples, a repetição pode duplicar. Por isso os laboratórios usam COPY INTO, CREATE OR REPLACE e INSERT OVERWRITE. O recurso exige um job com duas ou mais tarefas."
+      ]
+    },
+    {
+      "heading": "Descreva o resultado, não os passos",
+      "paragraphs": [
+        "No pipeline declarativo, você define cada tabela e o Databricks calcula a ordem. A tabela de streaming lê só arquivos novos; as visões materializadas trazem as transformações. Este código roda dentro de um pipeline, e não célula a célula em um notebook comum.",
+        "As regras de qualidade têm três comportamentos. Sem complemento, a linha inválida entra e é contada. Com `ON VIOLATION DROP ROW`, ela é descartada. Com `ON VIOLATION FAIL UPDATE`, a atualização para."
+      ],
+      "code": "CREATE OR REFRESH STREAMING TABLE pedidos_bronze_ldp\nAS SELECT *\nFROM STREAM read_files(\n  '/Volumes/estudos/trama/arquivos/pedidos/',\n  format => 'csv',\n  header => true,\n  schema => 'order_id INT, customer_id STRING, order_date DATE, status STRING, total_amount DECIMAL(10,2)'\n);\n\nCREATE OR REFRESH MATERIALIZED VIEW pedidos_prata_ldp (\n  CONSTRAINT id_presente EXPECT (order_id IS NOT NULL) ON VIOLATION FAIL UPDATE,\n  CONSTRAINT status_presente EXPECT (status IS NOT NULL)\n)\nAS SELECT DISTINCT order_id, customer_id, order_date, status, total_amount\nFROM pedidos_bronze_ldp;\n\nCREATE OR REFRESH MATERIALIZED VIEW receita_mes_ouro_ldp\nAS SELECT date_trunc('MONTH', order_date) AS mes,\n          SUM(total_amount) AS receita\nFROM pedidos_prata_ldp\nWHERE status = 'paid'\nGROUP BY date_trunc('MONTH', order_date);"
+    },
+    {
+      "heading": "Escolha com critério",
+      "paragraphs": [
+        "Prefira o pipeline declarativo quando o trabalho for principalmente tabelas que dependem de tabelas, com carga incremental e regras de qualidade. Prefira o job quando houver passos variados, como chamar uma API, rodar um script ou acionar outro sistema. Um job também pode ter um pipeline como uma de suas tarefas."
+      ]
+    }
+  ],
+  "exercise": "Entregue as duas versões. Critérios de aceite: no job, uma falha provocada na segunda tarefa é reparada sem repetir a primeira; no pipeline, a prata tem 11 linhas, a regra status_presente registra 1 violação e a ouro soma 1.670,00. Ao terminar, pause o agendamento e apague o que não vai usar.",
+  "pitfalls": [
+    "Usar INSERT simples em uma tarefa que pode ser reparada.",
+    "Copiar um tutorial de DLT sem conferir os nomes atuais.",
+    "Deixar um agendamento de estudo ligado consumindo cota."
+  ],
+  "review": [
+    {
+      "question": "O que o reparo executa por padrão?",
+      "answer": "As tarefas que falharam, foram canceladas ou ignoradas, e as que dependem delas."
+    },
+    {
+      "question": "O que acontece com uma linha inválida quando a regra não tem ON VIOLATION?",
+      "answer": "Ela entra na tabela e a violação é registrada nas métricas."
+    }
+  ],
+  "references": [
+    {
+      "label": "Databricks — Lakeflow Jobs",
+      "url": "https://docs.databricks.com/aws/en/jobs/"
+    },
+    {
+      "label": "Databricks — reparar falhas de jobs",
+      "url": "https://docs.databricks.com/aws/en/jobs/repair-job-failures"
+    },
+    {
+      "label": "Databricks — regras de qualidade em pipelines",
+      "url": "https://docs.databricks.com/aws/en/ldp/expectations"
+    },
+    {
+      "label": "Databricks — o que aconteceu com o DLT",
+      "url": "https://docs.databricks.com/aws/en/ldp/where-is-dlt"
+    }
+  ]
+}

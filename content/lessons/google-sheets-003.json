@@ -1,0 +1,68 @@
+{
+  "id": "google-sheets-003",
+  "track": "google-sheets",
+  "title": "Uma planilha que outras pessoas podem usar sem quebrar",
+  "level": "Aplicação intermediária",
+  "minutes": 11,
+  "objective": "Separar entrada, cálculo e saída, proteger intervalos e deixar um painel de conferência visível.",
+  "intro": "Uma planilha compartilhada vira um pequeno sistema. Quem a usa precisa saber onde digitar, o que não mexer e se o resultado está saudável.",
+  "prerequisites": "QUERY, buscas entre abas e papéis de compartilhamento.",
+  "sections": [
+    {
+      "heading": "Separe por função",
+      "paragraphs": [
+        "Use uma aba para entrada, uma para listas de apoio, uma para cálculo e uma para o resultado. Na primeira aba, escreva em três linhas para que serve, quem mantém e quando foi revisada."
+      ]
+    },
+    {
+      "heading": "Valide na entrada",
+      "paragraphs": [
+        "A validação de dados limita o que pode ser digitado, como uma lista de status ou uma data. Rejeite o valor quando ele quebraria o cálculo e só avise quando ele for incomum, mas possível. Copiar e colar pode passar por cima da regra, então mantenha também uma conferência."
+      ]
+    },
+    {
+      "heading": "Proteja contra acidente, não contra pessoas",
+      "paragraphs": [
+        "Em Dados → Proteger páginas e intervalos, você pode mostrar um aviso ou restringir quem edita. O próprio Google explica que isso não é uma medida de segurança: quem tem acesso ainda pode copiar ou exportar.",
+        "Ocultar uma aba também não protege. Se alguém não pode ver um dado, ele não deve estar naquele arquivo."
+      ]
+    },
+    {
+      "heading": "Mostre a saúde da planilha",
+      "paragraphs": [
+        "Crie um bloco de conferência no topo do resultado. Cada linha compara um valor com o esperado e mostra OK ou VERIFICAR. Assim, quem abre a planilha vê o problema antes de usar o número."
+      ],
+      "code": "=SE(CONT.VALORES(entrada!A2:A) = CONT.VALORES(UNIQUE(entrada!A2:A));\n   \"OK: pedidos únicos\";\n   \"VERIFICAR: pedido repetido\")\n\n=SE(CONTAR.VAZIO(entrada!D2:D12) = 0;\n   \"OK: status preenchido\";\n   \"VERIFICAR: status vazio\")"
+    }
+  ],
+  "exercise": "Monte a planilha com os pedidos de prática. Critérios de aceite: com a linha repetida, o painel mostra VERIFICAR para pedidos; depois da remoção, mostra OK. O status vazio do pedido 108 continua sinalizado. Peça a outra pessoa para lançar um pedido sem explicação sua e anote onde ela travou.",
+  "pitfalls": [
+    "Tratar intervalo protegido ou aba oculta como sigilo.",
+    "Misturar digitação e fórmula na mesma coluna.",
+    "Resolver um alerta apagando a conferência."
+  ],
+  "review": [
+    {
+      "question": "Proteger um intervalo impede que alguém copie os dados?",
+      "answer": "Não. A proteção evita edições acidentais, mas não é uma medida de segurança."
+    },
+    {
+      "question": "Quando rejeitar e quando só avisar na validação?",
+      "answer": "Rejeite o que quebra o cálculo e avise o que é incomum, mas possível."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — proteger, ocultar e editar páginas",
+      "url": "https://support.google.com/docs/answer/1218656?hl=pt-BR&co=GENIE.Platform%3DDesktop"
+    },
+    {
+      "label": "Google — QUERY",
+      "url": "https://support.google.com/docs/answer/3093343?hl=pt-BR"
+    },
+    {
+      "label": "Google — lista de funções",
+      "url": "https://support.google.com/docs/table/25273?hl=pt-BR"
+    }
+  ]
+}

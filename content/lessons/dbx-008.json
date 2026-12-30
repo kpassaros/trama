@@ -1,0 +1,71 @@
+{
+  "id": "dbx-008",
+  "track": "databricks",
+  "title": "Laboratório 4: arquitetura medalhão de ponta a ponta",
+  "level": "Aplicação intermediária",
+  "minutes": 16,
+  "objective": "Construir as camadas bronze, prata e ouro e reconciliar os totais entre elas.",
+  "intro": "Três camadas separam três perguntas: o que chegou, o que é confiável e o que o negócio quer saber. Se uma regra estiver errada, você corrige e reprocessa sem pedir o arquivo de novo. Esta aula acompanha os laboratórios do curso oficial Get Started with Data Engineering on Databricks, com os dados de prática da Trama.",
+  "prerequisites": "Laboratórios 1 a 3, JOIN e funções de janela.",
+  "sections": [
+    {
+      "heading": "Bronze: o que chegou",
+      "paragraphs": [
+        "A tabela `pedidos_bronze` do laboratório anterior já é a sua camada bronze. Ela tem 12 linhas, com uma repetição, um status vazio e um cliente que não existe no cadastro. Não corrija nada aqui."
+      ]
+    },
+    {
+      "heading": "Prata: o que é confiável",
+      "paragraphs": [
+        "Remova a linha repetida, padronize o status vazio e marque os casos que precisam de atenção. Manter o pedido com um sinalizador é diferente de apagá-lo em silêncio.",
+        "A ordenação escolhe uma linha entre repetidas. Neste caso elas são idênticas, então qualquer uma serve. Se fossem diferentes, você precisaria de uma regra, como a data de atualização mais recente."
+      ],
+      "code": "CREATE OR REPLACE TABLE pedidos_prata AS\nWITH numerado AS (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY order_id ORDER BY arquivo\n         ) AS rn\n  FROM pedidos_bronze\n)\nSELECT n.order_id,\n       n.customer_id,\n       n.order_date,\n       COALESCE(NULLIF(TRIM(n.status), ''), 'desconhecido') AS status,\n       n.total_amount,\n       c.customer_id IS NULL AS cliente_ausente,\n       current_timestamp() AS processado_em\nFROM numerado n\nLEFT JOIN clientes c ON c.customer_id = n.customer_id\nWHERE n.rn = 1;\n-- esperado: 11 linhas, 1 cliente ausente, 1 status desconhecido"
+    },
+    {
+      "heading": "Ouro: a resposta pronta",
+      "paragraphs": [
+        "Cada tabela ouro responde a uma pergunta. Esta traz a receita paga por cidade, com o pedido sem cadastro visível em uma linha própria. `INSERT OVERWRITE` troca o conteúdo e mantém a tabela e suas permissões."
+      ],
+      "code": "CREATE TABLE IF NOT EXISTS receita_cidade_ouro (\n  cidade STRING,\n  pedidos BIGINT,\n  receita DECIMAL(20,2)\n);\n\nINSERT OVERWRITE receita_cidade_ouro\nSELECT COALESCE(c.city, 'Sem cadastro') AS cidade,\n       COUNT(*) AS pedidos,\n       SUM(p.total_amount) AS receita\nFROM pedidos_prata p\nLEFT JOIN clientes c ON c.customer_id = p.customer_id\nWHERE p.status = 'paid'\nGROUP BY COALESCE(c.city, 'Sem cadastro');\n-- Curitiba 3 / 1100.00\n-- Recife 3 / 480.00\n-- Sem cadastro 1 / 90.00"
+    },
+    {
+      "heading": "Reconcilie e siga a linhagem",
+      "paragraphs": [
+        "A soma da camada ouro deve ser igual à receita paga da prata: 1.670,00. Se você somar a bronze, encontra 1.880,00, e a diferença de 210,00 é o pedido 109 repetido. Saber explicar essa diferença vale mais do que ter os números iguais.",
+        "Abra a tabela ouro no Catalog Explorer e veja a aba de linhagem. Ela mostra de quais tabelas o resultado veio e pode levar alguns minutos para aparecer. Na aba de permissões, pense em quem precisa de cada camada: analistas costumam consultar a ouro, não a bronze."
+      ],
+      "code": "SELECT\n  (SELECT SUM(total_amount) FROM pedidos_prata WHERE status = 'paid') AS prata,\n  (SELECT SUM(receita) FROM receita_cidade_ouro) AS ouro;\n-- esperado: 1670.00 e 1670.00"
+    }
+  ],
+  "exercise": "Crie uma segunda tabela ouro com a receita paga por mês. Critério de aceite: janeiro 650,00, fevereiro 470,00 e março 550,00, somando 1.670,00. Depois escreva o que faria com o cliente C09: rejeitar, manter sinalizado ou cadastrar, e quem deveria decidir.",
+  "pitfalls": [
+    "Corrigir dados na bronze e perder o registro do que chegou.",
+    "Usar INNER JOIN e fazer o pedido sem cadastro sumir do total.",
+    "Comparar camadas sem explicar as diferenças."
+  ],
+  "review": [
+    {
+      "question": "Por que a soma da bronze é maior que a da ouro?",
+      "answer": "Porque a bronze ainda tem o pedido 109 repetido, no valor de 210,00."
+    },
+    {
+      "question": "Por que usar LEFT JOIN com clientes?",
+      "answer": "Para manter o pedido sem cadastro visível em vez de retirá-lo do total."
+    }
+  ],
+  "references": [
+    {
+      "label": "Databricks — arquitetura medalhão",
+      "url": "https://docs.databricks.com/aws/en/lakehouse/medallion"
+    },
+    {
+      "label": "Databricks — Delta Lake",
+      "url": "https://docs.databricks.com/aws/en/delta/"
+    },
+    {
+      "label": "Databricks — Unity Catalog",
+      "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/"
+    }
+  ]
+}

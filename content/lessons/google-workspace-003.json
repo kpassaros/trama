@@ -1,0 +1,63 @@
+{
+  "id": "google-workspace-003",
+  "track": "google-workspace",
+  "title": "Governança leve: revisão de acessos e ciclo de vida dos arquivos",
+  "level": "Aplicação intermediária",
+  "minutes": 10,
+  "objective": "Conduzir uma revisão de acessos com registro e definir o que acontece com os arquivos ao fim do projeto.",
+  "intro": "Permissões se acumulam. Uma revisão curta e regular evita que um link antigo continue aberto anos depois. Esta aula monta uma rotina que cabe em meia hora por trimestre.",
+  "prerequisites": "Drives compartilhados e níveis de acesso.",
+  "sections": [
+    {
+      "heading": "Comece pelo que é sensível",
+      "paragraphs": [
+        "Você não precisa revisar tudo. Liste os arquivos com dados pessoais, financeiros ou contratos e os que estão abertos para qualquer pessoa com o link. Esses vêm primeiro."
+      ]
+    },
+    {
+      "heading": "Registre a revisão em uma tabela",
+      "paragraphs": [
+        "Uma planilha simples dá memória ao processo. Para cada item, anote quem tem acesso, por que, quem decidiu e quando rever. Sem o motivo, a próxima revisão começa do zero."
+      ],
+      "code": "arquivo | sensibilidade | acesso atual | motivo | decisão | responsável | rever em\nFolha 2026 | alta | link aberto | nenhum | restringir | Ana | 30/06\nManual | baixa | domínio | consulta | manter | Bruno | 31/12"
+    },
+    {
+      "heading": "Restrinja sem quebrar o trabalho",
+      "paragraphs": [
+        "Antes de remover um acesso, veja se há formulários, relatórios ou planilhas que dependem do arquivo. Avise as pessoas, mude a permissão e confira com uma conta sem acesso. Em drives compartilhados, uma pasta pode ter acesso limitado para que só administradores e pessoas adicionadas a abram."
+      ]
+    },
+    {
+      "heading": "Defina o fim",
+      "paragraphs": [
+        "Todo projeto precisa de uma data para arquivar: reduzir os acessos, marcar o nome do drive como arquivado e registrar por quanto tempo guardar. O prazo de retenção depende de regras legais e da sua organização, então confirme com quem responde por isso."
+      ]
+    }
+  ],
+  "exercise": "Faça a revisão de cinco arquivos seus, com dados fictícios no registro se for compartilhar o exercício. Critério de aceite: cada linha tem motivo, decisão, responsável e data de revisão, e ao menos um acesso desnecessário foi removido e testado.",
+  "pitfalls": [
+    "Revisar acessos sem anotar o motivo.",
+    "Remover uma permissão sem ver o que depende do arquivo.",
+    "Guardar tudo para sempre por falta de decisão."
+  ],
+  "review": [
+    {
+      "question": "Por onde começar uma revisão de acessos?",
+      "answer": "Pelos arquivos sensíveis e pelos que estão abertos a qualquer pessoa com o link."
+    },
+    {
+      "question": "Por que registrar o motivo de um acesso?",
+      "answer": "Para que a próxima revisão possa verificar se ele ainda faz sentido."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google — compartilhar arquivos e pastas",
+      "url": "https://support.google.com/a/users/answer/9310248?hl=pt-BR"
+    },
+    {
+      "label": "Google — práticas para drives compartilhados",
+      "url": "https://support.google.com/a/users/answer/13015138?hl=pt-BR"
+    }
+  ]
+}

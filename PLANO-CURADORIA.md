@@ -18,6 +18,7 @@ Intenção → quando usar → exemplo mínimo → resultado esperado → argume
 | Frente | Sequência proposta | Validação necessária | Status |
 |---|---|---|---|
 | HTML, CSS, JavaScript | Semântica → tabelas/formulários → cascata/caixas → Grid/Flex → DOM → Fetch | Navegador, teclado, tamanhos, erros HTTP/esquema | 9 aulas iniciais no recorte inicial aprovado |
+| Trilhas publicadas | Todas as 20 trilhas com ao menos 3 aulas e um roteiro em 6 etapas | Fontes oficiais lidas em dezembro de 2026; números conferidos em SQLite | 70 aulas |
 | SQL e modelagem | Granularidade → NULL → joins → agregação → janelas → planos → fatos/dimensões | Fixtures reproduzíveis, chaves duplicadas, dialetos | Expandir as bases existentes |
 | BI e Analytics | Modelo estrela → contexto DAX → medidas → visuais → publicação e segurança | Totais, calendário, BLANK, relações, RLS | Planejado |
 | Python para dados | Tipos/funções → ambientes → pandas → NumPy → limpeza → agregação → testes | Versões fixadas, entradas/saídas, missing values e joins | Planejado |
@@ -52,7 +53,7 @@ Rascunho → revisão de fonte e exemplos → execução de fixtures no ambiente
 
 ## Recorte Google preparado para revisão
 
-Sete trilhas com uma aula inicial e duas referências cada: Workspace, Sheets, Forms, GA4, Looker Studio / Data Studio, Looker / LookML e Google Cloud. Não é um currículo completo; Apps Script, administração Workspace, BigQuery avançado e integração analítica são próximos módulos, ainda não publicados nesta fase.
+Sete trilhas com três aulas cada: Workspace, Sheets, Forms, GA4, Data Studio (antigo Looker Studio), Looker / LookML e Google Cloud. Não é um currículo completo; Apps Script, administração do Workspace e BigQuery avançado são próximos módulos, ainda não publicados.
 
 Fontes oficiais lidas por produto:
 - Google Workspace — compartilhar arquivos e pastas: https://support.google.com/a/users/answer/9310248?hl=pt-BR
@@ -66,7 +67,7 @@ Fontes oficiais lidas por produto:
 - Google Analytics — criar conta, propriedade e fluxo: https://support.google.com/analytics/answer/9304153?hl=pt-BR
 - Google Analytics — eventos e DebugView: https://support.google.com/analytics/answer/9322688?hl=pt-BR
 - Google Analytics — evitar dados pessoais: https://support.google.com/analytics/answer/6366371?hl=pt-BR
-- Looker Studio / Data Studio — conectar ao GA4: https://docs.cloud.google.com/data-studio/connect-to-google-analytics
+- Data Studio (antigo Looker Studio) — conectar ao GA4: https://docs.cloud.google.com/data-studio/connect-to-google-analytics
 - Looker — introdução ao LookML: https://docs.cloud.google.com/looker/docs/what-is-lookml
 
 Validação de estrutura e exemplos didáticos não equivale à execução em contas Google, Looker ou Cloud. Analytics permanece desligado; GA4-INICIO.md orienta a configuração do titular.

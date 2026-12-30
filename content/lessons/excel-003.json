@@ -1,0 +1,76 @@
+{
+  "id": "excel-003",
+  "track": "excel",
+  "title": "Validar, filtrar e resumir com fórmulas que se explicam",
+  "level": "Aplicação intermediária",
+  "minutes": 12,
+  "objective": "Impedir entradas inválidas, montar um resumo dinâmico e conferir o total por um segundo caminho.",
+  "intro": "Uma planilha confiável tem três camadas: entrada controlada, cálculo legível e uma conferência independente. Aqui você monta as três sobre a mesma Tabela.",
+  "prerequisites": "Tabelas, referências estruturadas, SUMIFS e XLOOKUP.",
+  "sections": [
+    {
+      "heading": "Controle a entrada",
+      "paragraphs": [
+        "Em Dados → Validação de Dados é possível aceitar apenas uma lista, um intervalo de datas, números inteiros ou decimais, um tamanho de texto ou uma fórmula personalizada. Escreva uma mensagem de erro que diga o que fazer, não só que o valor é inválido.",
+        "Validação orienta a digitação, mas não prova que a coluna inteira está limpa. Dados importados ou colados precisam de uma checagem separada, como contar os valores que estão fora da lista."
+      ]
+    },
+    {
+      "heading": "Filtre com intenção",
+      "paragraphs": [
+        "`FILTER` (FILTRO em português) devolve as linhas em que a condição é verdadeira. Para exigir duas condições, multiplique; para aceitar qualquer uma, some. Preencha o terceiro argumento: sem ele, um filtro que não encontra nada devolve `#CALC!`.",
+        "Os exemplos usam nomes em inglês e vírgula. No Excel em português, os nomes são traduzidos e o separador costuma ser ponto e vírgula."
+      ],
+      "code": "=FILTER(Pedidos,\n  (Pedidos[status]=\"paid\") * (Pedidos[total_amount]>=200),\n  \"Nenhum pedido\")"
+    },
+    {
+      "heading": "Dê nome às etapas com LET",
+      "paragraphs": [
+        "`LET` nomeia partes do cálculo dentro da própria fórmula. A leitura melhora e cada parte é escrita uma única vez. Aqui, a conta de ticket médio trata o caso sem pedidos em vez de esconder qualquer erro."
+      ],
+      "code": "=LET(\n  receita, SUMIFS(Pedidos[total_amount], Pedidos[status], \"paid\"),\n  quantidade, COUNTIFS(Pedidos[status], \"paid\"),\n  IF(quantidade=0, \"Sem pedidos pagos\", receita/quantidade)\n)"
+    },
+    {
+      "heading": "Resuma e reconcilie",
+      "paragraphs": [
+        "`GROUPBY` agrupa e agrega em uma fórmula só. A documentação o lista para o Excel do Microsoft 365, então confirme se ele existe na sua versão. A Tabela Dinâmica faz o mesmo trabalho e funciona em mais versões.",
+        "Confira o total por outro caminho: a soma do resumo deve bater com `SUMIFS` sobre a Tabela original. Se não bater, procure linhas duplicadas, espaços no texto e números guardados como texto."
+      ],
+      "code": "=GROUPBY(Pedidos[status], Pedidos[total_amount], SUM)"
+    }
+  ],
+  "exercise": "Carregue pedidos.csv em uma Tabela chamada Pedidos e remova a linha repetida do pedido 109. Critérios de aceite: receita paga 1.670,00, 7 pedidos pagos e ticket médio 238,57. Depois recoloque a linha repetida e anote para quanto a receita sobe: deve ir a 1.880,00.",
+  "pitfalls": [
+    "Tratar a validação de dados como garantia de que a coluna inteira está correta.",
+    "Usar IFERROR em volta de tudo e perder a causa do erro.",
+    "Conferir o resumo apenas contra ele mesmo."
+  ],
+  "review": [
+    {
+      "question": "Como exigir duas condições no FILTER?",
+      "answer": "Multiplicando as duas expressões lógicas dentro do argumento include."
+    },
+    {
+      "question": "Por que preencher o argumento if_empty?",
+      "answer": "Porque, sem ele, um filtro sem resultados devolve #CALC!."
+    }
+  ],
+  "references": [
+    {
+      "label": "Microsoft — validação de dados",
+      "url": "https://support.microsoft.com/en-us/excel/get-started/apply-data-validation-to-cells"
+    },
+    {
+      "label": "Microsoft — função FILTER",
+      "url": "https://support.microsoft.com/en-us/excel/functions/filter-function"
+    },
+    {
+      "label": "Microsoft — função GROUPBY",
+      "url": "https://support.microsoft.com/en-us/excel/functions/groupby-function"
+    },
+    {
+      "label": "Microsoft — função LET",
+      "url": "https://support.microsoft.com/en-us/office/let-function-34842dd8-b92b-4d3f-b325-b8b8f9908999"
+    }
+  ]
+}

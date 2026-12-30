@@ -1,0 +1,81 @@
+{
+  "id": "api-003",
+  "track": "apis",
+  "title": "Contratos e webhooks: valide antes de confiar",
+  "level": "Aplicação intermediária",
+  "minutes": 14,
+  "objective": "Validar a forma de uma resposta JSON e conferir a assinatura de um webhook antes de processá-lo.",
+  "intro": "Um status 200 diz que a requisição funcionou, não que o conteúdo tem o formato que o seu código espera. E um webhook é uma requisição que chega sem você ter pedido: antes de agir, confirme quem enviou.",
+  "prerequisites": "Métodos HTTP, status, JSON e JavaScript básico.",
+  "sections": [
+    {
+      "heading": "O contrato fica escrito",
+      "paragraphs": [
+        "A especificação OpenAPI descreve caminhos, parâmetros, corpos e respostas de uma API em um formato que pessoas e ferramentas leem. Procure esse documento antes de adivinhar campos. Ao consumir uma API, anote o que é obrigatório, o que pode ser nulo e qual unidade cada número usa."
+      ]
+    },
+    {
+      "heading": "Valide na fronteira",
+      "paragraphs": [
+        "Confira os dados no ponto em que eles entram no seu sistema. O exemplo aceita uma lista de pedidos e recusa o restante com uma mensagem que aponta a posição do problema. Assim o erro aparece na origem, e não três etapas depois."
+      ],
+      "codeBlocks": [
+        {
+          "language": "javascript",
+          "label": "JavaScript · validar-pedidos.js",
+          "code": "function validarPedidos(corpo) {\n  if (!Array.isArray(corpo?.items)) {\n    throw new TypeError('items precisa ser uma lista');\n  }\n  return corpo.items.map((p, i) => {\n    if (!Number.isInteger(p?.order_id)) {\n      throw new TypeError(`items[${i}].order_id inválido`);\n    }\n    if (typeof p.total_amount !== 'number' || !Number.isFinite(p.total_amount)) {\n      throw new TypeError(`items[${i}].total_amount inválido`);\n    }\n    return { orderId: p.order_id, total: p.total_amount };\n  });\n}\n\nconsole.log(validarPedidos({ items: [{ order_id: 101, total_amount: 150 }] }));\n// [ { orderId: 101, total: 150 } ]"
+        }
+      ]
+    },
+    {
+      "heading": "Confirme quem enviou o webhook",
+      "paragraphs": [
+        "Muitos serviços assinam o corpo da requisição com um segredo combinado. O GitHub, por exemplo, envia o cabeçalho `X-Hub-Signature-256` com um HMAC SHA-256. Você recalcula a assinatura e compara.",
+        "Calcule sobre o corpo original, byte a byte, antes de converter para objeto. Compare com uma função de tempo constante, não com ===. O segredo fica no cofre do ambiente, nunca no código. O valor abaixo é o exemplo público da documentação do GitHub."
+      ],
+      "codeBlocks": [
+        {
+          "language": "javascript",
+          "label": "JavaScript · Node.js · conferir-assinatura.mjs",
+          "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\n\nfunction assinaturaValida(segredo, corpoBruto, cabecalho) {\n  const esperado = Buffer.from(\n    'sha256=' + createHmac('sha256', segredo).update(corpoBruto).digest('hex')\n  );\n  const recebido = Buffer.from(cabecalho ?? '');\n  return esperado.length === recebido.length && timingSafeEqual(esperado, recebido);\n}\n\nconst exemplo = 'sha256=757107ea0eb2509fc211221cce984b8a37570b6d7586c22c46f4379c8b043e17';\nconsole.log(assinaturaValida(\"It's a Secret to Everybody\", 'Hello, World!', exemplo)); // true\nconsole.log(assinaturaValida('outro segredo', 'Hello, World!', exemplo)); // false"
+        }
+      ]
+    },
+    {
+      "heading": "Conte com entregas repetidas",
+      "paragraphs": [
+        "Um evento pode chegar mais de uma vez ou fora de ordem. Guarde o identificador do evento e ignore o que já foi processado. Responda rápido e deixe o trabalho demorado para uma fila, porque uma resposta lenta pode ser entendida como falha."
+      ]
+    }
+  ],
+  "exercise": "Execute os dois exemplos no Node.js. Depois teste a validação com items ausente, com total_amount em texto e com lista vazia. Critério de aceite: os dois primeiros casos falham com mensagem clara e a lista vazia devolve uma lista vazia. Na assinatura, altere uma letra do corpo e confirme que o resultado vira false.",
+  "pitfalls": [
+    "Calcular a assinatura sobre o JSON reconvertido, e não sobre o corpo original.",
+    "Processar o mesmo evento duas vezes e duplicar um pedido.",
+    "Trocar campos ausentes por zero sem avisar ninguém."
+  ],
+  "review": [
+    {
+      "question": "Um status 200 garante que o JSON tem o formato esperado?",
+      "answer": "Não. O status e a forma do corpo são verificações separadas."
+    },
+    {
+      "question": "Por que comparar assinaturas com tempo constante?",
+      "answer": "Para que o tempo de resposta não revele quantos caracteres estavam corretos."
+    }
+  ],
+  "references": [
+    {
+      "label": "OpenAPI — especificação atual",
+      "url": "https://spec.openapis.org/oas/latest.html"
+    },
+    {
+      "label": "GitHub Docs — validar entregas de webhook",
+      "url": "https://docs.github.com/en/enterprise-server@3.16/webhooks/using-webhooks/validating-webhook-deliveries"
+    },
+    {
+      "label": "IETF — HTTP Semantics",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110"
+    }
+  ]
+}

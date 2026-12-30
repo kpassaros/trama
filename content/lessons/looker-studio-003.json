@@ -1,0 +1,64 @@
+{
+  "id": "looker-studio-003",
+  "track": "looker-studio",
+  "title": "Do painel à entrega: atualização, leitura e compartilhamento",
+  "level": "Aplicação intermediária",
+  "minutes": 11,
+  "objective": "Projetar uma página que responde a uma pergunta, definir a atualização dos dados e compartilhar com revisão.",
+  "intro": "Um painel está pronto quando alguém consegue tomar uma decisão sem você ao lado para explicar. Isso depende de foco, contexto e dados na idade certa.",
+  "prerequisites": "Campos calculados, combinações e credenciais.",
+  "sections": [
+    {
+      "heading": "Uma página, uma pergunta",
+      "paragraphs": [
+        "Escreva a pergunta no título. No topo, coloque o número principal com a comparação. No meio, o que explica a mudança. No fim, a tabela para quem quer conferir. Se um gráfico não ajuda a responder, retire."
+      ],
+      "code": "Título: A receita paga está crescendo?\nTopo: março 550,00 | fevereiro 470,00 | +17,0%\nMeio: receita por mês e por cidade\nBase: pedidos pagos, com data e valor\nRodapé: fonte, regra de receita e responsável"
+    },
+    {
+      "heading": "Diga a idade do dado",
+      "paragraphs": [
+        "Cada fonte tem uma frequência de atualização. O padrão do Google Analytics é a cada 12 horas; o do Google Sheets, a cada 15 minutos. Você muda isso em Atualização de dados, dentro da fonte, conforme as opções do conector.",
+        "Editores do relatório podem atualizar na hora. Leitores só podem se essa opção estiver ligada. Atualizar com mais frequência aumenta consultas e pode aumentar custos em fontes cobradas por uso."
+      ]
+    },
+    {
+      "heading": "Cuidado com cor e escala",
+      "paragraphs": [
+        "Comece o eixo das barras em zero, use a mesma cor para a mesma categoria em toda a página e não dependa só de verde e vermelho. Mostre a unidade e o período em cada número."
+      ]
+    },
+    {
+      "heading": "Revise antes de compartilhar",
+      "paragraphs": [
+        "Teste os filtros, abra em uma janela anônima e em um celular. Confira se a credencial da fonte mostra ao leitor mais do que ele deveria ver. Um filtro na tela não é segurança: se a pessoa não pode ver um dado, ele não deve estar na fonte daquele relatório."
+      ]
+    }
+  ],
+  "exercise": "Monte a página do exemplo com os dados de prática. Critérios de aceite: março 550,00, fevereiro 470,00 e variação de 17,0%; rodapé com fonte e regra; leitura correta em um celular. Peça a alguém que diga a conclusão em dez segundos. Se a pessoa errar, mude a página, não a explicação.",
+  "pitfalls": [
+    "Colocar todos os gráficos possíveis em uma página.",
+    "Usar um filtro como se fosse controle de acesso.",
+    "Não dizer quando os dados foram atualizados."
+  ],
+  "review": [
+    {
+      "question": "Com que frequência uma fonte do Google Analytics é atualizada por padrão?",
+      "answer": "A cada 12 horas."
+    },
+    {
+      "question": "Um filtro na página impede que alguém veja os outros dados?",
+      "answer": "Não. O acesso deve ser controlado na fonte e nas credenciais."
+    }
+  ],
+  "references": [
+    {
+      "label": "Google Cloud — atualização dos dados",
+      "url": "https://docs.cloud.google.com/data-studio/manage-data-freshness"
+    },
+    {
+      "label": "Google Cloud — conectar ao Google Analytics",
+      "url": "https://docs.cloud.google.com/data-studio/connect-to-google-analytics"
+    }
+  ]
+}

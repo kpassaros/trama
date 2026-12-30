@@ -1,0 +1,6 @@
+order_id,customer_id,order_date,status,total_amount
+108,C03,2026-03-02,,75.00
+109,C01,2026-03-08,paid,210.00
+109,C01,2026-03-08,paid,210.00
+110,C05,2026-03-15,paid,340.00
+111,C02,2026-03-21,pending,180.00
