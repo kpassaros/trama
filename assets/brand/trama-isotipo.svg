@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="t d">
-<title id="t">Símbolo Trama</title>
-<desc id="d">Três conexões equilibradas convergem em um núcleo central.</desc>
-<rect x="4" y="4" width="120" height="120" rx="30" fill="#E9EFF0"/>
-<g fill="none" stroke="#20505A" stroke-width="7" stroke-linecap="round">
-  <path d="M64 27v26"/>
-  <path d="M37 81l19-18"/>
-  <path d="M91 81L72 63"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Símbolo Trama</title>
+<desc id="desc">Quatro letras T entrelaçadas como fios de um tecido.</desc>
+<rect width="128" height="128" rx="28" fill="#20505A"/>
+<g transform="translate(64 64) scale(0.19534) translate(-660.25 -724.75)">
+<path fill="#F7F8F6" d="M445 559H479a10 10 0 0 1 10 10V608a11 11 0 0 0 11 11H694V673H500a11 11 0 0 0-11 11V723a10 10 0 0 1-10 10H445a10 10 0 0 1-10-10V569a10 10 0 0 1 10-10zM788.5 619H875.5a10 10 0 0 1 10 10V663a10 10 0 0 1 -10 10H788.5V619zM841.5 716H875.5a10 10 0 0 1 10 10V880a10 10 0 0 1-10 10H841.5a10 10 0 0 1-10-10V841a11 11 0 0 0-11-11H626.5V776H820.5a11 11 0 0 0 11-11V726a10 10 0 0 1 10-10zM445 776H531.5V830H445a10 10 0 0 1 -10 -10V786a10 10 0 0 1 10 -10z"/>
+<path fill="#B9A9EA" d="M661 505H821a10 10 0 0 1 10 10V549a10 10 0 0 1-10 10H779a11 11 0 0 0-11 11V755.5H714V570a11 11 0 0 0-11-11H661a10 10 0 0 1-10-10V515a10 10 0 0 1 10-10zM714 850.5H768V934.5a10 10 0 0 1 -10 10H724a10 10 0 0 1 -10 -10V850.5zM552 693.5H606V879.5a11 11 0 0 0 11 11H659a10 10 0 0 1 10 10V934.5a10 10 0 0 1-10 10H499a10 10 0 0 1-10-10V900.5a10 10 0 0 1 10-10H541a11 11 0 0 0 11-11zM562 505H596a10 10 0 0 1 10 10V598.5H552V515a10 10 0 0 1 10 -10z"/>
 </g>
-<circle cx="64" cy="27" r="7" fill="#7563AD"/>
-<circle cx="37" cy="81" r="7" fill="#7563AD"/>
-<circle cx="91" cy="81" r="7" fill="#7563AD"/>
-<circle cx="64" cy="64" r="11" fill="#20505A" stroke="#fffefe" stroke-width="4"/>
 </svg>
