@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.974
+Duas pessoas contaram os pedidos da mesma tabela. Uma encontrou onze.
+
+00:00:05.974 --> 00:00:07.560
+A outra encontrou dez.
+
+00:00:07.980 --> 00:00:12.180
+As duas consultas rodaram sem erro. Quem está certa?
+
+00:00:13.030 --> 00:00:15.332
+Para descobrir, vamos falar de GROUP BY.
+
+00:00:15.332 --> 00:00:20.050
+É o comando que junta várias linhas em grupos e calcula um resultado para cada um.
+
+00:00:20.490 --> 00:00:25.330
+O que define o grupo é a dimensão. O que você calcula é a medida.
+
+00:00:26.180 --> 00:00:28.300
+Vamos agrupar os pedidos por status.
+
+00:00:28.740 --> 00:00:31.860
+Todas as linhas com o status pago vão para um grupo.
+
+00:00:31.860 --> 00:00:35.160
+As pendentes vão para outro. As canceladas, para outro.
+
+00:00:36.370 --> 00:00:40.730
+Os pagos são sete pedidos e somam mil seiscentos e setenta reais.
+
+00:00:41.090 --> 00:00:44.636
+Os pendentes são dois, com duzentos e sessenta.
+
+00:00:44.636 --> 00:00:47.050
+E há um cancelado, de trezentos.
+
+00:00:47.900 --> 00:00:51.633
+Existe ainda um quarto grupo: o dos pedidos sem status.
+
+00:00:51.633 --> 00:00:53.940
+É um só, de setenta e cinco reais.
+
+00:00:54.300 --> 00:00:56.837
+O GROUP BY não joga fora os valores vazios.
+
+00:00:56.837 --> 00:00:59.020
+Ele coloca todos em um grupo próprio.
+
+00:01:00.210 --> 00:01:02.926
+Agora dá para resolver a dúvida do começo.
+
+00:01:02.926 --> 00:01:06.030
+COUNT com asterisco conta todas as linhas: onze.
+
+00:01:06.230 --> 00:01:10.622
+COUNT com o nome da coluna conta só as linhas em que ela está preenchida.
+
+00:01:10.622 --> 00:01:13.330
+Como um status está vazio, o resultado é dez.
+
+00:01:14.380 --> 00:01:17.190
+Então, quem está certa? Depende da pergunta.
+
+00:01:17.190 --> 00:01:20.640
+Para saber quantos pedidos existem, a resposta é onze.
+
+00:01:20.960 --> 00:01:24.700
+Para saber quantos têm status preenchido, é dez.
+
+00:01:25.550 --> 00:01:28.870
+Outra dúvida comum é a diferença entre WHERE e HAVING.
+
+00:01:29.290 --> 00:01:32.726
+O WHERE escolhe as linhas antes de formar os grupos.
+
+00:01:32.726 --> 00:01:36.030
+O HAVING escolhe os grupos depois da conta pronta.
+
+00:01:36.880 --> 00:01:40.790
+Por exemplo: mostre só os status com dois pedidos ou mais.
+
+00:01:40.790 --> 00:01:44.160
+Essa condição usa a contagem, então vai no HAVING.
+
+00:01:44.480 --> 00:01:48.120
+Sobram dois grupos: os pagos e os pendentes.
+
+00:01:48.970 --> 00:01:52.973
+Antes de entregar um resumo, some os grupos e compare com o total.
+
+00:01:52.973 --> 00:01:58.310
+Aqui, os quatro somam dois mil trezentos e cinco reais, o mesmo valor da tabela inteira.
+
+00:01:59.150 --> 00:02:03.760
+Agora é a sua vez. Abra a aula no Trama e monte esse resumo por status.

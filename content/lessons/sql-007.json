@@ -6,6 +6,7 @@
   "minutes": 14,
   "objective": "Detectar causas comuns de consulta lenta e validar uma mudança pelo plano e por métricas observáveis.",
   "intro": "Desempenho não é sinônimo de “SQL curto”. Ele depende de volume, distribuição, chaves, estatísticas, armazenamento, mecanismo e concorrência. Otimize depois de registrar a consulta, a versão, filtros, volume, tempo e plano; não prometa ganho sem medir.",
+  "video": {"file": "sql-007", "seconds": 124, "summary": "Por que conferir o total vem antes da velocidade, e como ler o plano da consulta."},
   "prerequisites": "Joins, agregações e leitura de resultados.",
   "sections": [
     {

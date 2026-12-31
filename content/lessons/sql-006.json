@@ -6,6 +6,7 @@
   "minutes": 10,
   "objective": "Selecionar funções comuns sem supor que nomes, formatos e comportamento sejam iguais entre bancos.",
   "intro": "Funções ajudam a normalizar texto, extrair partes de datas, converter tipos e evitar erros de divisão. O maior alerta de portabilidade é que SQL tem dialetos: função equivalente pode ter nome, argumentos, tipos ou semântica diferentes. Use a central de consultas rápidas para pesquisar assinaturas e fontes oficiais.",
+  "video": {"file": "sql-006", "seconds": 122, "summary": "Por que o maior pedido apareceu como 90,00, e os cuidados com texto e datas."},
   "prerequisites": "SELECT, tipos de dados e valores NULL.",
   "sections": [
     {

@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.870
+Uma consulta demora, e alguém consegue deixá-la bem mais rápida.
+
+00:00:04.870 --> 00:00:06.080
+Todo mundo comemora.
+
+00:00:06.300 --> 00:00:12.264
+Só que o total dela é de mil oitocentos e oitenta reais, e o correto é mil seiscentos e setenta.
+
+00:00:12.264 --> 00:00:14.500
+Ela só passou a errar mais depressa.
+
+00:00:15.350 --> 00:00:16.879
+De onde vem a diferença?
+
+00:00:16.879 --> 00:00:21.274
+Do arquivo original, em que o pedido cento e nove aparece duas vezes.
+
+00:00:21.274 --> 00:00:23.950
+São duzentos e dez reais contados de novo.
+
+00:00:24.430 --> 00:00:27.990
+Por isso, o primeiro passo não é a velocidade. É conferir o resultado.
+
+00:00:28.840 --> 00:00:31.236
+Antes de mexer, anote três coisas:
+
+00:00:31.236 --> 00:00:36.100
+o que representa uma linha, qual é a chave e qual é o total esperado.
+
+00:00:36.580 --> 00:00:40.860
+Esse total é a sua referência. Se ele mudar depois do ajuste, algo quebrou.
+
+00:00:41.710 --> 00:00:45.710
+Com o resultado certo, a ideia é simples: fazer o banco trabalhar menos.
+
+00:00:46.010 --> 00:00:50.072
+Peça só as colunas que você usa. Filtre as linhas que não interessam.
+
+00:00:50.072 --> 00:00:52.250
+E evite JOINs que multiplicam linhas.
+
+00:00:53.100 --> 00:00:55.525
+O jeito de escrever o filtro também importa.
+
+00:00:55.525 --> 00:01:00.760
+Se você aplica uma função na coluna de data, em muitos bancos ele pode deixar de usar o índice.
+
+00:01:01.040 --> 00:01:03.680
+Prefira comparar a data com um começo e um fim.
+
+00:01:04.530 --> 00:01:07.952
+Mas como saber onde está a demora? Pergunte ao banco.
+
+00:01:07.952 --> 00:01:11.890
+Muitos têm o comando EXPLAIN, que mostra o plano da consulta.
+
+00:01:12.050 --> 00:01:15.118
+O plano é o caminho que o banco pretende seguir:
+
+00:01:15.118 --> 00:01:18.250
+quais tabelas lê, em que ordem e como junta tudo.
+
+00:01:19.100 --> 00:01:22.620
+Procure os pontos em que ele lê muitas linhas para aproveitar poucas.
+
+00:01:22.900 --> 00:01:25.950
+E compare a estimativa com o que aconteceu de verdade.
+
+00:01:25.950 --> 00:01:28.040
+Uma diferença grande é uma boa pista.
+
+00:01:28.890 --> 00:01:33.590
+Depois, mude uma coisa de cada vez e meça de novo, com os mesmos dados.
+
+00:01:33.890 --> 00:01:37.310
+Se você mudar três coisas juntas, não vai saber qual delas ajudou.
+
+00:01:38.160 --> 00:01:39.849
+E não teste direto em produção.
+
+00:01:39.849 --> 00:01:44.480
+Um índice novo pode acelerar a sua consulta e deixar a gravação dos dados mais lenta.
+
+00:01:45.350 --> 00:01:51.550
+Resumindo, a ordem é esta: primeiro certo, depois medido, e só então rápido.
+
+00:01:52.030 --> 00:01:53.067
+Agora é a sua vez.
+
+00:01:53.067 --> 00:01:57.100
+Abra a aula no Trama e use a lista de verificação em uma consulta sua.
