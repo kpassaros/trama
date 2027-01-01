@@ -105,5 +105,10 @@
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "javascript-01",
+    "seconds": 93,
+    "summary": "No Console: filtrar os pedidos pagos, chegar a R$ 1.670 e reconhecer um número que virou texto."
+  }
 }

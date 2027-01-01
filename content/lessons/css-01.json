@@ -112,5 +112,10 @@
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "css-01",
+    "seconds": 102,
+    "summary": "No navegador: ler uma regra, descobrir por que outra foi riscada e entender de onde saem 362 pixels."
+  }
 }

@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:06.851
+Você digita uma cidade, clica em buscar, e alguma coisa viaja para outro lugar.
+
+00:00:06.851 --> 00:00:08.480
+Mas o quê, exatamente?
+
+00:00:08.900 --> 00:00:13.020
+Vamos montar um formulário de busca de pedidos e descobrir o que ele envia.
+
+00:00:13.870 --> 00:00:14.970
+São três peças:
+
+00:00:14.970 --> 00:00:20.030
+um campo de texto para a cidade, uma lista para o status, e um botão.
+
+00:00:20.350 --> 00:00:22.374
+Tudo fica dentro do elemento form.
+
+00:00:22.374 --> 00:00:25.290
+Ele junta os campos e diz para onde os dados vão.
+
+00:00:26.300 --> 00:00:28.526
+Cada campo precisa de um rótulo.
+
+00:00:28.526 --> 00:00:32.840
+No código, o atributo for do rótulo aponta para o id do campo.
+
+00:00:33.180 --> 00:00:37.140
+Com essa ligação, você clica no texto, e o cursor já vai para o campo.
+
+00:00:37.140 --> 00:00:38.780
+No celular, isso ajuda muito.
+
+00:00:39.950 --> 00:00:43.999
+Muita gente troca o rótulo por aquela dica cinza, dentro do campo.
+
+00:00:43.999 --> 00:00:46.330
+Olhe o que acontece depois de digitar.
+
+00:00:46.630 --> 00:00:52.864
+A dica some. Ficou escrito Recife, mas Recife é o quê? Cidade, nome, bairro?
+
+00:00:52.864 --> 00:00:53.930
+Use o rótulo.
+
+00:00:55.260 --> 00:01:00.658
+Agora, clique em Buscar sem preencher nada. O navegador não envia, e explica:
+
+00:01:00.658 --> 00:01:02.060
+preencha este campo.
+
+00:01:02.540 --> 00:01:05.340
+Isso vem de uma palavra só no código: required.
+
+00:01:06.450 --> 00:01:11.770
+Mas atenção. Essa validação ajuda a pessoa. Ela não protege os seus dados.
+
+00:01:11.950 --> 00:01:14.725
+Dá para enviar informação sem passar pela página.
+
+00:01:14.725 --> 00:01:17.670
+Por isso, quem recebe precisa conferir tudo de novo.
+
+00:01:18.960 --> 00:01:24.740
+Preencha Recife, escolha pago, e envie. Agora olhe o endereço da página.
+
+00:01:24.900 --> 00:01:29.297
+Está tudo ali. Cidade igual a Recife, status igual a paid.
+
+00:01:29.297 --> 00:01:33.240
+Para uma busca, isso é ótimo. Para uma senha, nunca.
+
+00:01:34.590 --> 00:01:38.970
+Rótulo ligado ao campo, aviso claro, e cuidado com o que vai no endereço.
+
+00:01:39.390 --> 00:01:43.410
+Agora é a sua vez. Abra a aula no Trama e acrescente um campo de data.

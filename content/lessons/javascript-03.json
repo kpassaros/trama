@@ -139,5 +139,10 @@
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "javascript-03",
+    "seconds": 100,
+    "summary": "No navegador: buscar o JSON, acompanhar na aba Network e tratar o 404 e o formato errado."
+  }
 }

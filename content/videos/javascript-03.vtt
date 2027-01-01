@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:03.897
+Até agora, os pedidos estavam dentro do código.
+
+00:00:03.897 --> 00:00:06.240
+Na vida real, eles vêm de outro lugar.
+
+00:00:06.580 --> 00:00:09.594
+E, quando vêm de outro lugar, podem não chegar.
+
+00:00:09.594 --> 00:00:13.120
+Vamos buscar os dados, e cuidar do que pode dar errado.
+
+00:00:14.130 --> 00:00:19.250
+Se você abrir a página com dois cliques, o navegador bloqueia a leitura do arquivo.
+
+00:00:19.510 --> 00:00:21.824
+Por isso, usamos um servidor local.
+
+00:00:21.824 --> 00:00:26.650
+Um comando no terminal, e a página passa a abrir pelo endereço localhost.
+
+00:00:28.360 --> 00:00:32.558
+O fetch pede o arquivo, e o await espera a resposta.
+
+00:00:32.558 --> 00:00:34.980
+Depois, vêm três conferências.
+
+00:00:35.340 --> 00:00:38.943
+A resposta deu certo? O conteúdo pode ser lido?
+
+00:00:38.943 --> 00:00:42.240
+E cada pedido tem os campos que eu preciso?
+
+00:00:43.290 --> 00:00:47.579
+Na aba Network, você acompanha cada arquivo que a página pediu.
+
+00:00:47.579 --> 00:00:50.710
+Pedidos ponto json chegou com status duzentos.
+
+00:00:50.970 --> 00:00:55.025
+Duzentos quer dizer sucesso. E a página mostra a receita:
+
+00:00:55.025 --> 00:00:57.230
+mil seiscentos e setenta reais.
+
+00:00:58.080 --> 00:01:02.757
+Agora, erre o nome do arquivo de propósito. Quatrocentos e quatro:
+
+00:01:02.757 --> 00:01:03.820
+não encontrado.
+
+00:01:03.980 --> 00:01:07.593
+E um detalhe importante: o fetch não trata isso como erro.
+
+00:01:07.593 --> 00:01:09.960
+Quem percebeu foi a nossa conferência.
+
+00:01:10.990 --> 00:01:16.290
+Outra falha, mais traiçoeira. O arquivo chega, mas um dos valores virou texto.
+
+00:01:16.570 --> 00:01:19.649
+Sem conferir, a página mostraria uma receita errada.
+
+00:01:19.649 --> 00:01:22.550
+É melhor mostrar um aviso do que um número falso.
+
+00:01:23.520 --> 00:01:28.100
+Conferir a resposta, o conteúdo e os campos. Nessa ordem.
+
+00:01:28.320 --> 00:01:33.510
+Agora é a sua vez. Abra a aula no Trama e trate também o caso da lista vazia.

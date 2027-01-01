@@ -120,5 +120,10 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "html-01",
+    "seconds": 106,
+    "summary": "No navegador: criar o arquivo, ver o que title e h1 fazem, inspecionar a estrutura e testar o botão com o teclado."
+  }
 }

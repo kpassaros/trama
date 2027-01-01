@@ -114,5 +114,10 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "html-02",
+    "seconds": 101,
+    "summary": "No navegador: montar a tabela de pedidos, ligar cabeçalhos às colunas, mostrar o que falta e caber no celular."
+  }
 }

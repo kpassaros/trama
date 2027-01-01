@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.529
+No monitor, ficou lindo.
+
+00:00:02.529 --> 00:00:06.860
+Aí alguém abre no celular, e metade da página sai para fora da tela.
+
+00:00:07.380 --> 00:00:12.020
+Vamos resolver isso com poucas linhas de CSS, sem escrever uma versão para cada aparelho.
+
+00:00:12.870 --> 00:00:14.222
+São duas ferramentas.
+
+00:00:14.222 --> 00:00:17.890
+Flexbox organiza em uma direção, como uma fila de botões.
+
+00:00:18.150 --> 00:00:22.514
+Grid organiza linhas e colunas ao mesmo tempo, como um catálogo de cartões.
+
+00:00:22.514 --> 00:00:24.550
+E as duas convivem na mesma página.
+
+00:00:25.400 --> 00:00:29.920
+Aqui estão cinco pedidos pagos da loja. Nesta largura, cabem três por linha.
+
+00:00:30.100 --> 00:00:32.849
+Repare que ninguém escreveu o número três no código.
+
+00:00:32.849 --> 00:00:34.540
+Foi o navegador que fez a conta.
+
+00:00:35.390 --> 00:00:38.245
+O segredo está nesta linha. Auto fit quer dizer:
+
+00:00:38.245 --> 00:00:40.030
+crie quantas colunas couberem.
+
+00:00:40.130 --> 00:00:42.829
+E o min max define o tamanho mínimo de cada uma.
+
+00:00:42.829 --> 00:00:44.910
+O que sobrar, elas dividem por igual.
+
+00:00:45.760 --> 00:00:49.338
+Quer ver a grade? Inspecione a página, e clique na etiqueta grid.
+
+00:00:49.338 --> 00:00:51.540
+O navegador desenha as linhas para você.
+
+00:00:51.920 --> 00:00:54.349
+Com o painel aberto, sobrou menos espaço.
+
+00:00:54.349 --> 00:00:56.660
+As três colunas viraram duas, sozinhas.
+
+00:00:57.510 --> 00:00:58.208
+E no celular?
+
+00:00:58.208 --> 00:01:02.770
+Com largura fixa, os cartões vazam, e a pessoa precisa arrastar a página para o lado.
+
+00:01:03.070 --> 00:01:05.375
+Com a grade, fica uma coluna só.
+
+00:01:05.375 --> 00:01:09.050
+O mesmo HTML, a mesma informação, e nada escondido.
+
+00:01:09.900 --> 00:01:14.340
+Em vez de decorar tamanhos de tela, diga ao navegador qual é o mínimo que funciona.
+
+00:01:14.640 --> 00:01:15.651
+Agora é a sua vez.
+
+00:01:15.651 --> 00:01:19.470
+Abra a aula no Trama e teste um nome bem comprido em um dos cartões.

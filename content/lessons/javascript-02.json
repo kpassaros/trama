@@ -107,5 +107,10 @@
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "javascript-02",
+    "seconds": 94,
+    "summary": "No navegador: montar o contador, resolver o erro de null e mostrar texto com segurança."
+  }
 }

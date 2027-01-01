@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.274
+Você clica, e a tela muda, sem recarregar a página.
+
+00:00:04.274 --> 00:00:06.200
+Como ela sabe que você clicou?
+
+00:00:06.680 --> 00:00:10.920
+Vamos montar um contador, e entender as três peças que fazem isso funcionar.
+
+00:00:11.770 --> 00:00:16.660
+Primeiro, encontrar o elemento na página. Depois, escutar o clique.
+
+00:00:16.660 --> 00:00:18.630
+E, por fim, trocar o texto.
+
+00:00:18.990 --> 00:00:22.228
+Quase tudo que reage em uma página segue essa ordem:
+
+00:00:22.228 --> 00:00:23.910
+encontrar, escutar e mudar.
+
+00:00:24.940 --> 00:00:29.520
+Antes do clique, zero exemplos. Depois de três cliques, três exemplos.
+
+00:00:29.660 --> 00:00:32.697
+E experimente com o teclado, usando Tab e Enter.
+
+00:00:32.697 --> 00:00:35.860
+Funciona igual, porque usamos um botão de verdade.
+
+00:00:37.010 --> 00:00:41.029
+Agora, o erro mais comum de quem está começando. O Console diz:
+
+00:00:41.029 --> 00:00:43.390
+não consigo ler propriedades de null.
+
+00:00:43.850 --> 00:00:45.223
+Null quer dizer nada.
+
+00:00:45.223 --> 00:00:48.950
+O código procurou o botão antes de ele existir na página.
+
+00:00:49.800 --> 00:00:51.925
+O navegador lê de cima para baixo.
+
+00:00:51.925 --> 00:00:55.300
+Se o script vem antes do botão, ele não encontra nada.
+
+00:00:55.560 --> 00:00:57.924
+A palavra defer resolve. Ela diz:
+
+00:00:57.924 --> 00:01:02.080
+leia a página inteira primeiro, e só depois rode o código.
+
+00:01:02.930 --> 00:01:07.150
+Mais um cuidado. O mesmo nome, mostrado de dois jeitos.
+
+00:01:07.150 --> 00:01:10.450
+Embaixo, o negrito foi executado como HTML.
+
+00:01:10.810 --> 00:01:14.955
+Se esse texto vier de outra pessoa, pode trazer código junto.
+
+00:01:14.955 --> 00:01:17.470
+Para mostrar dados, use text content.
+
+00:01:18.320 --> 00:01:22.640
+Encontrar, escutar, mudar. E tratar texto como texto.
+
+00:01:22.780 --> 00:01:23.782
+Agora é a sua vez.
+
+00:01:23.782 --> 00:01:27.290
+Abra a aula no Trama e acrescente um botão que zera o contador.

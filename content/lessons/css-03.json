@@ -134,5 +134,10 @@
       "url": "https://www.w3.org/TR/WCAG22/"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "css-03",
+    "seconds": 103,
+    "summary": "No navegador: criar tema claro e escuro com variáveis, medir o contraste e manter o foco visível."
+  }
 }
