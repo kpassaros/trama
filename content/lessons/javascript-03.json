@@ -1,67 +1,141 @@
 {
   "id": "javascript-03",
   "track": "javascript",
-  "title": "Fetch: dados, falhas e uma resposta honesta",
+  "title": "Buscar dados com fetch e tratar as falhas",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Consultar JSON, verificar status HTTP e distinguir falha de rede, falha HTTP e resposta inválida.",
-  "intro": "Uma requisição não é bem-sucedida só porque a Promise de fetch foi resolvida. HTTP, conteúdo e esquema precisam ser avaliados separadamente.",
-  "prerequisites": "Arrays, funções, async/await e DOM básico",
+  "minutes": 16,
+  "objective": "Carregar um arquivo JSON, mostrar a receita na página e dar uma resposta clara quando algo falha.",
+  "intro": "Até aqui os pedidos estavam dentro do código. Agora eles vêm de um arquivo, como viriam de um sistema. Você vai buscar os dados, conferir se vieram certos e provocar três falhas para ver a diferença entre elas.",
+  "prerequisites": "As aulas 1 e 2 de JavaScript e o Python instalado, ou a extensão Live Server do VS Code.",
   "sections": [
     {
-      "heading": "Três camadas de verificação",
+      "heading": "Abra com um servidor local",
       "paragraphs": [
-        "fetch pode rejeitar por falha de rede, mas uma resposta 404 ou 500 normalmente resolve a Promise com um objeto Response. response.ok informa se o status está na faixa 200.",
-        "Mesmo um status 200 pode trazer JSON inválido ou um objeto diferente do contrato. Primeiro verifique HTTP, depois leia o corpo e finalmente valide a estrutura de que seu cálculo depende."
+        "O Chrome não deixa uma página aberta direto da pasta ler outros arquivos com `fetch`. Aberta com dois cliques, ela cai no aviso de erro. Um servidor local resolve, e ele só existe no seu computador."
+      ],
+      "image": {
+        "file": "javascript-03-arquivo",
+        "alt": "Página aberta direto da pasta, com o aviso Não foi possível carregar os pedidos.",
+        "caption": "Endereço de arquivo, sem servidor: a leitura é bloqueada.",
+        "width": 1700,
+        "height": 520
+      },
+      "steps": [
+        {
+          "text": "Abra o terminal na pasta dos arquivos e rode `python -m http.server 8000`. No Windows, se não funcionar, tente `py -m http.server 8000`."
+        },
+        {
+          "text": "No navegador, use o endereço `http://localhost:8000/painel.html`. Para encerrar o servidor, aperte Ctrl+C no terminal."
+        }
       ]
     },
     {
-      "heading": "Requisição tratada",
+      "heading": "Busque e confira",
       "paragraphs": [
-        "O caminho relativo pedidos.json é fictício e deve existir no mesmo site com o esquema declarado. Rode por um servidor HTTP local, não espere o mesmo comportamento em file://.",
-        "await aguarda a Promise; try/catch reúne falhas de rede, status, parsing e validação. O exemplo confirma um array e os campos usados antes de processar. A interface real também deve mostrar estados de carregamento, vazio e erro.",
-        "A função é declarada, mas não é chamada automaticamente. Um chamador deve usar await carregarPedidos() dentro de try/catch para consumir o retorno e apresentar o erro. A ausência de chamada não é falha de rede: é ausência de execução."
+        "`fetch` pede o arquivo, e `await` espera a resposta. A função faz três conferências, nesta ordem: a resposta chegou com sucesso, o conteúdo é JSON e cada pedido tem os campos certos.",
+        "Este é o começo de `painel.js`. Ele só define a função; quem chama vem na próxima parte."
       ],
       "code": "async function carregarPedidos() {\n  try {\n    const response = await fetch('./pedidos.json');\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}`);\n    }\n    const pedidos = await response.json();\n    if (!Array.isArray(pedidos) || !pedidos.every(p =>\n      p && typeof p.status === 'string' &&\n      Number.isFinite(p.total))) {\n      throw new Error('Formato de dados inesperado');\n    }\n    return pedidos;\n  } catch (erro) {\n    console.error('Falha ao carregar pedidos:', erro.message);\n    throw erro;\n  }\n}"
     },
     {
-      "heading": "Permissões e fronteiras",
+      "heading": "Mostre o resultado",
+      "steps": [
+        {
+          "text": "Crie `painel.html` com o primeiro quadro no `<body>` e acrescente o segundo no fim de `painel.js`. Salve o terceiro como `pedidos.json`."
+        },
+        {
+          "text": "Abra a página pelo servidor, aperte F12, escolha a aba Network, ou Rede, e recarregue.",
+          "image": {
+            "file": "javascript-03-rede",
+            "alt": "Página com Receita paga: R$ 1670 e a aba Network listando os arquivos, com pedidos.json destacado e status 200.",
+            "caption": "`pedidos.json` chegou com status 200, que significa sucesso. O 404 de favicon.ico é só o ícone da aba, que não existe.",
+            "width": 1120,
+            "height": 926
+          }
+        }
+      ],
       "paragraphs": [
-        "CORS é uma regra do navegador para acesso entre origens; não é autenticação e não permite esconder segredos em um frontend. Um token em JavaScript público pode ser extraído.",
-        "APIs com credenciais privadas precisam de uma camada autorizada fora do bundle público. Não faça chamadas a serviços externos durante um exemplo sem compreender termos, limites e dados enviados."
+        "A página começa com “Carregando pedidos…” e troca o texto quando a resposta chega. Assim, quem usa sabe que algo está acontecendo."
+      ],
+      "codeBlocks": [
+        {
+          "language": "html",
+          "label": "HTML · painel.html, dentro de body",
+          "code": "<h1>Painel da loja</h1>\n<p id=\"aviso\" role=\"status\">Carregando pedidos…</p>\n<script src=\"painel.js\"></script>"
+        },
+        {
+          "language": "javascript",
+          "label": "JavaScript · fim de painel.js",
+          "code": "const aviso = document.querySelector('#aviso');\ncarregarPedidos()\n  .then(pedidos => {\n    const pagos = pedidos.filter(p => p.status === 'paid');\n    const receita = pagos.reduce((soma, p) => soma + p.total, 0);\n    aviso.textContent = `Receita paga: R$ ${receita}`;\n  })\n  .catch(() => {\n    aviso.textContent = 'Não foi possível carregar os pedidos. Tente de novo.';\n  });"
+        },
+        {
+          "language": "json",
+          "label": "JSON · pedidos.json",
+          "code": "[\n  {\"id\": 101, \"cliente\": \"C01\", \"status\": \"paid\", \"total\": 150},\n  {\"id\": 102, \"cliente\": \"C01\", \"status\": \"pending\", \"total\": 80},\n  {\"id\": 103, \"cliente\": \"C02\", \"status\": \"paid\", \"total\": 500},\n  {\"id\": 104, \"cliente\": \"C03\", \"status\": \"paid\", \"total\": 120},\n  {\"id\": 105, \"cliente\": \"C02\", \"status\": \"cancelled\", \"total\": 300},\n  {\"id\": 106, \"cliente\": \"C05\", \"status\": \"paid\", \"total\": 260},\n  {\"id\": 107, \"cliente\": \"C09\", \"status\": \"paid\", \"total\": 90},\n  {\"id\": 108, \"cliente\": \"C03\", \"status\": \"\", \"total\": 75},\n  {\"id\": 109, \"cliente\": \"C01\", \"status\": \"paid\", \"total\": 210},\n  {\"id\": 110, \"cliente\": \"C05\", \"status\": \"paid\", \"total\": 340},\n  {\"id\": 111, \"cliente\": \"C02\", \"status\": \"pending\", \"total\": 180}\n]"
+        }
       ]
     },
     {
-      "heading": "Planeje o tempo e a recuperação",
+      "heading": "Provoque as falhas",
+      "steps": [
+        {
+          "text": "Troque `./pedidos.json` por `./pedido.json`, que não existe, e veja o Console.",
+          "image": {
+            "file": "javascript-03-404",
+            "alt": "Página com aviso de erro e Console com GET pedido.json 404 e Falha ao carregar pedidos: HTTP 404.",
+            "caption": "404 quer dizer “não encontrado”. O `fetch` não trata isso como erro; quem percebeu foi a linha `if (!response.ok)`.",
+            "width": 1120,
+            "height": 536
+          }
+        },
+        {
+          "text": "Volte o nome certo. No JSON, troque o primeiro `150` por `\"150.00\"`, com aspas.",
+          "image": {
+            "file": "javascript-03-formato",
+            "alt": "Página com aviso de erro e Console com Falha ao carregar pedidos: Formato de dados inesperado.",
+            "caption": "O arquivo chegou e é JSON válido, mas um total virou texto. Sem a conferência, a página mostraria uma receita errada.",
+            "width": 1120,
+            "height": 536
+          }
+        },
+        {
+          "text": "Desfaça e apague uma vírgula do JSON. Agora quem falha é a leitura, em `response.json()`."
+        }
+      ],
       "paragraphs": [
-        "AbortController permite interromper uma requisição e conectar um limite de tempo definido pela aplicação. Cancele também quando a resposta já não é relevante, como numa busca substituída por outra.",
-        "Retentativas precisam considerar idempotência, limites e backoff. Nunca reenvie POST indiscriminadamente: uma operação pode ter sido processada mesmo que a resposta tenha sido perdida."
+        "Nos três casos, a pessoa vê a mesma frase simples e o detalhe técnico fica no Console. Mostrar um erro é melhor do que mostrar um número errado."
+      ]
+    },
+    {
+      "heading": "Nunca coloque senha no navegador",
+      "paragraphs": [
+        "Tudo que o navegador recebe pode ser lido por quem abre a página, inclusive chaves e senhas dentro do JavaScript. Quando um serviço exige chave, quem fala com ele é o seu servidor, e a página fala com o servidor."
       ]
     }
   ],
-  "exercise": "Crie um pedidos.json válido com dois registros e teste. Depois altere o caminho para gerar 404, quebre o JSON e troque um número por texto. Compare as três falhas.",
+  "exercise": "Faça a página mostrar também quantos pedidos foram pagos e um aviso próprio quando a lista vier vazia, com `[]` no arquivo. Critério de aceite: a página trata os quatro casos — dados certos, lista vazia, arquivo inexistente e formato errado — sem ficar presa em “Carregando”.",
   "pitfalls": [
-    "Achar que fetch rejeita automaticamente status 404.",
-    "Chamar response.json sem conferir o contrato.",
-    "Publicar um segredo no código do navegador."
+    "Abrir a página com dois cliques e achar que o código está errado.",
+    "Supor que fetch avisa sozinho quando a resposta é 404.",
+    "Publicar uma chave de acesso no JavaScript da página."
   ],
   "review": [
     {
-      "question": "O que response.ok verifica?",
-      "answer": "Somente se o status está entre 200 e 299. Não valida o corpo nem o esquema."
+      "question": "O que response.ok confere?",
+      "answer": "Só se o status está entre 200 e 299. Não diz nada sobre o conteúdo."
     },
     {
-      "question": "Por que verificar os campos depois do JSON?",
-      "answer": "Porque JSON válido só garante a sintaxe do formato, não que os dados atendam ao contrato da aplicação."
+      "question": "Por que conferir os campos se o JSON é válido?",
+      "answer": "Porque JSON válido só garante a escrita correta. O total ainda pode ser texto ou estar faltando."
     }
   ],
   "references": [
     {
-      "label": "MDN — fetch",
+      "label": "MDN — usar fetch",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
     },
     {
-      "label": "MDN — js",
+      "label": "MDN — fundamentos de JavaScript",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
     }
   ],

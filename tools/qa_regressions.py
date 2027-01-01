@@ -23,8 +23,9 @@ with tempfile.TemporaryDirectory() as folder:
  page=(out/'trilhas/javascript/javascript-02.html').read_text()
  assert 'id="pratica"' not in page and 'href="#pratica"' not in page
  assert page.index('class="lesson-toc glass"')<page.index('class="lesson-main"')
- assert page.count('class="copy-button"')==2
+ blocos=sum(len(s.get('codeBlocks',[]))+bool(s.get('code')) for s in lesson['sections'])
+ assert blocos>=2 and page.count('class="copy-button"')==blocos
  assert '1 aulas' not in (out/'index.html').read_text()
 assert 'ui-icon' in track_icon({'icon':'SQL'})
 assert '&lt;bad&gt;'==track_icon({'icon':'<bad>'})
-print('Regressões: IDs rejeitados/escapados, prática opcional, TOC, ícones e dois blocos independentes aprovados.')
+print('Regressões: IDs rejeitados/escapados, prática opcional, TOC, ícones e um botão de copiar por bloco aprovados.')

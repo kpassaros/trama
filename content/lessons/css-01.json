@@ -1,62 +1,114 @@
 {
   "id": "css-01",
   "track": "css",
-  "title": "CSS: cascata, seletores e box model",
+  "title": "CSS na prática: regras, conflitos e tamanho das caixas",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Explicar por que uma regra vence e calcular o espaço ocupado por uma caixa.",
-  "intro": "CSS aplica regras aos elementos do documento. Entender cascata e tamanho de caixas evita resolver cada problema acrescentando !important.",
-  "prerequisites": "Estrutura HTML básica",
+  "minutes": 15,
+  "objective": "Aplicar CSS a uma página, descobrir no navegador por que uma regra venceu e calcular o tamanho de uma caixa.",
+  "intro": "CSS cuida da aparência. Você vai transformar um texto simples em um cartão de pedido, provocar um conflito entre duas regras e usar as ferramentas do navegador para entender o resultado. As telas são do Chrome.",
+  "prerequisites": "Saber criar e abrir um arquivo HTML, como na aula 1 de HTML.",
   "sections": [
     {
-      "heading": "Ler uma regra",
+      "heading": "Ligue o CSS à página",
       "paragraphs": [
-        "Um seletor indica os elementos; cada declaração combina uma propriedade com um valor. Uma classe representa um estilo reutilizável sem depender de um id específico da página.",
-        "A cascata resolve conflitos considerando fatores como origem, importância, camadas, especificidade e ordem. Apenas comparar o último seletor é insuficiente. Dentro das mesmas condições, a declaração mais específica ou posterior pode vencer."
-      ]
-    },
-    {
-      "heading": "A caixa real",
-      "paragraphs": [
-        "No modelo content-box, width mede o conteúdo; padding e border se somam ao tamanho externo. Com border-box, width inclui conteúdo, padding e border, mas não margin.",
-        "Se uma caixa tem width 320px, padding 20px em cada lado e border 1px, content-box resulta em 362px externos. border-box mantém os 320px e reduz o espaço interno do conteúdo."
+        "O CSS fica em um arquivo separado. Assim, várias páginas podem usar a mesma aparência."
       ],
-      "code": "* { box-sizing: border-box; }\n\n.card {\n  width: min(100%, 320px);\n  padding: 20px;\n  border: 1px solid #c5d5d8;\n  border-radius: 12px;\n  color: #20505A;\n  background: #fff;\n}"
-    },
-    {
-      "heading": "Herança não é aplicação universal",
-      "paragraphs": [
-        "Propriedades como color e font-family normalmente são herdadas; margin e border não são. Uma declaração específica no filho pode substituir uma cor herdada do pai.",
-        "Variáveis CSS ajudam a reunir tokens de tema, mas não conferem acessibilidade automaticamente. O par entre texto e fundo precisa ser validado no estado em que é realmente exibido."
+      "steps": [
+        {
+          "text": "Crie `cartao.html` com a mesma base da aula de HTML. Dentro do `<head>`, acrescente `<link rel=\"stylesheet\" href=\"cartao.css\">`. Dentro do `<body>`, cole o primeiro quadro."
+        },
+        {
+          "text": "Na mesma pasta, crie `cartao.css` com o segundo quadro. Abra a página no navegador.",
+          "image": {
+            "file": "css-01-antes-depois",
+            "alt": "A mesma página duas vezes: só com HTML, texto preto simples; com CSS, um cartão branco de bordas arredondadas e valor em roxo.",
+            "caption": "O HTML é o mesmo nos dois lados. Só a aparência mudou.",
+            "width": 1680,
+            "height": 681
+          }
+        }
+      ],
+      "codeBlocks": [
+        {
+          "language": "html",
+          "label": "HTML · dentro de body",
+          "code": "<h1>Pedidos da loja</h1>\n<article class=\"card\">\n  <h2>Pedido 101</h2>\n  <p>Ana Lima, Recife</p>\n  <p class=\"valor\">R$ 150,00</p>\n</article>"
+        },
+        {
+          "language": "css",
+          "label": "CSS · cartao.css",
+          "code": "* { box-sizing: border-box; }\n\nbody {\n  font-family: system-ui, sans-serif;\n  color: #19353d;\n  background: #F4F7F7;\n}\n\n.card {\n  width: 320px;\n  padding: 20px;\n  border: 1px solid #c5d5d8;\n  border-radius: 12px;\n  background: #fff;\n}\n\n.valor {\n  color: #66509f;\n  font-size: 1.5rem;\n}"
+        }
       ]
     },
     {
-      "heading": "Depure com evidências",
+      "heading": "Leia uma regra",
       "paragraphs": [
-        "No inspetor, selecione o elemento e veja regras aplicadas e riscadas. A aba Computed mostra o valor final e o diagrama do box model expõe padding, border e margin.",
-        "Desative uma declaração temporariamente antes de aumentar sua prioridade. Procure a causa: seletor abrangente, estilo inline, camada, largura mínima ou conteúdo que não pode quebrar."
+        "Uma regra tem duas partes. O seletor diz quem recebe o estilo: `.card` vale para todo elemento com `class=\"card\"`. Entre as chaves ficam as declarações, sempre no formato propriedade, dois-pontos, valor.",
+        "Algumas propriedades, como `color` e `font-family`, passam do elemento pai para os filhos. Por isso a cor definida no `body` vale para o texto do cartão. Já `border` e `padding` não passam."
+      ]
+    },
+    {
+      "heading": "Descubra quem venceu",
+      "paragraphs": [
+        "Quando duas regras definem a mesma propriedade, só uma vale. Entre regras comuns do seu arquivo, vence primeiro o seletor mais específico. A ordem só decide quando há empate."
+      ],
+      "steps": [
+        {
+          "text": "Acrescente no fim do arquivo as duas regras do quadro. Pela ordem, o título ficaria vermelho, mas ele fica roxo."
+        },
+        {
+          "text": "Clique com o botão direito em “Pedido 101” e escolha Inspecionar. Veja o painel Styles, ou Estilos.",
+          "image": {
+            "file": "css-01-riscada",
+            "alt": "Painel Styles com a regra .card h2 em roxo e, abaixo, a regra h2 com a cor crimson riscada.",
+            "caption": "A regra riscada perdeu. `.card h2` tem uma classe e um elemento; `h2` tem só um elemento.",
+            "width": 1120,
+            "height": 380
+          }
+        }
+      ],
+      "code": ".card h2 { color: #66509f; }\nh2 { color: crimson; }"
+    },
+    {
+      "heading": "Calcule o tamanho da caixa",
+      "paragraphs": [
+        "Todo elemento é uma caixa: conteúdo, espaço interno (`padding`), borda (`border`) e espaço externo (`margin`). No modo padrão, `width` mede só o conteúdo. O resto é somado por fora: 320 + 20 + 20 + 1 + 1 = 362.",
+        "Com `box-sizing: border-box`, os 320 já incluem espaço interno e borda. A margem fica de fora nos dois casos."
+      ],
+      "steps": [
+        {
+          "text": "Apague a primeira linha do CSS, recarregue e passe o mouse sobre `<article class=\"card\">` no painel Elements. Depois coloque a linha de volta e compare.",
+          "image": {
+            "file": "css-01-caixa",
+            "alt": "Medidas do cartão no navegador: 362 de largura com content-box e 320 com border-box. O espaço interno aparece em verde.",
+            "caption": "Azul é conteúdo e verde é espaço interno. A etiqueta mostra largura e altura em pixels.",
+            "width": 1680,
+            "height": 709
+          }
+        }
       ]
     }
   ],
-  "exercise": "Crie duas regras de mesma especificidade para a mesma cor, inverta a ordem e observe. Depois mude box-sizing e calcule o tamanho externo da caixa do exemplo.",
+  "exercise": "Crie a classe `cancelado`, que deixa a borda do cartão vermelha, e aplique em um segundo cartão, o do pedido 105. Critério de aceite: só o segundo cartão muda, os dois continuam com 320 de largura e nenhuma regra usa !important.",
   "pitfalls": [
-    "Usar !important como primeira resposta.",
-    "Confundir margin com parte da largura border-box.",
-    "Definir larguras fixas que excedem a tela."
+    "Errar o nome do arquivo no link e achar que o CSS não funciona.",
+    "Usar !important antes de olhar qual regra venceu.",
+    "Esquecer que padding e borda aumentam a caixa no modo padrão."
   ],
   "review": [
     {
       "question": "A última regra sempre vence?",
-      "answer": "Não. A ordem resolve conflitos depois de fatores anteriores como origem, importância, camada e especificidade."
+      "answer": "Não. Um seletor mais específico vence mesmo vindo antes. A ordem só desempata."
     },
     {
-      "question": "border-box inclui margin?",
-      "answer": "Não. Inclui conteúdo, padding e border; a margem fica fora."
+      "question": "border-box inclui a margem?",
+      "answer": "Não. Inclui conteúdo, espaço interno e borda. A margem fica fora."
     }
   ],
   "references": [
     {
-      "label": "MDN — css",
+      "label": "MDN — fundamentos de CSS",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
     }
   ],

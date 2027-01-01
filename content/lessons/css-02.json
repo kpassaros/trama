@@ -1,66 +1,114 @@
 {
   "id": "css-02",
   "track": "css",
-  "title": "Layout responsivo: Flexbox e Grid",
+  "title": "Layout que se adapta: Flexbox e Grid",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Escolher Flexbox ou Grid e criar um catálogo que se adapta sem esconder conteúdo.",
-  "intro": "Um bom layout acompanha o conteúdo e o dispositivo. Breakpoints são decisões sobre quando a composição deixa de funcionar, não uma lista universal de marcas de celular.",
-  "prerequisites": "HTML e a aula de cascata/box model",
+  "minutes": 14,
+  "objective": "Organizar cartões e botões para que a página funcione do celular ao monitor, sem rolagem lateral.",
+  "intro": "Você vai montar uma página com cinco pedidos pagos da loja. Primeiro ela quebra no celular. Depois, com poucas linhas de CSS, se reorganiza sozinha.",
+  "prerequisites": "A aula 1 de CSS.",
   "sections": [
     {
-      "heading": "Uma dimensão ou duas?",
+      "heading": "Escolha a ferramenta",
       "paragraphs": [
-        "Flexbox organiza principalmente uma linha ou coluna e distribui espaço entre itens. Grid define relações em linhas e colunas. Os dois podem coexistir: Grid no catálogo e Flexbox na barra de ações.",
-        "O fluxo normal continua sendo a base. position:absolute tira um elemento desse fluxo e pode causar sobreposição quando o texto cresce; não é o método padrão para montar cards."
+        "Flexbox organiza itens em uma direção: uma fila de botões, por exemplo. Grid organiza linhas e colunas ao mesmo tempo: um catálogo de cartões. Os dois convivem na mesma página."
       ]
     },
     {
-      "heading": "Catálogo que se reorganiza",
-      "paragraphs": [
-        "repeat com auto-fit cria quantas colunas couberem. minmax define o mínimo de cada card e permite ocupar uma fração do espaço restante. min(100%, 280px) evita um mínimo maior que a própria tela.",
-        "O gap separa itens sem adicionar margens duplicadas. O resultado será uma coluna em telas estreitas e várias colunas quando houver largura disponível, respeitando o conteúdo."
+      "heading": "Monte o catálogo",
+      "steps": [
+        {
+          "text": "Crie `catalogo.html` com uma `<div class=\"acoes\">` para três botões e uma `<div class=\"catalogo\">` para cinco cartões, como no primeiro quadro. Repita o `<article>` para os pedidos 103, 104, 106 e 110."
+        },
+        {
+          "text": "Copie o CSS da aula 1, apague a linha `width: 320px` do cartão e acrescente o segundo quadro.",
+          "image": {
+            "file": "css-02-larga",
+            "alt": "Página Pedidos pagos com cinco cartões: três na primeira linha e dois na segunda.",
+            "caption": "Nesta largura cabem três colunas. Ninguém escreveu o número três no código.",
+            "width": 2560,
+            "height": 1290
+          }
+        }
       ],
-      "code": ".catalogo {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(100%, 280px), 1fr));\n  gap: 16px;\n}\n.acoes {\n  display: flex;\n  gap: 12px;\n  flex-wrap: wrap;\n}"
-    },
-    {
-      "heading": "O problema das larguras mínimas",
-      "paragraphs": [
-        "Itens de Flexbox e Grid podem resistir a encolher por causa de seus mínimos automáticos. min-width:0 no filho adequado e uma regra de quebra podem resolver textos longos; tabelas e códigos devem rolar em sua própria região.",
-        "Imagens precisam de limites adequados, como max-width:100%, para não exceder o contêiner. Não use overflow:hidden global para esconder defeitos de layout que também ocultam conteúdo."
+      "codeBlocks": [
+        {
+          "language": "html",
+          "label": "HTML · dentro de body",
+          "code": "<h1>Pedidos pagos</h1>\n<div class=\"acoes\">\n  <button type=\"button\">Exportar</button>\n  <button type=\"button\">Filtrar por cidade</button>\n  <button type=\"button\">Limpar</button>\n</div>\n<div class=\"catalogo\">\n  <article class=\"card\">\n    <h2>Pedido 101</h2>\n    <p>Ana Lima</p>\n    <p class=\"valor\">R$ 150,00</p>\n  </article>\n  <!-- repita para os outros pedidos -->\n</div>"
+        },
+        {
+          "language": "css",
+          "label": "CSS · catalogo.css",
+          "code": ".acoes {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-bottom: 16px;\n}\n\n.catalogo {\n  display: grid;\n  grid-template-columns:\n    repeat(auto-fit, minmax(min(100%, 240px), 1fr));\n  gap: 16px;\n}"
+        }
       ]
     },
     {
-      "heading": "Testes que revelam o layout",
+      "heading": "Entenda a linha das colunas",
       "paragraphs": [
-        "Reduza a janela gradualmente, não apenas entre dois tamanhos. Teste textos longos, ampliação de 200%, cards com diferentes alturas e navegação por teclado.",
-        "Use uma media query quando a organização precisar mudar: por exemplo, ações empilhadas em uma área estreita. A regra deve preservar ordem de leitura e conteúdo essencial."
+        "`repeat(auto-fit, …)` cria quantas colunas couberem. `minmax(…, 1fr)` diz o tamanho mínimo de cada uma e deixa que dividam a sobra por igual.",
+        "O mínimo é `min(100%, 240px)`. Em uma tela com menos de 240 pixels livres, a coluna usa o que houver, em vez de vazar.",
+        "`gap` coloca espaço só entre os itens, sem sobrar margem nas pontas."
+      ],
+      "steps": [
+        {
+          "text": "Inspecione a página e clique na etiqueta grid, ao lado de `<div class=\"catalogo\">`.",
+          "image": {
+            "file": "css-02-grade",
+            "alt": "Página com linhas vermelhas numeradas sobre os cartões e a etiqueta grid destacada no painel Elements.",
+            "caption": "O navegador desenha a grade. Com o painel aberto sobra menos espaço, e as três colunas viraram duas.",
+            "width": 2560,
+            "height": 1280
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Teste no celular",
+      "paragraphs": [
+        "O teste mais simples é estreitar a janela devagar. Para simular um celular, abra as ferramentas do navegador e aperte Ctrl+Shift+M.",
+        "Com largura fixa, os cinco cartões ficam em uma fila só: a página passa a ter 1.288 pixels em uma tela de 390. Com a grade, ela tem exatamente 390."
+      ],
+      "image": {
+        "file": "css-02-celular",
+        "alt": "Duas telas de celular. À esquerda o segundo cartão sai da tela; à direita os cartões ficam um abaixo do outro.",
+        "caption": "Os mesmos cinco pedidos, com cartões de largura fixa e com Grid.",
+        "width": 1240,
+        "height": 847
+      }
+    },
+    {
+      "heading": "Quando um texto não cabe",
+      "paragraphs": [
+        "Uma palavra muito longa, como um código sem espaços, pode empurrar a coluna. Use `min-width: 0` no cartão e `overflow-wrap: anywhere` no texto.",
+        "Evite `overflow: hidden` na página inteira. Ele esconde a rolagem, mas esconde também o conteúdo que sobrou."
       ]
     }
   ],
-  "exercise": "Monte um catálogo com cinco cards de títulos curtos e longos. Teste 390px, 768px e 1440px. Corrija qualquer rolagem horizontal da página sem ocultar os títulos.",
+  "exercise": "Troque o nome de um cliente por um texto de 60 letras sem espaço e teste em 390, 768 e 1440 pixels. Critério de aceite: nenhuma rolagem lateral, nenhum texto cortado e os botões quebrando de linha quando faltar espaço.",
   "pitfalls": [
-    "Usar absolute para compor toda a página.",
-    "Ocultar conteúdo para forçar encaixe.",
-    "Testar só um tamanho de tela."
+    "Escrever um número fixo de colunas e consertar tela por tela.",
+    "Esconder a sobra com overflow: hidden.",
+    "Testar só no tamanho do seu monitor."
   ],
   "review": [
     {
       "question": "Grid substitui Flexbox?",
-      "answer": "Não. Cada um resolve relações diferentes e pode ser combinado."
+      "answer": "Não. Grid cuida de linhas e colunas. Flexbox cuida de uma direção, como uma fila de botões."
     },
     {
-      "question": "Por que min(100%, 280px)?",
-      "answer": "Para que o mínimo da coluna não ultrapasse a largura do contêiner em uma tela muito estreita."
+      "question": "Para que serve min(100%, 240px)?",
+      "answer": "Para que o mínimo da coluna nunca seja maior que o espaço disponível."
     }
   ],
   "references": [
     {
-      "label": "MDN — layout",
+      "label": "MDN — layout com CSS",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
     },
     {
-      "label": "MDN — css",
+      "label": "MDN — fundamentos de CSS",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
     }
   ],
