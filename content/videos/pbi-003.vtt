@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.728
+Você criou uma regra para a gerente de Recife ver só os clientes de lá.
+
+00:00:04.728 --> 00:00:07.720
+O total dela deveria ser de quatrocentos e oitenta reais.
+
+00:00:08.060 --> 00:00:12.606
+Ela abre o relatório e vê mil seiscentos e setenta. A loja inteira.
+
+00:00:12.606 --> 00:00:15.320
+A regra está certa. Então, o que falhou?
+
+00:00:16.170 --> 00:00:20.256
+Essa regra se chama segurança em nível de linha, ou RLS.
+
+00:00:20.256 --> 00:00:25.290
+Você cria um papel e escreve uma condição: a cidade é igual a Recife.
+
+00:00:25.630 --> 00:00:28.970
+Quem está nesse papel só recebe as linhas em que a resposta é sim.
+
+00:00:29.820 --> 00:00:32.260
+São dois passos, em lugares diferentes.
+
+00:00:32.260 --> 00:00:34.700
+No Power BI Desktop, você cria o papel.
+
+00:00:34.940 --> 00:00:38.520
+Depois de publicar, no serviço, você coloca as pessoas dentro dele.
+
+00:00:39.370 --> 00:00:42.790
+Mas a regra só vale para quem tem acesso de leitor no workspace.
+
+00:00:43.130 --> 00:00:45.357
+A gerente tinha entrado como colaboradora.
+
+00:00:45.357 --> 00:00:48.910
+Quem pode editar o modelo continua vendo tudo. Foi isso que falhou.
+
+00:00:49.760 --> 00:00:53.337
+Outro cuidado: essa segurança esconde linhas, não colunas.
+
+00:00:53.337 --> 00:00:57.160
+Se existe uma coluna de salário, quem vê a linha vê o salário.
+
+00:00:57.560 --> 00:01:01.840
+E deixar a coluna oculta no relatório é só organização. Não é proteção.
+
+00:01:02.690 --> 00:01:06.726
+Se cada pessoa vê uma região, você não precisa de um papel para cada uma.
+
+00:01:06.726 --> 00:01:09.270
+Crie uma tabela com o usuário e a região dele.
+
+00:01:09.650 --> 00:01:15.030
+A função User Principal Name diz quem abriu o relatório, e a tabela diz o que essa pessoa pode ver.
+
+00:01:15.880 --> 00:01:17.709
+Antes de compartilhar, teste.
+
+00:01:17.709 --> 00:01:20.800
+No serviço, existe a opção de testar como função.
+
+00:01:21.200 --> 00:01:25.178
+Com o papel Recife, o total precisa ser de quatrocentos e oitenta.
+
+00:01:25.178 --> 00:01:27.469
+Sem o papel, mil seiscentos e setenta.
+
+00:01:27.469 --> 00:01:29.940
+Depois, repita com uma pessoa de verdade.
+
+00:01:30.790 --> 00:01:32.414
+Falta cuidar da atualização.
+
+00:01:32.414 --> 00:01:35.604
+Você agenda os horários, mas a atualização pode falhar.
+
+00:01:35.604 --> 00:01:39.490
+Depois de quatro falhas seguidas, o Power BI desliga o agendamento.
+
+00:01:39.790 --> 00:01:45.090
+Por isso, mostre no relatório a data da última atualização e defina quem recebe o aviso de falha.
+
+00:01:45.940 --> 00:01:48.111
+Publicar não é só apertar um botão.
+
+00:01:48.111 --> 00:01:52.020
+É saber quem vê o quê, conferir o número e ter alguém cuidando.
+
+00:01:52.440 --> 00:01:53.564
+Agora é a sua vez.
+
+00:01:53.564 --> 00:01:57.810
+Abra a aula no Trama e crie o papel Recife e confira os dois totais.

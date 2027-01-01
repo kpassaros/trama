@@ -6,6 +6,7 @@
   "minutes": 11,
   "objective": "Modelar dimensões e fatos para que filtros e totais tenham significado.",
   "intro": "Um relatório consistente começa antes dos visuais. O modelo precisa explicitar o que cada fato representa, qual chave liga dimensões e fatos e como os filtros fluem. Um visual bonito não corrige duplicidades, relações ambíguas ou mistura de granularidades.",
+  "video": {"file": "pbi-001", "seconds": 123, "summary": "Por que a receita pula de 1.670,00 para 2.630,00 quando as tabelas viram uma só, e como as relações evitam isso."},
   "prerequisites": "Nenhum.",
   "sections": [
     {

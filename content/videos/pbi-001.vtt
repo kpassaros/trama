@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.800
+A receita paga desta loja é de mil seiscentos e setenta reais.
+
+00:00:05.180 --> 00:00:10.255
+Alguém trouxe os produtos para o relatório, e ela pulou para dois mil seiscentos e trinta.
+
+00:00:10.255 --> 00:00:12.680
+Nenhuma venda nova entrou. O que aconteceu?
+
+00:00:13.630 --> 00:00:17.186
+Para responder, comece pela pergunta mais importante do modelo:
+
+00:00:17.186 --> 00:00:18.710
+o que representa uma linha?
+
+00:00:19.090 --> 00:00:21.765
+Na tabela de pedidos, cada linha é um pedido.
+
+00:00:21.765 --> 00:00:25.570
+Na tabela de itens, cada linha é um produto dentro de um pedido.
+
+00:00:26.500 --> 00:00:29.800
+O pedido cento e um tem dois produtos: caderno e caneta.
+
+00:00:30.120 --> 00:00:36.317
+Quando as duas tabelas viraram uma só, o valor do pedido, de cento e cinquenta reais, apareceu duas vezes.
+
+00:00:36.317 --> 00:00:37.720
+E foi somado duas vezes.
+
+00:00:38.570 --> 00:00:41.689
+No Power BI, você não precisa juntar tudo em uma tabela.
+
+00:00:41.689 --> 00:00:45.030
+Você mantém as tabelas separadas e cria relações entre elas.
+
+00:00:45.270 --> 00:00:48.140
+As que registram acontecimentos se chamam fato.
+
+00:00:48.140 --> 00:00:52.110
+As que descrevem, como clientes e calendário, se chamam dimensão.
+
+00:00:52.960 --> 00:00:55.668
+A relação liga uma coluna das duas tabelas.
+
+00:00:55.668 --> 00:01:00.580
+Em clientes, cada código aparece uma vez só. Em pedidos, pode aparecer várias.
+
+00:01:00.820 --> 00:01:05.620
+É a relação de um para muitos. O filtro caminha do lado um para o lado muitos.
+
+00:01:06.470 --> 00:01:09.886
+Veja funcionando. Você escolhe Recife, na tabela de clientes.
+
+00:01:09.886 --> 00:01:12.630
+O filtro atravessa a relação e chega aos pedidos.
+
+00:01:12.910 --> 00:01:16.050
+A receita paga passa a mostrar quatrocentos e oitenta reais.
+
+00:01:16.900 --> 00:01:19.758
+Agora, some as cidades. Curitiba tem mil e cem.
+
+00:01:19.758 --> 00:01:24.500
+Recife tem quatrocentos e oitenta. E aparece uma linha em branco, com noventa.
+
+00:01:24.900 --> 00:01:26.303
+É o pedido cento e sete.
+
+00:01:26.303 --> 00:01:30.280
+O cliente dele não está no cadastro, e o Power BI avisa desse jeito.
+
+00:01:31.130 --> 00:01:33.098
+Não esconda essa linha sem investigar.
+
+00:01:33.098 --> 00:01:35.170
+Ela mostra que falta alguém no cadastro.
+
+00:01:35.610 --> 00:01:37.950
+E cuidado com o filtro nos dois sentidos.
+
+00:01:37.950 --> 00:01:41.944
+Às vezes ele é necessário, mas pode criar caminhos difíceis de prever.
+
+00:01:41.944 --> 00:01:44.170
+Use só quando souber explicar o motivo.
+
+00:01:45.020 --> 00:01:47.652
+Antes de publicar, confira o total com a fonte.
+
+00:01:47.652 --> 00:01:52.580
+Aqui, mil e cem, mais quatrocentos e oitenta, mais noventa, dá mil seiscentos e setenta.
+
+00:01:52.860 --> 00:01:56.740
+Agora é a sua vez. Abra a aula no Trama e desenhe o modelo da loja.

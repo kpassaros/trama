@@ -6,6 +6,7 @@
   "minutes": 13,
   "objective": "Restringir linhas por usuário, testar a restrição e manter a atualização agendada funcionando.",
   "intro": "Um relatório correto no seu computador ainda pode falhar em produção de duas formas silenciosas: mostrar dados para quem não deveria ver ou parar de atualizar sem ninguém notar. Esta aula trata das duas.",
+  "video": {"file": "pbi-003", "seconds": 124, "summary": "Por que uma pessoa pode ver a loja inteira mesmo com a regra certa, e como testar antes de publicar."},
   "prerequisites": "Modelo estrela, medidas DAX e um workspace de estudo.",
   "sections": [
     {

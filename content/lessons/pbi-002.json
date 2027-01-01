@@ -6,6 +6,7 @@
   "minutes": 12,
   "objective": "Escrever medidas reutilizáveis e explicar como filtros do relatório alteram o cálculo.",
   "intro": "DAX avalia expressões dentro de um contexto. Medidas normalmente são recalculadas para filtros/slices de cada visual. Distinguir contexto de linha e contexto de filtro é um fundamento: a expressão pode estar correta e ainda responder à pergunta errada se o modelo ou contexto não for o esperado.",
+  "video": {"file": "pbi-002", "seconds": 127, "summary": "Por que o ticket médio do total não é a média dos meses, e o que o CALCULATE faz com os filtros."},
   "prerequisites": "Noção de tabela fato/dimensão e agregação.",
   "sections": [
     {
