@@ -1,97 +1,112 @@
 WEBVTT
 
-00:00:01.000 --> 00:00:04.800
-A receita paga desta loja é de mil seiscentos e setenta reais.
+00:00:01.000 --> 00:00:04.201
+O primeiro pedido desta loja vale cento e cinquenta reais.
 
-00:00:05.180 --> 00:00:10.255
-Alguém trouxe os produtos para o relatório, e ela pulou para dois mil seiscentos e trinta.
+00:00:04.201 --> 00:00:06.960
+Mas, no Power BI, ele apareceu valendo quinze mil.
 
-00:00:10.255 --> 00:00:12.680
-Nenhuma venda nova entrou. O que aconteceu?
+00:00:07.220 --> 00:00:08.275
+O arquivo está certo.
 
-00:00:13.630 --> 00:00:17.186
-Para responder, comece pela pergunta mais importante do modelo:
+00:00:08.275 --> 00:00:13.600
+Nesta aula, vamos importar os dados da loja e corrigir esse valor, antes que ele vire um relatório errado.
 
-00:00:17.186 --> 00:00:18.710
-o que representa uma linha?
+00:00:14.450 --> 00:00:18.550
+Na Página Inicial, clique em Obter dados e escolha Web.
 
-00:00:19.090 --> 00:00:21.765
-Na tabela de pedidos, cada linha é um pedido.
+00:00:18.890 --> 00:00:22.809
+Cole o endereço do arquivo de pedidos, que está no texto da aula, e confirme.
 
-00:00:21.765 --> 00:00:25.570
-Na tabela de itens, cada linha é um produto dentro de um pedido.
+00:00:22.809 --> 00:00:24.030
+Não precisa baixar nada.
 
-00:00:26.500 --> 00:00:29.800
-O pedido cento e um tem dois produtos: caderno e caneta.
+00:00:24.880 --> 00:00:28.768
+O Power BI mostra uma prévia. Repare na última coluna:
 
-00:00:30.120 --> 00:00:36.317
-Quando as duas tabelas viraram uma só, o valor do pedido, de cento e cinquenta reais, apareceu duas vezes.
+00:00:28.768 --> 00:00:31.360
+quinze mil, oito mil, cinquenta mil.
 
-00:00:36.317 --> 00:00:37.720
-E foi somado duas vezes.
+00:00:31.680 --> 00:00:34.187
+O arquivo usa ponto para separar os centavos.
 
-00:00:38.570 --> 00:00:41.689
-No Power BI, você não precisa juntar tudo em uma tabela.
+00:00:34.187 --> 00:00:37.976
+E o programa, em português, leu esse ponto como separador de milhar.
 
-00:00:41.689 --> 00:00:45.030
-Você mantém as tabelas separadas e cria relações entre elas.
+00:00:37.976 --> 00:00:41.040
+Então, em vez de carregar, clique em Transformar Dados.
 
-00:00:45.270 --> 00:00:48.140
-As que registram acontecimentos se chamam fato.
+00:00:41.890 --> 00:00:44.389
+No editor, apague a etapa Tipo Alterado.
 
-00:00:48.140 --> 00:00:52.110
-As que descrevem, como clientes e calendário, se chamam dimensão.
+00:00:44.389 --> 00:00:49.450
+Depois, clique no ícone de tipo da coluna de valor e escolha Usando a Localidade.
 
-00:00:52.960 --> 00:00:55.668
-A relação liga uma coluna das duas tabelas.
+00:00:49.730 --> 00:00:53.058
+Selecione Número decimal fixo e Inglês, Estados Unidos.
 
-00:00:55.668 --> 00:01:00.580
-Em clientes, cada código aparece uma vez só. Em pedidos, pode aparecer várias.
+00:00:53.058 --> 00:00:56.810
+É assim que você conta ao programa como o arquivo foi escrito.
 
-00:01:00.820 --> 00:01:05.620
-É a relação de um para muitos. O filtro caminha do lado um para o lado muitos.
+00:00:57.660 --> 00:01:00.720
+Pronto. O pedido voltou a valer cento e cinquenta reais.
 
-00:01:06.470 --> 00:01:09.886
-Veja funcionando. Você escolhe Recife, na tabela de clientes.
+00:01:00.880 --> 00:01:03.181
+E a correção ficou guardada como uma etapa.
 
-00:01:09.886 --> 00:01:12.630
-O filtro atravessa a relação e chega aos pedidos.
+00:01:03.181 --> 00:01:06.660
+Quando os dados forem atualizados, ela acontece de novo, sozinha.
 
-00:01:12.910 --> 00:01:16.050
-A receita paga passa a mostrar quatrocentos e oitenta reais.
+00:01:07.530 --> 00:01:08.377
+Outro cuidado.
 
-00:01:16.900 --> 00:01:19.758
-Agora, some as cidades. Curitiba tem mil e cem.
+00:01:08.377 --> 00:01:12.370
+O pedido cento e nove aparece duas vezes, com as linhas idênticas.
 
-00:01:19.758 --> 00:01:24.500
-Recife tem quatrocentos e oitenta. E aparece uma linha em branco, com noventa.
+00:01:12.610 --> 00:01:17.782
+Selecione a coluna do código, abra Remover Linhas e escolha Remover Duplicadas.
 
-00:01:24.900 --> 00:01:26.303
-É o pedido cento e sete.
+00:01:17.782 --> 00:01:19.550
+De doze linhas, ficam onze.
 
-00:01:26.303 --> 00:01:30.280
-O cliente dele não está no cadastro, e o Power BI avisa desse jeito.
+00:01:20.460 --> 00:01:24.030
+Traga também clientes e itens, e clique em Fechar e Aplicar.
 
-00:01:31.130 --> 00:01:33.098
-Não esconda essa linha sem investigar.
+00:01:24.030 --> 00:01:27.540
+Na exibição de modelo, o Power BI já ligou as três tabelas.
 
-00:01:33.098 --> 00:01:35.170
-Ela mostra que falta alguém no cadastro.
+00:01:27.800 --> 00:01:31.783
+O asterisco marca o lado que se repete. O número um marca o lado único.
 
-00:01:35.610 --> 00:01:37.950
-E cuidado com o filtro nos dois sentidos.
+00:01:31.783 --> 00:01:34.140
+E o filtro caminha do um para o asterisco.
 
-00:01:37.950 --> 00:01:41.944
-Às vezes ele é necessário, mas pode criar caminhos difíceis de prever.
+00:01:35.010 --> 00:01:37.448
+E por que não juntar tudo em uma tabela só?
 
-00:01:41.944 --> 00:01:44.170
-Use só quando souber explicar o motivo.
+00:01:37.448 --> 00:01:42.890
+Porque um pedido com dois produtos ocuparia duas linhas, e o valor dele seria somado duas vezes.
 
-00:01:45.020 --> 00:01:47.652
-Antes de publicar, confira o total com a fonte.
+00:01:43.150 --> 00:01:49.470
+A receita paga pularia de mil seiscentos e setenta para dois mil seiscentos e trinta, sem nenhuma venda nova.
 
-00:01:47.652 --> 00:01:52.580
-Aqui, mil e cem, mais quatrocentos e oitenta, mais noventa, dá mil seiscentos e setenta.
+00:01:50.420 --> 00:01:53.485
+Com o modelo pronto, dá para ver a receita por cidade.
 
-00:01:52.860 --> 00:01:56.740
-Agora é a sua vez. Abra a aula no Trama e desenhe o modelo da loja.
+00:01:53.485 --> 00:01:56.380
+Mas aparece uma barra em branco, com noventa reais.
+
+00:01:56.800 --> 00:02:00.396
+É o pedido cento e sete. O cliente dele não está no cadastro.
+
+00:02:00.396 --> 00:02:02.460
+Não esconda essa barra. Investigue.
+
+00:02:03.310 --> 00:02:04.923
+Antes de seguir, confira:
+
+00:02:04.923 --> 00:02:08.730
+onze pedidos, e o primeiro valendo cento e cinquenta reais.
+
+00:02:09.130 --> 00:02:13.530
+Agora é a sua vez. Abra a aula no Trama e monte o modelo da loja.

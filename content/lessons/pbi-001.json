@@ -8,8 +8,8 @@
   "intro": "Nesta aula você monta, no Power BI Desktop, o modelo de uma loja com pedidos, clientes e itens. As telas são do programa em português, com os mesmos dados de prática que você vai usar. Os destaques em roxo mostram onde clicar ou o que conferir.",
   "video": {
     "file": "pbi-001",
-    "seconds": 123,
-    "summary": "Por que a receita pula de 1.670,00 para 2.630,00 quando as tabelas viram uma só, e como as relações evitam isso."
+    "seconds": 140,
+    "summary": "Nas telas do Power BI: importar pela Web, corrigir o valor que virou 15000, remover a duplicada e conferir as relações."
   },
   "prerequisites": "Power BI Desktop instalado (gratuito, pela Microsoft Store). Não precisa entrar com conta.",
   "sections": [

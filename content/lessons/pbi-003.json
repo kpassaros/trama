@@ -8,8 +8,8 @@
   "intro": "Um relatório correto no seu computador ainda pode falhar depois de publicado de duas formas silenciosas: mostrar dados para quem não deveria ver ou parar de atualizar sem ninguém notar. Você vai criar e testar a restrição no Power BI Desktop e, depois, preparar a atualização.",
   "video": {
     "file": "pbi-003",
-    "seconds": 124,
-    "summary": "Por que uma pessoa pode ver a loja inteira mesmo com a regra certa, e como testar antes de publicar."
+    "seconds": 121,
+    "summary": "Nas telas do Power BI: criar a função Equipe Recife, testar com Exibir como e saber para quem a regra vale."
   },
   "prerequisites": "O modelo e as medidas das aulas 1 e 2. Para publicar, uma conta do Power BI e um workspace de estudo.",
   "sections": [

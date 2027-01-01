@@ -8,8 +8,8 @@
   "intro": "Você vai criar medidas no modelo da aula anterior e conferir cada uma em uma tabela. DAX é a linguagem de cálculo do Power BI, e quase tudo nela depende de uma ideia: quais linhas estão filtradas no momento do cálculo.",
   "video": {
     "file": "pbi-002",
-    "seconds": 127,
-    "summary": "Por que o ticket médio do total não é a média dos meses, e o que o CALCULATE faz com os filtros."
+    "seconds": 121,
+    "summary": "Nas telas do Power BI: criar as medidas, entender o contexto de filtro e por que o total não é a média das linhas."
   },
   "prerequisites": "O modelo da aula 1, com pedidos, clientes e itens.",
   "sections": [
