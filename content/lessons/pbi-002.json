@@ -1,58 +1,134 @@
 {
   "id": "pbi-002",
   "track": "power-bi",
-  "title": "DAX: medidas, contexto de filtro e DIVIDE",
+  "title": "DAX na prática: medidas, CALCULATE e ticket médio",
   "level": "Primeiros usos",
-  "minutes": 12,
-  "objective": "Escrever medidas reutilizáveis e explicar como filtros do relatório alteram o cálculo.",
-  "intro": "DAX avalia expressões dentro de um contexto. Medidas normalmente são recalculadas para filtros/slices de cada visual. Distinguir contexto de linha e contexto de filtro é um fundamento: a expressão pode estar correta e ainda responder à pergunta errada se o modelo ou contexto não for o esperado.",
-  "video": {"file": "pbi-002", "seconds": 127, "summary": "Por que o ticket médio do total não é a média dos meses, e o que o CALCULATE faz com os filtros."},
-  "prerequisites": "Noção de tabela fato/dimensão e agregação.",
+  "minutes": 15,
+  "objective": "Criar quatro medidas no Power BI Desktop e explicar por que o mesmo cálculo muda em cada linha do visual.",
+  "intro": "Você vai criar medidas no modelo da aula anterior e conferir cada uma em uma tabela. DAX é a linguagem de cálculo do Power BI, e quase tudo nela depende de uma ideia: quais linhas estão filtradas no momento do cálculo.",
+  "video": {
+    "file": "pbi-002",
+    "seconds": 127,
+    "summary": "Por que o ticket médio do total não é a média dos meses, e o que o CALCULATE faz com os filtros."
+  },
+  "prerequisites": "O modelo da aula 1, com pedidos, clientes e itens.",
   "sections": [
     {
-      "heading": "Comece por medidas nomeadas",
+      "heading": "Crie a primeira medida",
       "paragraphs": [
-        "Uma medida de soma é avaliada para o contexto atual; a mesma medida pode aparecer por mês, produto ou total. Medidas são distintas de colunas calculadas, que armazenam resultado por linha no momento de processamento."
+        "Medida é um cálculo com nome, refeito a cada vez que aparece em um visual. Ela não ocupa uma coluna nem guarda resultado por linha, e é isso que a diferencia de uma coluna calculada."
+      ],
+      "steps": [
+        {
+          "text": "Na Exibição de relatório, clique na tabela pedidos, no painel Dados. A guia Ferramentas da tabela aparece. Clique em Nova medida.",
+          "image": {
+            "file": "pbi-002-nova-medida",
+            "alt": "Guia Ferramentas da tabela com o nome pedidos e o botão Nova medida destacado.",
+            "caption": "A medida fica guardada na tabela que estava selecionada.",
+            "width": 1120,
+            "height": 192
+          }
+        },
+        {
+          "text": "Apague o texto da barra de fórmulas, escreva `Receita = SUM(pedidos[total_amount])` e clique no sinal de confirmar.",
+          "image": {
+            "file": "pbi-002-receita",
+            "alt": "Barra de fórmulas com Receita = SUM(pedidos[total_amount]) e o botão de confirmar destacado.",
+            "caption": "O nome vem antes do sinal de igual. Colunas são escritas como tabela[coluna].",
+            "width": 1320,
+            "height": 244
+          }
+        }
       ]
     },
     {
-      "heading": "CALCULATE transforma filtros",
+      "heading": "Filtre com CALCULATE",
       "paragraphs": [
-        "CALCULATE avalia uma expressão sob filtros modificados. Use-a conscientemente: filtros removidos/substituídos ou relações ativadas podem mudar o significado. `DIVIDE` permite definir o resultado alternativo quando o denominador é zero/blank."
+        "Receita soma todos os pedidos, inclusive cancelados e pendentes: 2.305,00. Para contar só os pagos, `CALCULATE` refaz uma conta com um filtro que você escolhe."
       ],
-      "code": "-- DAX ilustrativo; nomes de tabelas dependem do modelo\nReceita = SUM ( Sales[Amount] )\nPedidos = DISTINCTCOUNT ( Sales[OrderId] )\nTicket médio = DIVIDE ( [Receita], [Pedidos] )"
+      "steps": [
+        {
+          "text": "Crie outra medida: `Receita paga = CALCULATE([Receita], pedidos[status] = \"paid\")`. Separe os argumentos com vírgula, que é o padrão do DAX mesmo com o programa em português.",
+          "image": {
+            "file": "pbi-002-receita-paga",
+            "alt": "Barra de fórmulas com a medida Receita paga escrita com CALCULATE.",
+            "caption": "A medida nova reaproveita [Receita]. Se a regra da soma mudar, muda em um lugar só.",
+            "width": 1848,
+            "height": 328
+          }
+        },
+        {
+          "text": "Crie Pedidos pagos e Ticket médio com as fórmulas do quadro abaixo."
+        },
+        {
+          "text": "Para mostrar centavos, clique na medida no painel Dados e, em Ferramentas de medida, ponha 2 no campo de casas decimais."
+        }
+      ],
+      "code": "Receita = SUM(pedidos[total_amount])\n\nReceita paga = CALCULATE([Receita], pedidos[status] = \"paid\")\n\nPedidos pagos = CALCULATE(COUNTROWS(pedidos), pedidos[status] = \"paid\")\n\nTicket médio = DIVIDE([Receita paga], [Pedidos pagos])"
     },
     {
-      "heading": "Valide em pequenos visuais",
+      "heading": "Veja a medida mudar em cada linha",
       "paragraphs": [
-        "Compare a medida em total, por dimensão e por período. Confirme filtros, relacionamentos, blanks e total geral. Em DAX, total geralmente recalcula a expressão no contexto total; não é necessariamente soma aritmética das linhas exibidas."
+        "Clique em uma área vazia da página, escolha o visual Tabela e marque city, Receita paga, Pedidos pagos e Ticket médio no painel Dados. A mesma fórmula dá um resultado por linha, porque cada linha filtra uma cidade. Isso se chama contexto de filtro."
+      ],
+      "image": {
+        "file": "pbi-002-por-cidade",
+        "alt": "Tabela por cidade. Em branco: 90,00. Curitiba: 1.100,00 em 3 pedidos, ticket 366,67. Recife: 480,00 em 3 pedidos, ticket 160,00. Total: 1.670,00 em 7 pedidos, ticket 238,57.",
+        "caption": "O ticket do total é 238,57, e não a média de 90,00, 366,67 e 160,00. O Power BI refaz 1.670,00 ÷ 7 no total.",
+        "width": 1458,
+        "height": 456
+      }
+    },
+    {
+      "heading": "Entenda o que CALCULATE faz com o filtro",
+      "paragraphs": [
+        "Troque city por status e deixe só Receita e Receita paga. O resultado surpreende: Receita paga mostra 1.670,00 em todas as linhas, até na de cancelados.",
+        "A linha cancelled filtra status por cancelled, mas `CALCULATE` substitui esse filtro por paid, porque os dois são sobre a mesma coluna. Por cidade isso não acontece: o filtro de cidade continua valendo junto com o de status."
+      ],
+      "image": {
+        "file": "pbi-002-por-status",
+        "alt": "Tabela por status. Receita varia: 75, 300, 1.670 e 260. Receita paga mostra 1.670,00 em todas as linhas.",
+        "caption": "Não é erro do Power BI. É o filtro da medida no lugar do filtro da linha.",
+        "width": 1458,
+        "height": 512
+      }
+    },
+    {
+      "heading": "Confira antes de confiar",
+      "paragraphs": [
+        "Compare o total com um número que você já conhece e teste a medida por duas dimensões diferentes. `DIVIDE` devolve vazio quando o denominador é zero, o que evita erro no visual, mas não corrige uma regra mal definida: combine antes o que conta como pedido."
       ]
     }
   ],
-  "exercise": "Crie a medida de receita e quantidade de pedidos no modelo fictício. Depois explique qual denominador dá “ticket médio” e como você verificaria o resultado por mês e no total.",
+  "exercise": "Crie as quatro medidas e a tabela por cidade. Critério de aceite: receita paga total de 1.670,00, 7 pedidos pagos e ticket médio de 238,57. Depois troque city por segment, de clientes, e confira se o total continua igual.",
   "pitfalls": [
-    "Esperar que total geral seja sempre soma dos valores arredondados nas linhas.",
-    "Confundir coluna calculada com medida.",
-    "Usar DIVIDE ou COALESCE para ocultar uma regra de negócio não definida."
+    "Esperar que o ticket do total seja a média dos tickets das linhas.",
+    "Achar que CALCULATE sempre soma filtros: na mesma coluna, ele substitui.",
+    "Criar coluna calculada quando o resultado precisa mudar com o filtro.",
+    "Usar DIVIDE para esconder uma regra de negócio não definida."
   ],
   "review": [
     {
-      "question": "O que faz uma medida mudar por mês?",
-      "answer": "O contexto de filtro do visual, propagado pelo modelo e pela expressão DAX."
+      "question": "Por que Receita paga repete 1.670,00 em todas as linhas de status?",
+      "answer": "O filtro de status dentro do CALCULATE substitui o filtro de status da linha."
     },
     {
-      "question": "O que `DIVIDE` ajuda a tratar?",
-      "answer": "Divisão por denominador zero/blank com resultado alternativo explícito."
+      "question": "Por que o ticket médio total é 238,57?",
+      "answer": "O total refaz a conta com todos os pedidos pagos: 1.670,00 dividido por 7."
     }
   ],
   "references": [
     {
-      "label": "Microsoft Learn — Power BI",
-      "url": "https://learn.microsoft.com/en-us/power-bi/"
+      "label": "Microsoft Learn — criar medidas no Power BI Desktop",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-measures"
     },
     {
-      "label": "Microsoft Learn — referência DAX",
-      "url": "https://learn.microsoft.com/en-us/dax/"
+      "label": "Microsoft Learn — função CALCULATE",
+      "url": "https://learn.microsoft.com/en-us/dax/calculate-function-dax"
+    },
+    {
+      "label": "Microsoft Learn — função DIVIDE",
+      "url": "https://learn.microsoft.com/en-us/dax/divide-function-dax"
     }
   ]
 }

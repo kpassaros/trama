@@ -55,3 +55,11 @@ O formato atual cobre aulas com texto, código, exercícios opcionais, revisão 
 `icon` configura o glifo: abreviações existentes (DB, SQL, FAB etc.) são mapeadas para os SVGs do visual aprovado; `data` e `code` também são aceitos. Valores novos aparecem como texto escapado.
 
 Uma seção pode ter `code` único ou `codeBlocks` (não ambos). Para HTML + JavaScript, use `codeBlocks: [{"language":"html","label":"HTML · index.html","code":"…"},{"language":"javascript","label":"JavaScript · contador.js","code":"…"}]`. Cada bloco tem seu próprio botão de copiar. Indique onde salvar e como carregar os arquivos. IDs de trilhas, aulas e referências usam apenas letras minúsculas, números e hífens.
+
+## Imagens e passo a passo
+
+Aulas de ferramenta devem mostrar a própria ferramenta. Uma seção pode ter `"image"` e `"steps"`, uma lista em que cada passo tem `text` e, se ajudar, uma `image`:
+
+`{"text": "Clique em Obter dados", "image": {"file": "pbi-001-obter-dados", "alt": "...", "caption": "...", "width": 1280, "height": 948}}`
+
+O arquivo fica em `content/imagens/<file>.webp`. Use prints reais, feitos com os dados de prática, recortados na área que importa e sem nome, e-mail ou outro dado pessoal. Se a tela for desenhada, diga isso na legenda. O build falha se faltar arquivo, `alt`, legenda ou tamanho.

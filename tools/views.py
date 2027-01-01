@@ -31,6 +31,14 @@ def section_editors(section,track):
     return editor(section['code'],track['id'],track['name']+' · EXEMPLO DIDÁTICO') if section.get('code') else ''
 def editor(code,lang,label='EXEMPLO',name='código'):
     return f'<div class="code-wrap ref-code"><div class="code-meta"><span><i class="editor-dot"></i>{E(label)}</span><button class="copy-button" data-copy aria-label="Copiar {E(name)}">Copiar</button></div><pre><code>{highlight(code,lang)}</code></pre></div>'
+def lesson_image(image):
+    if not image: return ''
+    src=f"../../imagens/{image['file']}.webp"
+    return f'''<figure class="lesson-figure"><a href="{src}" target="_blank" rel="noopener" aria-label="Ampliar imagem: {E(image['caption'])}"><img src="{src}" alt="{E(image['alt'])}" width="{image['width']}" height="{image['height']}" loading="lazy" decoding="async"></a><figcaption>{inline(image['caption'])}</figcaption></figure>'''
+def lesson_steps(section):
+    steps=section.get('steps')
+    if not steps: return ''
+    return '<ol class="lesson-steps">'+''.join(f'<li><p>{inline(x["text"])}</p>{lesson_image(x.get("image"))}</li>' for x in steps)+'</ol>'
 def lesson_video(l):
     v=l.get('video')
     if not v: return ''
@@ -108,7 +116,7 @@ GROUP BY customer_id;'''
         (td/'index.html').write_text(base(t['name'],trackbody,'../../','catalog','course-page',route=f'trilhas/{t["id"]}/index.html'),encoding='utf-8')
         for i,l in enumerate(ls,1):
             toc=''.join(f'<a href="#sec-{n}">{E(sec["heading"])}</a>' for n,sec in enumerate(l['sections'],1))
-            sections=''.join(f'<section class="lesson-section" id="sec-{n}"><span class="eyebrow">{n:02} / ENTENDA</span><h2>{E(sec["heading"])}</h2>'+''.join(f'<p>{inline(p)}</p>' for p in sec['paragraphs'])+section_editors(sec,t)+'</section>' for n,sec in enumerate(l['sections'],1))
+            sections=''.join(f'<section class="lesson-section" id="sec-{n}"><span class="eyebrow">{n:02} / ENTENDA</span><h2>{E(sec["heading"])}</h2>'+''.join(f'<p>{inline(p)}</p>' for p in sec.get('paragraphs',[]))+lesson_image(sec.get('image'))+lesson_steps(sec)+section_editors(sec,t)+'</section>' for n,sec in enumerate(l['sections'],1))
             review=''.join(f'<details class="review-item"><summary>{E(x["question"])}</summary><p>{E(x["answer"])}</p></details>' for x in l['review'])
             sources=''.join(f'<li><a href="{E(r["url"])}" target="_blank" rel="noopener noreferrer">{E(r["label"])} ↗</a></li>' for r in l['references'])
             practice=f'<section class="lesson-section" id="pratica"><span class="eyebrow">PRATIQUE</span><h2>Transforme leitura em entendimento</h2><p>{inline(l["exercise"])}</p></section>' if l.get('exercise') else ''
