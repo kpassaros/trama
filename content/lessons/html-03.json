@@ -3,61 +3,131 @@
   "track": "html",
   "title": "Formulários: rótulo, validação e limites",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Associar campos a rótulos, usar controles nativos e diferenciar validação do navegador de segurança.",
-  "intro": "Um formulário bem construído reduz ambiguidades na entrada. A validação do navegador ajuda a pessoa, mas pode ser contornada e não substitui validação no servidor.",
-  "prerequisites": "Nenhuma experiência prévia obrigatória",
+  "minutes": 13,
+  "objective": "Montar um formulário de busca com rótulos, validação do navegador e saber o que ele envia.",
+  "intro": "Formulário é como a página recebe informação de quem usa. Você vai montar uma busca de pedidos por cidade e status, e ver no endereço exatamente o que foi enviado.",
+  "prerequisites": "A aula 1, ou saber criar e abrir um arquivo HTML.",
   "sections": [
     {
-      "heading": "O campo precisa de um nome",
-      "paragraphs": [
-        "label com for aponta para o id do controle. Isso cria associação e amplia a área clicável. Placeholder não substitui label: desaparece quando se digita e pode ter contraste insuficiente.",
-        "name determina a chave enviada no formulário. id identifica o elemento no documento. Usar ids duplicados quebra associações e seleções."
-      ]
-    },
-    {
-      "heading": "Um formulário que envia uma busca",
-      "paragraphs": [
-        "O método GET representa uma busca e coloca seus parâmetros na URL. Neste exemplo, a ação aponta para a central de consulta; o site precisa ler o parâmetro q para aplicar o filtro automaticamente.",
-        "required exige conteúdo pelo comportamento nativo. Um botão dentro de form pode submeter por padrão: declare type=\"button\" para ações que não devem enviar."
+      "heading": "Monte o formulário",
+      "steps": [
+        {
+          "text": "Crie o arquivo `busca.html` com a mesma base da aula 1 e cole o quadro abaixo dentro do `<body>`.",
+          "image": {
+            "file": "html-03-form",
+            "alt": "Formulário Buscar pedidos com o campo Cidade do cliente, a lista Status e o botão Buscar.",
+            "caption": "Um campo de texto, uma lista e um botão. Tudo nativo do navegador.",
+            "width": 1700,
+            "height": 860
+          }
+        }
       ],
-      "code": "<form action=\"consultas.html\" method=\"get\">\n  <label for=\"termo\">O que você quer consultar?</label>\n  <input id=\"termo\" name=\"q\" type=\"search\" required>\n  <button type=\"submit\">Buscar</button>\n</form>"
+      "paragraphs": [
+        "O `<form>` junta os campos que serão enviados. `action` diz para onde, e `method` diz como."
+      ],
+      "code": "<form action=\"busca.html\" method=\"get\">\n  <p>\n    <label for=\"cidade\">Cidade do cliente</label><br>\n    <input id=\"cidade\" name=\"cidade\" type=\"text\" required>\n  </p>\n  <p>\n    <label for=\"status\">Status</label><br>\n    <select id=\"status\" name=\"status\">\n      <option value=\"paid\">pago</option>\n      <option value=\"pending\">pendente</option>\n    </select>\n  </p>\n  <button type=\"submit\">Buscar</button>\n</form>"
     },
     {
-      "heading": "Validar não é proteger",
+      "heading": "Ligue o rótulo ao campo",
       "paragraphs": [
-        "Limites de comprimento e tipos adequados melhoram a experiência, mas qualquer requisição pode ser montada fora da página. Endpoints que armazenam dados precisam autenticar, autorizar e validar todas as entradas.",
-        "Não coloque dados sensíveis em parâmetros de URL: podem aparecer em histórico, logs e links compartilhados. POST também não torna o envio privado sozinho; HTTPS e regras do servidor continuam necessários."
+        "O `for` do rótulo precisa ser igual ao `id` do campo. Essa ligação faz o leitor de tela anunciar o nome certo."
+      ],
+      "image": {
+        "file": "html-03-inspecionar",
+        "alt": "Painel Elements com label for=\"cidade\" e input id=\"cidade\" destacados.",
+        "caption": "`for=\"cidade\"` aponta para `id=\"cidade\"`.",
+        "width": 1120,
+        "height": 595
+      },
+      "steps": [
+        {
+          "text": "Clique no texto Cidade do cliente, e não no campo. O cursor vai para o campo mesmo assim.",
+          "image": {
+            "file": "html-03-rotulo",
+            "alt": "Rótulo Cidade do cliente destacado e o campo logo abaixo com foco.",
+            "caption": "No celular, isso aumenta a área de toque.",
+            "width": 1500,
+            "height": 650
+          }
+        },
+        {
+          "text": "Compare com um campo que só tem `placeholder`. Depois de digitar, ninguém mais sabe o que o campo pede.",
+          "image": {
+            "file": "html-03-placeholder",
+            "alt": "Campo preenchido com Recife, sem nenhum rótulo.",
+            "caption": "A dica sumiu quando a pessoa digitou Recife. Use placeholder como exemplo, nunca como rótulo.",
+            "width": 1500,
+            "height": 550
+          }
+        }
       ]
     },
     {
-      "heading": "Teste além do caso feliz",
+      "heading": "Deixe o navegador avisar",
+      "steps": [
+        {
+          "text": "Clique em Buscar com o campo vazio. Como ele tem `required`, o navegador não envia e explica o motivo.",
+          "image": {
+            "file": "html-03-vazio",
+            "alt": "Balão do navegador com a mensagem Preencha este campo.",
+            "caption": "A mensagem é do próprio navegador e aparece no idioma dele.",
+            "width": 1500,
+            "height": 650
+          }
+        }
+      ],
       "paragraphs": [
-        "Envie um valor válido, tente enviar vazio e percorra o formulário com teclado. O foco deve ser visível e o erro precisa indicar o campo e a correção esperada.",
-        "Em um exemplo estático local, não há armazenamento remoto. Nunca simule envio bem-sucedido de informações que não foram realmente persistidas."
+        "`required` ajuda quem está preenchendo. Ele não é segurança: qualquer pessoa pode enviar dados sem passar pela página. Quem recebe os dados precisa validar tudo de novo."
+      ]
+    },
+    {
+      "heading": "Veja o que foi enviado",
+      "steps": [
+        {
+          "text": "Digite Recife, escolha pago e clique em Buscar. Olhe o endereço da página.",
+          "image": {
+            "file": "html-03-url",
+            "alt": "Barra de endereço com ?cidade=Recife&status=paid destacado.",
+            "caption": "Cada campo virou `name=valor`. A lista mostra pago, mas envia paid, que é o `value` da opção.",
+            "width": 1700,
+            "height": 860
+          }
+        }
+      ],
+      "paragraphs": [
+        "Com `method=\"get\"`, os dados vão no endereço. É bom para buscas, porque o link pode ser salvo e compartilhado. É péssimo para senhas e dados pessoais, porque o endereço fica no histórico e em registros de servidores.",
+        "A página recarrega e nada é filtrado, porque ainda não existe código para ler esses valores. Isso é assunto da trilha de JavaScript."
       ]
     }
   ],
-  "exercise": "Acrescente uma opção de ferramenta usando select e label. Explique quais parâmetros seriam enviados e quais regras teriam de existir no destino.",
+  "exercise": "Acrescente o campo Data inicial, com `type=\"date\"`, rótulo próprio e `name=\"inicio\"`. Critério de aceite: clicar no rótulo leva ao campo, o envio vazio de cidade é barrado e o endereço mostra cidade, status e inicio.",
   "pitfalls": [
-    "Usar só placeholder.",
-    "Afirmar que required protege o banco.",
-    "Enviar informações privadas na URL."
+    "Usar só placeholder, sem rótulo.",
+    "Confundir id, que liga o rótulo, com name, que dá nome ao dado enviado.",
+    "Tratar required como proteção do banco de dados."
   ],
   "review": [
     {
-      "question": "name e id são intercambiáveis?",
-      "answer": "Não. name nomeia o parâmetro enviado; id identifica um elemento para associações e seleção."
+      "question": "Qual atributo aparece no endereço depois do envio?",
+      "answer": "O name do campo, seguido do valor."
     },
     {
-      "question": "Quando usar type=\"button\"?",
-      "answer": "Para botões de ação dentro do formulário que não devem disparar a submissão."
+      "question": "Por que required não protege os dados?",
+      "answer": "Porque a validação roda no navegador e pode ser contornada. Quem recebe precisa validar de novo."
     }
   ],
   "references": [
     {
-      "label": "MDN — html",
-      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+      "label": "MDN — elemento form",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+    },
+    {
+      "label": "MDN — elemento label",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+    },
+    {
+      "label": "MDN — validação de formulários",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
     }
   ],
   "editorialStatus": "initial-release"

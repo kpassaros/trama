@@ -1,63 +1,123 @@
 {
   "id": "html-01",
   "track": "html",
-  "title": "HTML: estrutura antes de aparência",
+  "title": "Sua primeira página: estrutura antes de aparência",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Reconhecer a estrutura de um documento e usar elementos semânticos em vez de caixas genéricas.",
-  "intro": "HTML descreve conteúdo e significado. Não calcula indicadores nem determina sozinho o desenho visual: fornece a estrutura que CSS apresenta e JavaScript manipula.",
-  "prerequisites": "Nenhuma experiência prévia obrigatória",
+  "minutes": 14,
+  "objective": "Criar uma página HTML no seu computador, abrir no navegador e escolher o elemento certo para cada conteúdo.",
+  "intro": "HTML dá estrutura e significado ao conteúdo: isto é um título, isto é um link, isto é um botão. Você vai criar uma página que descreve a tabela de pedidos da loja e ver, no navegador, o que cada linha faz. As telas são do Chrome; no Edge elas são muito parecidas.",
+  "prerequisites": "Um navegador e um editor de texto, como o Bloco de Notas ou o VS Code.",
   "sections": [
     {
-      "heading": "A função de cada tecnologia",
+      "heading": "Crie e abra o arquivo",
       "paragraphs": [
-        "HTML organiza o conteúdo: um título é um título, um link leva a um destino e um botão executa uma ação. CSS cuida da apresentação; JavaScript adiciona comportamento. Uma aparência correta não compensa uma estrutura sem significado.",
-        "Uma página de catálogo pode usar header para a introdução global, nav para os links principais, main para o conteúdo dominante e article para uma unidade que faz sentido isoladamente. Não coloque vários main visíveis na mesma página."
+        "Uma página HTML é um arquivo de texto com final `.html`. Não precisa de internet nem de servidor para começar."
+      ],
+      "steps": [
+        {
+          "text": "Abra o Bloco de Notas e cole o código do quadro abaixo."
+        },
+        {
+          "text": "Use Salvar como, escolha Todos os arquivos no tipo, UTF-8 na codificação e salve com o nome `pedidos.html`."
+        },
+        {
+          "text": "Dê dois cliques no arquivo. Ele abre no navegador.",
+          "image": {
+            "file": "html-01-pagina",
+            "alt": "Navegador com a página pedidos.html: título Tabela pedidos, um parágrafo, um link e um botão. O nome da aba, Catálogo de dados, está destacado.",
+            "caption": "O texto de `<title>` aparece na aba. O título grande da página vem de `<h1>`. São coisas diferentes.",
+            "width": 1700,
+            "height": 700
+          }
+        }
+      ],
+      "code": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Catálogo de dados</title>\n</head>\n<body>\n  <header>\n    <p>Loja Trama</p>\n  </header>\n  <main>\n    <h1>Tabela pedidos</h1>\n    <p>Cada linha é um pedido da loja.</p>\n    <a href=\"https://kpassaros.github.io/trama/dados/pedidos.csv\">Abrir pedidos.csv</a>\n    <button type=\"button\">Mostrar colunas</button>\n  </main>\n</body>\n</html>"
+    },
+    {
+      "heading": "Leia a estrutura",
+      "paragraphs": [
+        "O `<head>` guarda informações sobre a página: idioma dos caracteres, ajuste para celular e nome da aba. O `<body>` guarda o que aparece na tela.",
+        "Dentro do `<body>`, `<header>` marca a introdução e `<main>` marca o conteúdo principal. Use um `<main>` por página. Eles não mudam a aparência, mas ajudam leitores de tela e buscadores a se orientarem."
+      ],
+      "steps": [
+        {
+          "text": "Clique com o botão direito no título da página e escolha Inspecionar. O painel Elementos mostra a estrutura que o navegador montou.",
+          "image": {
+            "file": "html-01-inspecionar",
+            "alt": "Página ao lado do painel Elements das ferramentas do navegador, com o h1 selecionado nos dois lados.",
+            "caption": "Ao selecionar uma linha no painel, o navegador pinta o elemento na página. O painel pode aparecer em inglês, como Elements.",
+            "width": 2560,
+            "height": 800
+          }
+        }
       ]
     },
     {
-      "heading": "O documento mínimo",
+      "heading": "Não esqueça a linha do celular",
       "paragraphs": [
-        "O doctype ativa o modo padrão. lang identifica o idioma para tecnologias assistivas. A codificação UTF-8 preserva acentos e o viewport permite que o layout acompanhe a largura do dispositivo.",
-        "title nomeia a aba e não substitui o título visível. h1 expressa o assunto principal; os demais níveis de heading devem representar a hierarquia do texto, não apenas um tamanho de fonte."
+        "Sem a linha `viewport`, o celular finge ter uma tela larga e encolhe a página inteira. O conteúdo é o mesmo nas duas imagens."
       ],
-      "code": "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Catálogo de dados</title>\n</head>\n<body>\n  <header><p>Trama</p></header>\n  <main>\n    <h1>Catálogo de dados</h1>\n    <p>Conheça as tabelas disponíveis.</p>\n  </main>\n</body>\n</html>"
+      "image": {
+        "file": "html-01-celular",
+        "alt": "Duas telas de celular. Sem a linha viewport o texto fica minúsculo; com ela, fica no tamanho normal.",
+        "caption": "A mesma página, com e sem `<meta name=\"viewport\">`.",
+        "width": 1720,
+        "height": 640
+      }
     },
     {
       "heading": "Link ou botão?",
       "paragraphs": [
-        "Use a com href quando a interação navega para outro recurso. Use button quando altera o estado da interface, como abrir uma lateral ou aplicar um filtro. Um div clicável perde comportamento nativo de teclado e exige reconstruir recursos que o navegador já fornece.",
-        "Uma imagem informativa precisa de texto alternativo relevante; uma imagem puramente decorativa deve usar alt vazio. O nome de um botão deve dizer o que acontece, não apenas clique aqui."
-      ]
-    },
-    {
-      "heading": "Como conferir",
-      "paragraphs": [
-        "Abra o arquivo local em um navegador e inspecione o DOM nas ferramentas de desenvolvimento. Percorra links e botões com Tab e ative-os pelo teclado. Observe a ordem de leitura e a árvore de acessibilidade.",
-        "O exemplo apresenta uma página com título e parágrafo. Ele não carrega um banco real nem cria um catálogo automático. Para isso, seria necessário fornecer dados e implementar uma camada de leitura."
+        "Use `<a>` quando a pessoa vai para outro lugar. Use `<button>` quando algo acontece na própria página. Uma `<div>` com clique até funciona com o mouse, mas o teclado passa direto por ela."
+      ],
+      "steps": [
+        {
+          "text": "Na sua página, aperte Tab duas vezes. O foco passa pelo link e chega ao botão.",
+          "image": {
+            "file": "html-01-tab",
+            "alt": "Botão Mostrar colunas com contorno de foco.",
+            "caption": "O contorno mostra onde o teclado está. Enter ou Espaço acionam o botão.",
+            "width": 1500,
+            "height": 510
+          }
+        },
+        {
+          "text": "Agora troque o botão por uma `<div>` e repita. Ela parece um texto comum, e o Tab não para nela.",
+          "image": {
+            "file": "html-01-div",
+            "alt": "O texto Mostrar colunas sem aparência de botão e sem contorno de foco.",
+            "caption": "Quem navega só pelo teclado não consegue usar esta versão.",
+            "width": 1500,
+            "height": 510
+          }
+        }
       ]
     }
   ],
-  "exercise": "Crie uma página de descrição de uma tabela fictícia. Use main, h1, um parágrafo com a granularidade e um link para a fonte. Explique por que esse link não deveria ser um botão.",
+  "exercise": "Descreva a tabela clientes em uma página nova, com `<main>`, um `<h1>`, um parágrafo dizendo o que é cada linha e um link para o arquivo clientes.csv. Critério de aceite: a aba mostra um nome próprio, os acentos aparecem certos e o Tab chega ao link.",
   "pitfalls": [
-    "Usar títulos apenas para aumentar a fonte.",
-    "Usar div clicável no lugar de button ou a.",
-    "Esquecer lang, title ou um texto alternativo adequado."
+    "Salvar como pedidos.html.txt e ver o código no lugar da página.",
+    "Escolher h1, h2 ou h3 pelo tamanho da letra, e não pela hierarquia do texto.",
+    "Usar uma div com clique no lugar de um botão."
   ],
   "review": [
     {
-      "question": "HTML busca dados automaticamente?",
-      "answer": "Não. HTML estrutura o conteúdo. A coleta exige outra camada, como uma geração estática ou JavaScript com um endpoint permitido."
+      "question": "Qual é a diferença entre title e h1?",
+      "answer": "title dá nome à aba do navegador. h1 é o título principal que aparece na página."
     },
     {
-      "question": "Quando usar article?",
-      "answer": "Quando o bloco tem sentido como conteúdo independente. Semântica não é uma obrigação de envolver qualquer caixa em article."
+      "question": "Quando usar um link e quando usar um botão?",
+      "answer": "Link leva a outro lugar. Botão executa uma ação na própria página."
     }
   ],
   "references": [
     {
-      "label": "MDN — html",
+      "label": "MDN — estruturando conteúdo com HTML",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+    },
+    {
+      "label": "MDN — elemento button",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button"
     }
   ],
   "editorialStatus": "initial-release"
