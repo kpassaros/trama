@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:02.514
+Quanto a loja recebeu?
+
+00:00:02.514 --> 00:00:07.880
+Nas aulas de SQL e de Power BI, a resposta foi mil seiscentos e setenta reais.
+
+00:00:08.160 --> 00:00:12.460
+Agora vamos chegar ao mesmo número com JavaScript, direto no navegador.
+
+00:00:13.310 --> 00:00:16.451
+Os pedidos ficam em uma lista, entre colchetes.
+
+00:00:16.451 --> 00:00:18.990
+Cada pedido é um objeto, entre chaves.
+
+00:00:19.230 --> 00:00:24.510
+E cada objeto tem campos com nome: o número, o cliente, o status e o total.
+
+00:00:25.360 --> 00:00:26.487
+Primeiro, filter.
+
+00:00:26.487 --> 00:00:31.457
+Ele passa por cada pedido, e guarda só os que respondem sim a uma pergunta:
+
+00:00:31.457 --> 00:00:32.120
+está pago?
+
+00:00:32.500 --> 00:00:34.452
+A lista original continua inteira.
+
+00:00:34.452 --> 00:00:37.380
+O que você ganha é uma lista nova, só com os pagos.
+
+00:00:38.230 --> 00:00:42.372
+Depois, reduce. Ele percorre a lista acumulando um resultado.
+
+00:00:42.372 --> 00:00:45.970
+Começa no zero, e vai somando o total de cada pedido.
+
+00:00:46.470 --> 00:00:51.490
+Abra o Console, com a tecla F doze. Mil seiscentos e setenta. Bateu.
+
+00:00:52.340 --> 00:00:55.101
+Antes de confiar no total, olhe as linhas.
+
+00:00:55.101 --> 00:00:58.980
+Digite console ponto table, e o navegador monta uma tabela.
+
+00:00:59.340 --> 00:01:03.880
+Sete pedidos pagos. Se um filtro estiver errado, é aqui que você descobre.
+
+00:01:04.730 --> 00:01:06.166
+Agora, uma armadilha.
+
+00:01:06.166 --> 00:01:11.090
+Se os valores chegam como texto, o sinal de mais junta, em vez de somar.
+
+00:01:11.390 --> 00:01:16.169
+Olhe o resultado. Não deu erro nenhum, e o número está completamente errado.
+
+00:01:16.169 --> 00:01:17.490
+As aspas são a pista.
+
+00:01:18.340 --> 00:01:21.400
+Filtre, confira as linhas, e só depois some.
+
+00:01:21.760 --> 00:01:26.660
+Agora é a sua vez. Abra a aula no Trama e calcule quanto comprou o cliente um.

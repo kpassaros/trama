@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.381
+As duas páginas que você está vendo têm exatamente o mesmo HTML.
+
+00:00:05.381 --> 00:00:07.640
+O texto é igual, a ordem é igual.
+
+00:00:07.940 --> 00:00:09.358
+A diferença é o CSS.
+
+00:00:09.358 --> 00:00:16.020
+Nesta aula, você vai entender como ele funciona, e o que fazer quando ele parece não obedecer.
+
+00:00:17.310 --> 00:00:19.165
+Uma regra tem duas partes.
+
+00:00:19.165 --> 00:00:23.090
+Primeiro, o seletor, que diz quem vai receber o estilo.
+
+00:00:23.310 --> 00:00:28.950
+Depois, entre chaves, as declarações: a propriedade, dois pontos, e o valor.
+
+00:00:28.950 --> 00:00:31.770
+Largura, espaço interno, borda, fundo.
+
+00:00:33.100 --> 00:00:36.897
+Agora, um conflito. Uma regra diz que o título é roxo.
+
+00:00:36.897 --> 00:00:39.920
+Outra, mais abaixo, diz que ele é vermelho.
+
+00:00:40.140 --> 00:00:45.820
+Qual vence? Muita gente responde: a última. Mas o título continua roxo.
+
+00:00:47.130 --> 00:00:50.780
+Clique no título com o botão direito, e escolha Inspecionar.
+
+00:00:50.780 --> 00:00:52.910
+A regra que perdeu aparece riscada.
+
+00:00:53.270 --> 00:00:56.728
+A roxa venceu porque o seletor dela é mais específico.
+
+00:00:56.728 --> 00:00:58.970
+A ordem só decide quando há empate.
+
+00:01:00.380 --> 00:01:02.365
+Outra surpresa comum é o tamanho.
+
+00:01:02.365 --> 00:01:07.600
+Você pede trezentos e vinte de largura, e o cartão sai com trezentos e sessenta e dois.
+
+00:01:08.020 --> 00:01:11.669
+É que o espaço interno e a borda foram somados por fora.
+
+00:01:11.669 --> 00:01:14.340
+Vinte de cada lado, mais um de cada lado.
+
+00:01:15.550 --> 00:01:19.290
+A solução é uma linha: box sizing, border box.
+
+00:01:19.750 --> 00:01:22.411
+Agora, os trezentos e vinte já incluem tudo.
+
+00:01:22.411 --> 00:01:24.830
+O que você pede é o que aparece na tela.
+
+00:01:26.100 --> 00:01:29.760
+Antes de forçar uma regra, abra o inspetor e veja quem venceu.
+
+00:01:30.320 --> 00:01:31.398
+Agora é a sua vez.
+
+00:01:31.398 --> 00:01:35.710
+Abra a aula no Trama e crie um segundo cartão, para um pedido cancelado.

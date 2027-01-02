@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.601
+Cento e um, cliente um, pago, cento e cinquenta. Você entendeu?
+
+00:00:05.601 --> 00:00:09.180
+Sem os nomes das colunas, são só palavras soltas.
+
+00:00:09.320 --> 00:00:15.140
+Nesta aula, vamos montar uma tabela que faz sentido para quem vê, e também para quem ouve a página.
+
+00:00:15.990 --> 00:00:19.410
+Antes do código, responda uma pergunta: o que é uma linha?
+
+00:00:19.650 --> 00:00:21.268
+Aqui, cada linha é um pedido.
+
+00:00:21.268 --> 00:00:24.950
+O número identifica o pedido, e as outras colunas falam sobre ele.
+
+00:00:25.800 --> 00:00:29.683
+O caption dá nome à tabela. Cada T R é uma linha.
+
+00:00:29.683 --> 00:00:32.060
+T H é cabeçalho, e T D é dado.
+
+00:00:32.400 --> 00:00:36.696
+Abrindo no navegador, ela aparece assim, bem simples. E está certo.
+
+00:00:36.696 --> 00:00:38.620
+A aparência é trabalho do CSS.
+
+00:00:39.470 --> 00:00:44.250
+Com duas regrinhas de CSS, que estão na aula, as células ganham borda e espaço.
+
+00:00:44.310 --> 00:00:46.647
+E o título já avisa: valores em reais.
+
+00:00:46.647 --> 00:00:50.030
+Você diz a moeda uma vez, e vale para a tabela inteira.
+
+00:00:50.880 --> 00:00:53.769
+Quem enxerga liga o valor à coluna com os olhos.
+
+00:00:53.769 --> 00:00:57.320
+Quem usa um leitor de tela precisa que isso esteja escrito.
+
+00:00:57.440 --> 00:00:59.173
+É o que o atributo scope faz.
+
+00:00:59.173 --> 00:01:02.340
+Ele diz que aquele cabeçalho vale para a coluna toda.
+
+00:01:03.190 --> 00:01:07.067
+Olhe o pedido cento e oito. No arquivo original, ele não tem status.
+
+00:01:07.067 --> 00:01:09.290
+Na tabela, está escrito: não informado.
+
+00:01:09.510 --> 00:01:13.970
+Não deixe vazio, e não invente um valor. Dado que falta também é informação.
+
+00:01:14.820 --> 00:01:15.572
+E no celular?
+
+00:01:15.572 --> 00:01:19.680
+Com muitas colunas, a tabela vaza, e a página inteira rola para o lado.
+
+00:01:19.980 --> 00:01:24.200
+Coloque a tabela dentro de uma caixa que rola sozinha, e avise que há mais colunas.
+
+00:01:25.050 --> 00:01:29.470
+Uma boa tabela diz o que é cada linha, o que é cada coluna, e o que está faltando.
+
+00:01:29.770 --> 00:01:34.180
+Agora é a sua vez. Abra a aula no Trama e acrescente a data e mais um pedido.

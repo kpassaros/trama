@@ -1,72 +1,143 @@
 {
   "id": "css-03",
   "track": "css",
-  "title": "Temas e movimento com legibilidade",
+  "title": "Tema escuro, contraste e foco visível",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Definir tokens de tema, foco visível e uma alternativa sem animações.",
-  "intro": "Um tema escuro não é só inverter cores. Fundo, texto, links, estados e código precisam ser definidos e avaliados juntos.",
-  "prerequisites": "HTML, seletores e box model",
+  "minutes": 14,
+  "objective": "Trocar o tema da página com variáveis, medir o contraste do texto e manter o foco do teclado visível.",
+  "intro": "Tema escuro não é inverter as cores. Uma cor que funciona no fundo branco pode sumir no fundo escuro. Você vai criar os dois temas para o cartão de pedido e conferir se dá para ler.",
+  "prerequisites": "A aula 1 de CSS.",
   "sections": [
     {
-      "heading": "Tokens que carregam intenção",
+      "heading": "Dê nome às cores",
       "paragraphs": [
-        "Use nomes como fundo, texto e borda, em vez de codificar cada componente com uma cor fixa. Isso permite trocar o tema sem esquecer um link ou uma legenda.",
-        "Elementos com função diferente podem manter outro tratamento: um bloco de código pode continuar branco no tema escuro, desde que seus próprios textos e cores permaneçam legíveis."
-      ]
-    },
-    {
-      "heading": "Controle explícito e preferência do sistema",
-      "paragraphs": [
-        "Um atributo na raiz permite alternar tokens. A aplicação pode iniciar pelo prefers-color-scheme e deixar o usuário mudar durante a sessão. Se houver persistência, sua necessidade e implicações devem ser revisadas.",
-        "No exemplo, data-theme=\"dark\" ativa as variáveis escuras. O CSS não fornece sozinho um botão nem grava a escolha; isso exige uma camada de comportamento."
+        "Uma variável de CSS começa com dois traços, e `var()` lê o valor dela. Use nomes que dizem a função, como `--texto` e `--fundo`, e não a cor, como `--azul`. No tema escuro o texto deixa de ser escuro, mas continua sendo texto."
       ],
-      "code": ":root {\n  --fundo: #F4F7F7;\n  --texto: #19353d;\n  --borda: #c5d5d8;\n}\n[data-theme=\"dark\"] {\n  --fundo: #0c171b;\n  --texto: #f1f5f6;\n  --borda: #445b63;\n}\nbody { color: var(--texto); background: var(--fundo); }\nbutton:focus-visible { outline: 3px solid #7563AD; }\n@media (prefers-reduced-motion: reduce) {\n  .card { transition: none; transform: none; }\n}"
-    },
-    {
-      "heading": "Contraste e foco",
-      "paragraphs": [
-        "Para texto comum, o alvo WCAG AA é contraste de pelo menos 4,5:1; texto grande pode usar 3:1. Componentes e estados relevantes também precisam de limites perceptíveis. Teste a cor efetiva sobre transparência e imagem, não apenas o token isolado.",
-        "Não remova outline sem criar um foco visível equivalente. Estados de seleção e erro precisam de mais do que cor: texto, ícone, borda e atributos apropriados ajudam a comunicar o significado."
+      "steps": [
+        {
+          "text": "Crie `tema.html` com o cartão da aula 1 e um botão Ver itens dentro dele. No arquivo `tema.css`, comece pelo primeiro quadro."
+        },
+        {
+          "text": "Complete com o segundo quadro. Repare que nenhuma regra repete uma cor: todas usam variáveis."
+        }
+      ],
+      "codeBlocks": [
+        {
+          "language": "css",
+          "label": "CSS · as cores dos dois temas",
+          "code": ":root {\n  --fundo: #F4F7F7;\n  --cartao: #ffffff;\n  --texto: #19353d;\n  --destaque: #66509f;\n  --borda: #c5d5d8;\n}\n\n[data-theme=\"dark\"] {\n  --fundo: #0c171b;\n  --cartao: #14242a;\n  --texto: #f1f5f6;\n  --destaque: #c9b8f0;\n  --borda: #445b63;\n}"
+        },
+        {
+          "language": "css",
+          "label": "CSS · quem usa as cores",
+          "code": "body {\n  font-family: system-ui, sans-serif;\n  color: var(--texto);\n  background: var(--fundo);\n  margin: 24px;\n}\n\n.card {\n  width: min(100%, 320px);\n  padding: 20px;\n  border: 1px solid var(--borda);\n  border-radius: 12px;\n  background: var(--cartao);\n  transition: transform .2s;\n}\n\n.valor {\n  color: var(--destaque);\n  font-size: 1.5rem;\n}"
+        }
       ]
     },
     {
-      "heading": "Movimento é opcional",
+      "heading": "Troque o tema",
       "paragraphs": [
-        "Um hover com inclinação ou reflexo pode enriquecer a interface, mas não deve carregar informação essencial. Desative o movimento quando prefers-reduced-motion solicitar e não espere hover em dispositivos touch.",
-        "O exemplo de media query trata a classe card. Uma interface real deve revisar todos os efeitos e respeitar também o JavaScript que anima elementos."
+        "O nome `data-theme` é uma escolha nossa, não uma função pronta do navegador. Um botão para alternar o tema precisa de JavaScript, que muda esse atributo."
+      ],
+      "steps": [
+        {
+          "text": "No HTML, troque `<html lang=\"pt-BR\">` por `<html lang=\"pt-BR\" data-theme=\"dark\">` e recarregue.",
+          "image": {
+            "file": "css-03-temas",
+            "alt": "O mesmo cartão em tema claro, com fundo branco, e em tema escuro, com fundo quase preto.",
+            "caption": "Uma palavra no HTML mudou cinco cores de uma vez.",
+            "width": 1680,
+            "height": 751
+          }
+        },
+        {
+          "text": "Inspecione o valor do pedido. O painel mostra a variável e uma amostra da cor em uso.",
+          "image": {
+            "file": "css-03-variavel",
+            "alt": "Painel Elements com data-theme=\"dark\" destacado na tag html e color: var(--destaque) destacado na regra .valor.",
+            "caption": "`var(--destaque)` é roxo-claro aqui porque o tema escuro redefiniu a variável.",
+            "width": 1120,
+            "height": 965
+          }
+        }
       ]
+    },
+    {
+      "heading": "Meça o contraste",
+      "paragraphs": [
+        "O roxo `#66509f` tem contraste de 6,54 no cartão branco. No cartão escuro, cai para 2,44 e o valor quase some. O roxo clareado, `#c9b8f0`, chega a 8,82.",
+        "A recomendação internacional de acessibilidade, a WCAG no nível AA, pede pelo menos 4,5 para texto comum e 3 para texto grande. Meça sempre o texto sobre o fundo em que ele aparece de verdade."
+      ],
+      "steps": [
+        {
+          "text": "Para medir, clique na amostra de cor ao lado de `color`, no painel Styles. O seletor de cores mostra a linha Contrast ratio, ou Taxa de contraste.",
+          "image": {
+            "file": "css-03-contraste",
+            "alt": "Dois cartões escuros. Com o roxo do tema claro o valor quase não aparece; com o roxo clareado, lê-se bem.",
+            "caption": "À esquerda, contraste de 2,44. À direita, 8,82.",
+            "width": 1680,
+            "height": 751
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Mantenha o foco visível",
+      "paragraphs": [
+        "Quem usa o teclado precisa ver onde está. `:focus-visible` aplica o contorno quando o navegador entende que ele é necessário, como na navegação com Tab."
+      ],
+      "steps": [
+        {
+          "text": "Acrescente a regra do quadro e aperte Tab na página.",
+          "image": {
+            "file": "css-03-foco",
+            "alt": "Cartão com o botão Ver itens envolvido por um contorno roxo.",
+            "caption": "O contorno usa a cor de destaque, então acompanha o tema.",
+            "width": 1500,
+            "height": 835
+          }
+        }
+      ],
+      "code": "button:focus-visible {\n  outline: 3px solid var(--destaque);\n  outline-offset: 3px;\n}"
+    },
+    {
+      "heading": "Respeite quem pede menos movimento",
+      "paragraphs": [
+        "Animações podem causar enjoo em algumas pessoas. O sistema delas tem uma opção para reduzir movimento, e o CSS consegue ler essa preferência. Não coloque informação importante só no efeito de passar o mouse, porque ele não existe em telas de toque."
+      ],
+      "code": ".card:hover { transform: translateY(-4px); }\n\n@media (prefers-reduced-motion: reduce) {\n  .card { transition: none; }\n  .card:hover { transform: none; }\n}"
     }
   ],
-  "exercise": "Crie um card com tema claro e escuro. Teste foco de teclado e preferência de redução de movimento. Meça o contraste do texto e do link sobre o fundo real.",
+  "exercise": "Acrescente um link ao cartão e defina a cor dele nos dois temas. Critério de aceite: contraste de pelo menos 4,5 no claro e no escuro, foco visível nos dois e nenhuma cor escrita fora das variáveis.",
   "pitfalls": [
-    "Manter link petróleo escuro sobre fundo escuro.",
-    "Depender só de hover para uma ação.",
-    "Desabilitar movimentos CSS e esquecer animações JavaScript."
+    "Usar a mesma cor de destaque nos dois temas.",
+    "Remover o contorno de foco sem colocar outro no lugar.",
+    "Medir o contraste sobre o fundo da página, quando o texto está sobre o cartão."
   ],
   "review": [
     {
-      "question": "Cor de marca deve ser usada em qualquer texto?",
-      "answer": "Não. A marca pode ser preservada e os tons de leitura ajustados ao fundo para manter contraste."
+      "question": "Por que chamar a variável de --texto e não de --azul?",
+      "answer": "Porque a cor muda com o tema, mas a função continua a mesma."
     },
     {
-      "question": "O atributo data-theme é uma API do navegador?",
-      "answer": "Não. É um atributo de dados escolhido pela aplicação; o CSS e o JavaScript definem seu uso."
+      "question": "Um contraste de 2,44 serve para texto?",
+      "answer": "Não. O mínimo recomendado é 4,5 para texto comum e 3 para texto grande."
     }
   ],
   "references": [
     {
-      "label": "MDN — css",
+      "label": "MDN — fundamentos de CSS",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"
-    },
-    {
-      "label": "MDN — layout",
-      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout"
     },
     {
       "label": "W3C — WCAG 2.2",
       "url": "https://www.w3.org/TR/WCAG22/"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "css-03",
+    "seconds": 103,
+    "summary": "No navegador: criar tema claro e escuro com variáveis, medir o contraste e manter o foco visível."
+  }
 }

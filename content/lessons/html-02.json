@@ -3,62 +3,121 @@
   "track": "html",
   "title": "Tabelas de dados que fazem sentido",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Representar dados tabulares com caption, cabeçalhos e associação entre células.",
-  "intro": "Uma tabela mostra relações entre linhas e colunas. Para dados de pedidos isso faz sentido; para posicionar uma página em duas colunas, prefira CSS.",
-  "prerequisites": "Nenhuma experiência prévia obrigatória",
+  "minutes": 13,
+  "objective": "Montar uma tabela de pedidos com título, cabeçalhos associados e um jeito honesto de mostrar o que falta.",
+  "intro": "Tabela serve para mostrar dados em linhas e colunas. Você vai montar uma com três pedidos da loja, ver como o navegador a entende e fazer com que ela caiba no celular.",
+  "prerequisites": "A aula 1, ou saber criar e abrir um arquivo HTML.",
   "sections": [
     {
-      "heading": "Qual é a granularidade?",
+      "heading": "Decida o que é uma linha",
       "paragraphs": [
-        "Antes do markup, diga o que cada linha representa. Se for um pedido, um identificador deve separar pedidos diferentes. Total, cliente e status são atributos dessa mesma unidade.",
-        "HTML não valida a qualidade da fonte. Linhas repetidas, moedas misturadas e números sem unidade continuam sendo problemas, mesmo que a tabela seja visualmente bonita."
+        "Antes do código, responda: o que cada linha representa? Aqui, um pedido. O número do pedido identifica a linha; cliente, status e total são informações sobre ele."
       ]
     },
     {
-      "heading": "Cabeçalhos que orientam a leitura",
+      "heading": "Monte a tabela",
       "paragraphs": [
-        "caption nomeia o conjunto; thead organiza cabeçalhos e tbody contém os registros. th com scope=\"col\" associa um cabeçalho à coluna. Quando uma célula identifica a linha, scope=\"row\" pode ser apropriado.",
-        "O exemplo contém dois pedidos fictícios e informa explicitamente a moeda. Não usa tabela para layout e não depende de cor para distinguir o significado dos campos."
+        "`<caption>` dá nome à tabela. `<thead>` guarda os cabeçalhos e `<tbody>` guarda os registros. Cada `<tr>` é uma linha, `<th>` é um cabeçalho e `<td>` é um dado."
       ],
-      "code": "<table>\n  <caption>Pedidos fictícios — valores em BRL</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Pedido</th>\n      <th scope=\"col\">Status</th>\n      <th scope=\"col\">Total (BRL)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">101</th><td>Pago</td><td>150,00</td></tr>\n    <tr><th scope=\"row\">102</th><td>Pendente</td><td>80,00</td></tr>\n  </tbody>\n</table>"
-    },
-    {
-      "heading": "Responsive sem perder informação",
-      "paragraphs": [
-        "Em telas estreitas, uma região de rolagem horizontal pode preservar as relações tabulares. O contêiner deve ter indicação compreensível e não causar rolagem horizontal de toda a página.",
-        "Converter cada linha em card pode funcionar, mas exige preservar os nomes dos campos. Não esconda uma coluna essencial apenas para fazer a tabela caber."
+      "steps": [
+        {
+          "text": "Crie o arquivo `tabela.html` com a mesma base da aula 1 e cole o código do quadro dentro do `<body>`. O resultado é simples, sem bordas.",
+          "image": {
+            "file": "html-02-pura",
+            "alt": "Tabela de pedidos sem bordas, com título, quatro cabeçalhos e três linhas.",
+            "caption": "O navegador já centraliza o título e deixa os cabeçalhos em negrito. A aparência é trabalho do CSS.",
+            "width": 1700,
+            "height": 560
+          }
+        },
+        {
+          "text": "Para enxergar melhor as células, coloque dentro do `<head>` o segundo quadro, com duas regras de CSS.",
+          "image": {
+            "file": "html-02-borda",
+            "alt": "A mesma tabela com bordas e espaço nas células. O título Pedidos da loja, valores em reais está destacado.",
+            "caption": "O título informa a moeda uma vez, para a tabela inteira.",
+            "width": 1700,
+            "height": 940
+          }
+        }
+      ],
+      "codeBlocks": [
+        {
+          "language": "html",
+          "label": "Tabela, dentro de body",
+          "code": "<table>\n  <caption>Pedidos da loja, valores em reais</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Pedido</th>\n      <th scope=\"col\">Cliente</th>\n      <th scope=\"col\">Status</th>\n      <th scope=\"col\">Total (R$)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">101</th><td>C01</td><td>pago</td><td>150,00</td></tr>\n    <tr><th scope=\"row\">102</th><td>C01</td><td>pendente</td><td>80,00</td></tr>\n    <tr><th scope=\"row\">108</th><td>C03</td><td>não informado</td><td>75,00</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "language": "html",
+          "label": "Bordas, dentro de head",
+          "code": "<style>\n  table { border-collapse: collapse; }\n  th, td { border: 1px solid #999; padding: 8px 12px; text-align: left; }\n</style>"
+        }
       ]
     },
     {
-      "heading": "Verificação prática",
+      "heading": "Veja por que scope importa",
       "paragraphs": [
-        "Confirme que cada linha contém o mesmo conjunto de campos, que os cabeçalhos descrevem as unidades e que dados ausentes são apresentados sem virar zero silenciosamente.",
-        "Teste leitura por teclado e, quando possível, com leitor de tela. Tabelas complexas com cabeçalhos multinível podem exigir associações mais explícitas que scope simples."
+        "Quem enxerga liga a célula ao cabeçalho com os olhos. Um leitor de tela precisa que isso esteja escrito: `scope=\"col\"` diz que o cabeçalho vale para a coluna, e `scope=\"row\"` diz que vale para a linha. Assim, ele pode anunciar “Total, 150,00” em vez de só “150,00”."
+      ],
+      "image": {
+        "file": "html-02-inspecionar",
+        "alt": "Painel Elements com a caption e os quatro th scope=\"col\" destacados.",
+        "caption": "No painel Elementos, a caption e os quatro cabeçalhos de coluna.",
+        "width": 1120,
+        "height": 595
+      }
+    },
+    {
+      "heading": "Mostre o que falta",
+      "paragraphs": [
+        "O pedido 108 não tem status no arquivo original. A tabela diz “não informado”. Deixar a célula vazia gera dúvida, e escrever “pago” ou zero seria inventar um dado."
       ]
+    },
+    {
+      "heading": "Faça caber no celular",
+      "paragraphs": [
+        "Com mais colunas, a tabela fica mais larga que o celular, e a página inteira passa a rolar para o lado. A solução é colocar a tabela em uma caixa que rola sozinha."
+      ],
+      "image": {
+        "file": "html-02-celular",
+        "alt": "Duas telas de celular: em uma, a tabela vaza da página; na outra, fica dentro de uma caixa com aviso para rolar.",
+        "caption": "À direita, só a tabela rola, e um aviso diz que há mais colunas.",
+        "width": 1720,
+        "height": 640
+      },
+      "code": "<p>Role a tabela para o lado para ver o total.</p>\n<div style=\"overflow-x:auto\" tabindex=\"0\" role=\"region\"\n     aria-label=\"Tabela de pedidos\">\n  <!-- a tabela vai aqui -->\n</div>"
     }
   ],
-  "exercise": "Adicione uma coluna Data ao exemplo e um terceiro pedido com valor não informado. Como representar esse caso sem afirmar que a receita foi zero?",
+  "exercise": "Acrescente a coluna Data e o pedido 107, do cliente C09, de 18/02/2026, pago, no valor de 90,00. Critério de aceite: quatro linhas de dados, cinco cabeçalhos com scope=\"col\" e a tabela rolando dentro da própria caixa em uma tela estreita.",
   "pitfalls": [
-    "Usar table para alinhar a página.",
-    "Omitir unidades e caption.",
-    "Transformar ausência em zero sem uma regra de negócio."
+    "Usar tabela para posicionar partes da página.",
+    "Esquecer a unidade ou a moeda.",
+    "Trocar dado ausente por zero."
   ],
   "review": [
     {
-      "question": "Qual a função de caption?",
-      "answer": "Identificar o conteúdo global da tabela, não um campo de uma linha."
+      "question": "Para que serve caption?",
+      "answer": "Dá nome à tabela inteira e é anunciado por leitores de tela."
     },
     {
-      "question": "Uma tabela bonita garante dados corretos?",
-      "answer": "Não. Granularidade, qualidade e coerência dos valores precisam de revisão independente."
+      "question": "O que muda com scope=\"col\"?",
+      "answer": "O cabeçalho fica associado às células da coluna de forma explícita, não só visual."
     }
   ],
   "references": [
     {
-      "label": "MDN — html",
-      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content"
+      "label": "MDN — elemento table",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/table"
+    },
+    {
+      "label": "MDN — elemento th e scope",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/th"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "html-02",
+    "seconds": 101,
+    "summary": "No navegador: montar a tabela de pedidos, ligar cabeçalhos às colunas, mostrar o que falta e caber no celular."
+  }
 }

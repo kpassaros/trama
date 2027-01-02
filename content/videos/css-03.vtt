@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:05.198
+Parece simples fazer um tema escuro: é só trocar o branco pelo preto.
+
+00:00:05.198 --> 00:00:08.240
+Mas olhe o valor do pedido, no cartão da esquerda.
+
+00:00:08.440 --> 00:00:09.654
+Ele quase sumiu.
+
+00:00:09.654 --> 00:00:14.740
+Hoje, você vai criar dois temas, e conferir se dá para ler os dois.
+
+00:00:15.790 --> 00:00:22.870
+O primeiro passo é dar nome às cores. Fundo, cartão, texto, destaque, borda.
+
+00:00:23.110 --> 00:00:25.478
+Use a função da cor, e não a cor.
+
+00:00:25.478 --> 00:00:30.430
+O texto deixa de ser escuro no tema escuro, mas continua sendo texto.
+
+00:00:31.520 --> 00:00:34.567
+Depois, as regras usam só esses nomes.
+
+00:00:34.567 --> 00:00:40.260
+Para trocar o tema, muda uma palavra no HTML: data theme, igual a dark.
+
+00:00:40.900 --> 00:00:45.580
+Cinco cores mudam de uma vez, e nenhuma regra do cartão precisou ser reescrita.
+
+00:00:46.790 --> 00:00:50.102
+Agora, a parte que muita gente pula: medir.
+
+00:00:50.102 --> 00:00:56.650
+O roxo do tema claro, em cima do cartão escuro, tem contraste de dois vírgula quatro.
+
+00:00:57.050 --> 00:01:00.814
+O recomendado para texto comum é pelo menos quatro e meio.
+
+00:01:00.814 --> 00:01:03.150
+Clareando o roxo, ele passa de oito.
+
+00:01:04.280 --> 00:01:07.519
+Aperte Tab. Apareceu um contorno em volta do botão.
+
+00:01:07.519 --> 00:01:10.440
+É assim que quem usa o teclado sabe onde está.
+
+00:01:10.900 --> 00:01:12.826
+Você pode mudar a cor desse contorno.
+
+00:01:12.826 --> 00:01:15.220
+Só não pode tirar, sem colocar outro no lugar.
+
+00:01:16.210 --> 00:01:20.710
+E se a página tem animação, lembre que movimento causa enjoo em algumas pessoas.
+
+00:01:21.010 --> 00:01:25.990
+O sistema delas avisa que preferem menos movimento, e o CSS consegue ouvir esse pedido.
+
+00:01:26.960 --> 00:01:30.280
+Tema bom não é o mais bonito. É o que dá para ler.
+
+00:01:30.620 --> 00:01:31.739
+Agora é a sua vez.
+
+00:01:31.739 --> 00:01:36.090
+Abra a aula no Trama e acrescente um link que funcione nos dois temas.

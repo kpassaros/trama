@@ -1,26 +1,33 @@
 {
   "id": "javascript-02",
   "track": "javascript",
-  "title": "DOM e eventos: interface sem atalhos perigosos",
+  "title": "Página que reage: eventos e texto seguro",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Selecionar elementos, responder a eventos e exibir texto sem interpretar HTML não confiável.",
-  "intro": "DOM é a representação do documento que o navegador disponibiliza. Eventos conectam a ação do usuário à atualização da interface.",
-  "prerequisites": "Variáveis, funções e a aula anterior de JavaScript",
+  "minutes": 13,
+  "objective": "Fazer um botão atualizar a página, resolver o erro do elemento que ainda não existe e mostrar texto com segurança.",
+  "intro": "O navegador transforma o HTML em uma árvore de objetos, chamada DOM. O JavaScript encontra um objeto dessa árvore, escuta o que a pessoa faz e muda a tela. Você vai fazer isso com um contador.",
+  "prerequisites": "A aula 1 de JavaScript.",
   "sections": [
     {
-      "heading": "Escolha um elemento real",
+      "heading": "Monte o contador",
+      "steps": [
+        {
+          "text": "Cole o primeiro quadro no `<body>` de `contador.html`, abaixo de um `<h1>`. Salve o segundo como `contador.js`, na mesma pasta."
+        },
+        {
+          "text": "Abra a página e clique três vezes no botão. Depois use Tab e Enter: funciona igual, porque é um `<button>` de verdade.",
+          "image": {
+            "file": "javascript-02-contador",
+            "alt": "O contador antes do clique, com 0 exemplos, e depois de três cliques, com 3 exemplos.",
+            "caption": "A página não recarregou. Só o texto do parágrafo mudou.",
+            "width": 1680,
+            "height": 400
+          }
+        }
+      ],
       "paragraphs": [
-        "querySelector devolve a primeira correspondência ou null. Se o script rodar antes do HTML necessário existir, pode não encontrar o controle. defer em um script externo adia sua execução até o documento ter sido analisado.",
-        "Use ids únicos para elementos específicos e classes para conjuntos. Um seletor correto é parte do contrato entre o markup e o comportamento."
-      ]
-    },
-    {
-      "heading": "Um contador acessível",
-      "paragraphs": [
-        "O botão já tem interação nativa de teclado. addEventListener liga um manipulador ao clique; a função atualiza a variável e a mensagem. O script deve estar depois do HTML ou carregar com defer.",
-        "aria-live=\"polite\" pode anunciar mudanças sem interromper imediatamente a leitura. Não use anúncios em alta frequência para cada detalhe visual.",
-        "Salve o primeiro bloco no corpo de index.html e o segundo em contador.js, no mesmo diretório. A tag script carrega o arquivo com defer. Copie cada bloco para seu próprio arquivo, não misture HTML dentro do JavaScript."
+        "`querySelector` encontra o elemento pelo `id`. `addEventListener` diz o que fazer a cada clique. `textContent` troca o texto.",
+        "`aria-live=\"polite\"` pede ao leitor de tela que anuncie a mudança quando houver uma pausa."
       ],
       "codeBlocks": [
         {
@@ -36,41 +43,74 @@
       ]
     },
     {
-      "heading": "Texto não é HTML",
+      "heading": "Resolva o erro mais comum",
       "paragraphs": [
-        "textContent coloca texto literal. Se o valor vier de uma API ou de entrada do usuário, essa escolha evita interpretá-lo como markup. innerHTML exige tratamento de segurança quando recebe conteúdo não confiável.",
-        "Crie elementos com APIs do DOM quando precisar de estrutura. Nunca use uma credencial ou dado privado como texto de demonstração só para visualizar o resultado."
-      ]
+        "O navegador lê a página de cima para baixo. Se o script rodar antes de o botão existir, `querySelector` devolve `null`, que quer dizer “nada”. Pedir algo a `null` gera erro."
+      ],
+      "steps": [
+        {
+          "text": "Em uma cópia da página, coloque o `<script>` antes do botão, sem `defer`, e use o quadro abaixo como script. Abra o Console.",
+          "image": {
+            "file": "javascript-02-erro",
+            "alt": "Console com o erro Cannot read properties of null (reading addEventListener) destacado.",
+            "caption": "“Não consigo ler propriedades de null”. À direita, `cedo.js:2` diz o arquivo e a linha.",
+            "width": 1120,
+            "height": 536
+          }
+        },
+        {
+          "text": "Coloque `defer` na tag `<script>`. O navegador passa a rodar o arquivo só depois de ler a página inteira, e o erro some."
+        }
+      ],
+      "code": "const botao = document.querySelector('#adicionar');\nbotao.addEventListener('click', () => {});"
     },
     {
-      "heading": "Estado e acessibilidade",
+      "heading": "Mostre texto como texto",
       "paragraphs": [
-        "Um menu retrátil exige estado visual e atributos coerentes, como aria-expanded. O foco deve continuar em um local compreensível ao abrir ou fechar; uma sobreposição pode precisar limitar a navegação ao conteúdo aberto.",
-        "Teste clique, Enter/Space no botão e Tab. O contador é apenas estado da sessão; não é uma gravação de progresso individual. Recarregar reinicia o exemplo."
+        "`innerHTML` interpreta o que recebe como HTML. Se o texto veio de outra pessoa, ela pode mandar código junto, e ele roda na página de quem abrir. `textContent` mostra tudo como texto comum.",
+        "Regra prática: use `textContent` para dados. Deixe `innerHTML` para HTML que você mesmo escreveu."
+      ],
+      "image": {
+        "file": "javascript-02-texto",
+        "alt": "Com textContent aparece Ana <b>Lima</b> por extenso; com innerHTML, Lima fica em negrito.",
+        "caption": "O mesmo valor nas duas linhas. Com `innerHTML`, a marcação foi executada.",
+        "width": 1700,
+        "height": 560
+      }
+    },
+    {
+      "heading": "Saiba o que se perde",
+      "paragraphs": [
+        "O total vive em uma variável, na memória da página. Ao recarregar, ele volta a zero. Para guardar, é preciso gravar em algum lugar, no navegador ou em um servidor."
       ]
     }
   ],
-  "exercise": "Acrescente um botão Limpar que volte o contador a zero. Depois substitua o texto exibido por uma string com <b> e confirme que textContent não cria uma tag.",
+  "exercise": "Acrescente um botão Limpar que volta o contador a zero e faça aparecer “1 exemplo”, no singular. Critério de aceite: os dois botões funcionam com Tab e Enter, e o texto fica certo em 0, 1 e 2.",
   "pitfalls": [
-    "Usar innerHTML com resposta não confiável.",
     "Rodar o script antes de os elementos existirem.",
-    "Mudar a aparência do menu sem atualizar aria-expanded."
+    "Errar o id no seletor e receber null.",
+    "Usar innerHTML com um texto que veio de fora."
   ],
   "review": [
     {
-      "question": "O que querySelector entrega quando não encontra?",
-      "answer": "null. Verifique antes de acessar propriedades ou registrar eventos."
+      "question": "O que querySelector devolve quando não encontra nada?",
+      "answer": "null. Por isso o contador confere os dois elementos antes de usar."
     },
     {
-      "question": "textContent transforma tags em elementos?",
-      "answer": "Não. Exibe a string como texto literal."
+      "question": "Por que preferir textContent para dados?",
+      "answer": "Porque ele nunca interpreta o valor como HTML, então não executa código escondido no texto."
     }
   ],
   "references": [
     {
-      "label": "MDN — js",
+      "label": "MDN — fundamentos de JavaScript",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "javascript-02",
+    "seconds": 94,
+    "summary": "No navegador: montar o contador, resolver o erro de null e mostrar texto com segurança."
+  }
 }

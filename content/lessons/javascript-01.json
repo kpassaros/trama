@@ -1,64 +1,114 @@
 {
   "id": "javascript-01",
   "track": "javascript",
-  "title": "JavaScript: transformar dados com clareza",
+  "title": "Primeiros dados em JavaScript: filtrar e somar",
   "level": "Fundamentos",
-  "minutes": 7,
-  "objective": "Filtrar uma lista e calcular uma soma sem modificar os registros originais.",
-  "intro": "JavaScript trabalha com valores, coleções e funções. Em analytics no navegador, pequenas transformações são úteis, mas não substituem um processamento confiável no servidor para volumes e dados sensíveis.",
-  "prerequisites": "HTML básico e noções de valores/coleções",
+  "minutes": 14,
+  "objective": "Rodar JavaScript no navegador, filtrar os pedidos pagos, somar a receita e reconhecer um número que virou texto.",
+  "intro": "Você vai calcular a receita paga da loja com os mesmos pedidos das aulas de SQL e Power BI. O resultado precisa bater: R$ 1.670,00. Tudo roda no Console, o painel do navegador em que o JavaScript conversa com você.",
+  "prerequisites": "Saber criar e abrir um arquivo HTML.",
   "sections": [
     {
-      "heading": "Valores e estrutura",
-      "paragraphs": [
-        "Um array mantém uma lista ordenada; um objeto reúne propriedades de um registro. const impede reatribuir a variável, mas não torna o objeto imutável. A responsabilidade de não modificar a entrada continua no código.",
-        "Valores numéricos devem ser realmente números. Uma string como \"150\" pode causar concatenação ou coerção inesperada. Antes de agregar uma API, valide o esquema e defina o tratamento de ausências."
-      ]
-    },
-    {
-      "heading": "Filtrar e depois agregar",
-      "paragraphs": [
-        "filter cria um array com os registros aprovados pelo predicado. reduce percorre a coleção mantendo um acumulador; o valor inicial 0 permite tratar também uma lista vazia.",
-        "No exemplo, os dois pedidos pagos somam 200. O pendente não entra. Os arrays originais não são alterados por filter; não há conexão com um banco real."
+      "heading": "Rode o primeiro script",
+      "steps": [
+        {
+          "text": "Crie `receita.html` com a base da aula de HTML. Dentro do `<body>`, coloque um `<h1>` e a linha `<script src=\"pedidos.js\"></script>`."
+        },
+        {
+          "text": "Na mesma pasta, crie `pedidos.js` com o quadro abaixo."
+        },
+        {
+          "text": "Abra a página, aperte F12 e escolha a aba Console.",
+          "image": {
+            "file": "javascript-01-console",
+            "alt": "Página Receita paga e, abaixo, o Console. O número 1670 está destacado.",
+            "caption": "1670, igual ao SQL e ao Power BI. À direita aparecem o arquivo e a linha que escreveram o número.",
+            "width": 1120,
+            "height": 416
+          }
+        }
       ],
-      "code": "const pedidos = [\n  { id: 101, status: 'paid', total: 150 },\n  { id: 102, status: 'pending', total: 80 },\n  { id: 103, status: 'paid', total: 50 }\n];\nconst pagos = pedidos.filter(p => p.status === 'paid');\nconst receita = pagos.reduce((soma, p) => soma + p.total, 0);\nconsole.log(receita); // 200"
+      "paragraphs": [
+        "Um array, entre colchetes, é uma lista. Cada pedido é um objeto, entre chaves, com campos que têm nome e valor. Os pedidos já estão sem a linha repetida do 109."
+      ],
+      "code": "const pedidos = [\n  { id: 101, cliente: 'C01', status: 'paid', total: 150 },\n  { id: 102, cliente: 'C01', status: 'pending', total: 80 },\n  { id: 103, cliente: 'C02', status: 'paid', total: 500 },\n  { id: 104, cliente: 'C03', status: 'paid', total: 120 },\n  { id: 105, cliente: 'C02', status: 'cancelled', total: 300 },\n  { id: 106, cliente: 'C05', status: 'paid', total: 260 },\n  { id: 107, cliente: 'C09', status: 'paid', total: 90 },\n  { id: 108, cliente: 'C03', status: '', total: 75 },\n  { id: 109, cliente: 'C01', status: 'paid', total: 210 },\n  { id: 110, cliente: 'C05', status: 'paid', total: 340 },\n  { id: 111, cliente: 'C02', status: 'pending', total: 180 }\n];\n\nconst pagos = pedidos.filter(p => p.status === 'paid');\nconst receita = pagos.reduce((soma, p) => soma + p.total, 0);\nconsole.log(receita);"
     },
     {
-      "heading": "Comparação e precisão",
+      "heading": "Entenda filter e reduce",
       "paragraphs": [
-        "=== compara sem conversão implícita entre tipos. O texto paid precisa corresponder exatamente ao contrato, inclusive maiúsculas. Normalização deve ser uma decisão explícita, não uma tentativa de adivinhar valores.",
-        "Number usa ponto flutuante binário. Dinheiro pode exigir unidades inteiras, como centavos, ou uma estratégia decimal adequada. Formatar com duas casas não corrige por si só os erros da aritmética."
+        "`filter` passa por cada pedido e guarda só os que respondem sim à pergunta. `p => p.status === 'paid'` é essa pergunta, escrita como função. A lista original continua inteira.",
+        "`reduce` percorre a lista acumulando um resultado. Ele começa em 0 e soma o total de cada pedido. Esse 0 também evita um erro quando a lista está vazia.",
+        "O `===` compara sem converter tipos e diferencia maiúsculas: `Paid` não é igual a `paid`."
+      ],
+      "steps": [
+        {
+          "text": "No Console, digite `console.table(pagos)` e aperte Enter.",
+          "image": {
+            "file": "javascript-01-tabela",
+            "alt": "Console com uma tabela de sete pedidos pagos e seus totais.",
+            "caption": "Sete pedidos pagos. Conferir as linhas antes do total é o melhor jeito de achar um filtro errado. O undefined no fim só diz que o comando não devolveu valor.",
+            "width": 1120,
+            "height": 705
+          }
+        }
       ]
     },
     {
-      "heading": "Testes pequenos que protegem a regra",
+      "heading": "Cuidado com número que é texto",
       "paragraphs": [
-        "Confira lista vazia, nenhum pedido pago, um registro com total ausente e duplicidade de id. Defina se registros inválidos geram erro ou são separados para revisão; não substitua todos por zero silenciosamente.",
-        "Escreva um resultado esperado para cada caso antes de alterar o código. Esse exercício testa a regra, não apenas se o programa executa sem exceção."
+        "Dados que vêm de arquivos e formulários costumam chegar como texto. Com texto, o sinal de mais junta em vez de somar, e nenhum erro aparece."
+      ],
+      "steps": [
+        {
+          "text": "Cole no Console a linha do quadro.",
+          "image": {
+            "file": "javascript-01-texto",
+            "alt": "Console mostrando o resultado '0150.00500.00' destacado.",
+            "caption": "Em vez de 650, saiu o texto 0150.00500.00. As aspas entregam que o resultado não é número.",
+            "width": 1120,
+            "height": 335
+          }
+        },
+        {
+          "text": "Troque `p.total` por `Number(p.total)` e rode de novo. Agora o resultado é 650."
+        }
+      ],
+      "code": "[{total:'150.00'},{total:'500.00'}].reduce((soma, p) => soma + p.total, 0)"
+    },
+    {
+      "heading": "Decida o que fazer com o que falta",
+      "paragraphs": [
+        "O pedido 108 está sem status e fica fora da receita, porque não é igual a `paid`. Isso é uma decisão, não um detalhe: avise quem lê o número que existe um pedido de R$ 75,00 a esclarecer.",
+        "Para dinheiro com centavos, lembre que `0.1 + 0.2` dá 0.30000000000000004 em JavaScript. Sistemas financeiros costumam guardar centavos inteiros e dividir por 100 só na hora de mostrar."
       ]
     }
   ],
-  "exercise": "Acrescente um pedido pago de total 25 e confira 225. Depois use uma lista vazia e confira 0. Explique o que faria com um pedido pago cujo total fosse uma string inválida.",
+  "exercise": "Calcule quanto os pedidos pagos do cliente C01 somam e o ticket médio de todos os pedidos pagos. Critério de aceite: C01 soma 360, o ticket médio fica perto de 238,57 e uma lista vazia não quebra a conta.",
   "pitfalls": [
-    "Somar texto sem validar o tipo.",
-    "Confundir const com imutabilidade profunda.",
-    "Usar média de médias sem ponderação."
+    "Somar texto e não perceber, porque não há mensagem de erro.",
+    "Esquecer o 0 no fim do reduce.",
+    "Dividir por zero ao calcular a média de uma lista vazia."
   ],
   "review": [
     {
-      "question": "filter altera o array de origem?",
-      "answer": "Não diretamente: retorna outro array. Os objetos contidos podem continuar sendo as mesmas referências."
+      "question": "filter altera a lista original?",
+      "answer": "Não. Ele devolve uma lista nova com os itens aprovados."
     },
     {
-      "question": "Por que dar 0 ao reduce?",
-      "answer": "Para definir o acumulador numérico e tratar a lista vazia sem erro de ausência de valor inicial."
+      "question": "Como perceber que um total virou texto?",
+      "answer": "No Console ele aparece entre aspas, e a soma junta os valores em vez de somar."
     }
   ],
   "references": [
     {
-      "label": "MDN — js",
+      "label": "MDN — fundamentos de JavaScript",
       "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
     }
   ],
-  "editorialStatus": "initial-release"
+  "editorialStatus": "initial-release",
+  "video": {
+    "file": "javascript-01",
+    "seconds": 93,
+    "summary": "No Console: filtrar os pedidos pagos, chegar a R$ 1.670 e reconhecer um número que virou texto."
+  }
 }
