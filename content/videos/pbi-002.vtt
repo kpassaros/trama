@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.840
+O ticket médio de Curitiba é de trezentos e sessenta e seis reais.
+
+00:00:04.840 --> 00:00:08.680
+O de Recife, cento e sessenta. E o das vendas sem cidade, noventa.
+
+00:00:09.040 --> 00:00:11.232
+A média dos três dá duzentos e cinco.
+
+00:00:11.232 --> 00:00:15.260
+Mas o Power BI mostra duzentos e trinta e oito no total. Quem errou?
+
+00:00:16.110 --> 00:00:18.342
+Para descobrir, vamos criar as medidas.
+
+00:00:18.342 --> 00:00:22.690
+No painel Dados, clique na tabela de pedidos. Depois, clique em Nova medida.
+
+00:00:23.110 --> 00:00:26.871
+Medida é uma conta com nome. Ela não fica guardada em cada linha.
+
+00:00:26.871 --> 00:00:30.170
+O Power BI calcula na hora, para cada ponto do relatório.
+
+00:00:31.020 --> 00:00:34.208
+A primeira se chama Receita, e soma a coluna de valor.
+
+00:00:34.208 --> 00:00:37.100
+Escreva a fórmula e clique no sinal de confirmar.
+
+00:00:37.500 --> 00:00:40.007
+O resultado é dois mil trezentos e cinco reais.
+
+00:00:40.007 --> 00:00:42.940
+Só que essa soma inclui pedidos pendentes e cancelados.
+
+00:00:43.790 --> 00:00:46.712
+Para ficar só com os pagos, use a função Calculate.
+
+00:00:46.712 --> 00:00:49.290
+Ela pega uma conta pronta e aplica um filtro.
+
+00:00:49.590 --> 00:00:52.313
+Aqui, a receita, com o status igual a pago.
+
+00:00:52.313 --> 00:00:54.910
+Agora são mil seiscentos e setenta reais.
+
+00:00:55.780 --> 00:00:59.712
+Faltam duas medidas. Pedidos pagos conta as linhas com status pago.
+
+00:00:59.712 --> 00:01:02.940
+Ticket médio divide a receita paga por essa quantidade.
+
+00:01:03.380 --> 00:01:05.237
+Para dividir, use a função Divide.
+
+00:01:05.237 --> 00:01:09.280
+Se não houver nenhum pedido, ela devolve vazio, em vez de mostrar um erro.
+
+00:01:10.190 --> 00:01:12.503
+Coloque tudo em uma tabela, por cidade.
+
+00:01:12.503 --> 00:01:17.190
+A fórmula é a mesma, mas o resultado muda, porque cada linha filtra uma cidade.
+
+00:01:17.370 --> 00:01:19.030
+Isso se chama contexto de filtro.
+
+00:01:19.880 --> 00:01:24.201
+E o mistério do começo? No total, o Power BI não tira a média das linhas.
+
+00:01:24.201 --> 00:01:25.740
+Ele refaz a conta inteira.
+
+00:01:26.060 --> 00:01:29.210
+Mil seiscentos e setenta reais, divididos por sete pedidos.
+
+00:01:29.210 --> 00:01:32.520
+Dá duzentos e trinta e oito e cinquenta e sete. Ninguém errou.
+
+00:01:33.370 --> 00:01:35.348
+Agora, troque cidade por status.
+
+00:01:35.348 --> 00:01:39.490
+A receita paga se repete em todas as linhas, até na dos cancelados.
+
+00:01:39.870 --> 00:01:44.570
+É que o filtro da medida entra no lugar do filtro da linha, porque os dois são sobre a mesma coluna.
+
+00:01:45.420 --> 00:01:50.940
+Sempre que criar uma medida, confira o total com um número que você já conhece, e teste por mais de uma coluna.
+
+00:01:51.340 --> 00:01:54.950
+Agora é a sua vez. Abra a aula no Trama e crie essas quatro medidas.

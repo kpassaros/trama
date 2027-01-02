@@ -3,42 +3,128 @@
   "track": "power-bi",
   "title": "Publicar com segurança: RLS, atualização e conferência",
   "level": "Aplicação intermediária",
-  "minutes": 13,
+  "minutes": 15,
   "objective": "Restringir linhas por usuário, testar a restrição e manter a atualização agendada funcionando.",
-  "intro": "Um relatório correto no seu computador ainda pode falhar em produção de duas formas silenciosas: mostrar dados para quem não deveria ver ou parar de atualizar sem ninguém notar. Esta aula trata das duas.",
-  "prerequisites": "Modelo estrela, medidas DAX e um workspace de estudo.",
+  "intro": "Um relatório correto no seu computador ainda pode falhar depois de publicado de duas formas silenciosas: mostrar dados para quem não deveria ver ou parar de atualizar sem ninguém notar. Você vai criar e testar a restrição no Power BI Desktop e, depois, preparar a atualização.",
+  "video": {
+    "file": "pbi-003",
+    "seconds": 121,
+    "summary": "Nas telas do Power BI: criar a função Equipe Recife, testar com Exibir como e saber para quem a regra vale."
+  },
+  "prerequisites": "O modelo e as medidas das aulas 1 e 2. Para publicar, uma conta do Power BI e um workspace de estudo.",
   "sections": [
     {
-      "heading": "Segurança em nível de linha começa no modelo",
+      "heading": "Crie a função de segurança no Desktop",
       "paragraphs": [
-        "Row-level security (RLS) filtra as linhas que cada pessoa enxerga. O papel é criado no Power BI Desktop, em Modelagem → Gerenciar funções, com uma expressão DAX que devolve verdadeiro ou falso por linha. As pessoas são associadas ao papel depois, no serviço, em Segurança do modelo semântico.",
-        "No RLS dinâmico, uma tabela de acesso liga o usuário à região e `USERPRINCIPALNAME()` identifica quem abriu o relatório. Monte essa tabela com o valor que a função realmente devolve, porque ele pode ser diferente do e-mail da pessoa. No editor de regras, separe os argumentos com vírgula em qualquer idioma."
+        "A segurança em nível de linha, ou RLS, filtra as linhas que cada pessoa enxerga. Você cria a regra no Power BI Desktop e, depois de publicar, associa as pessoas a ela no serviço."
       ],
-      "code": "-- Papel estático, na tabela Clientes\n[Cidade] = \"Recife\"\n\n-- Papel dinâmico, na tabela Acesso\n-- Acesso filtra Clientes por uma relação do modelo\n[UserEmail] = USERPRINCIPALNAME()"
-    },
-    {
-      "heading": "Quem o RLS não restringe",
-      "paragraphs": [
-        "RLS só vale para quem tem o papel Leitor (Viewer) no workspace. Administrador, Membro e Colaborador têm permissão de edição no modelo e continuam vendo tudo. Dar Colaborador para facilitar o acesso de alguém desfaz a restrição.",
-        "RLS esconde linhas, não colunas. Para esconder uma coluna sensível existe a segurança em nível de objeto. Quem pertence a dois papéis vê a união dos dois, e quem não está em nenhum papel de um modelo com RLS não vê dados."
+      "steps": [
+        {
+          "text": "Na guia Modelagem, clique em Gerenciar funções e depois em Novo. Dê dois cliques no nome e escreva Equipe Recife."
+        },
+        {
+          "text": "Selecione a tabela clientes e clique em Novo, na área Regras. Escolha a coluna city, a condição É Igual A e o valor Recife.",
+          "image": {
+            "file": "pbi-003-regra",
+            "alt": "Janela de papéis de segurança com a função Equipe Recife e a regra city É Igual A Recife na tabela clientes.",
+            "caption": "A regra fica em clientes, e a relação leva o filtro até pedidos.",
+            "width": 1065,
+            "height": 626
+          }
+        },
+        {
+          "text": "Clique em Alternar para o editor DAX para ver a mesma regra em código. Depois clique em Salvar e em Fechar.",
+          "image": {
+            "file": "pbi-003-regra-dax",
+            "alt": "Editor DAX da função mostrando [city] == \"Recife\".",
+            "caption": "A regra devolve verdadeiro ou falso para cada linha. Só as verdadeiras aparecem.",
+            "width": 1065,
+            "height": 400
+          }
+        }
       ]
     },
     {
-      "heading": "Teste o papel antes de compartilhar",
+      "heading": "Teste antes de publicar",
+      "steps": [
+        {
+          "text": "Ainda em Modelagem, clique em Exibir como, desmarque Nenhum e marque Equipe Recife. Confirme com OK.",
+          "image": {
+            "file": "pbi-003-exibir-como",
+            "alt": "Botão Exibir como destacado na guia Modelagem e a janela Exibir como funções com a opção Equipe Recife destacada.",
+            "caption": "Modelagem → Exibir como → Equipe Recife.",
+            "width": 940,
+            "height": 1072
+          }
+        },
+        {
+          "text": "Confira os números. Com a função, a receita paga deve ser 480,00. Sem ela, 1.670,00. Clique em Parar exibição para voltar ao normal.",
+          "image": {
+            "file": "pbi-003-teste",
+            "alt": "Faixa Exibindo agora como: Equipe Recife e a tabela mostrando só Recife, com 480,00 em 3 pedidos.",
+            "caption": "A faixa no topo avisa que você está vendo como a Equipe Recife. Curitiba e o pedido sem cadastro somem.",
+            "width": 1458,
+            "height": 346
+          }
+        },
+        {
+          "text": "Depois de publicar, abra Segurança no modelo semântico, no serviço, e adicione as pessoas à função. Ali também existe Testar como função."
+        },
+        {
+          "text": "Repita o teste com uma pessoa real que tenha o papel Leitor. O teste como função no serviço tem limites: por exemplo, não cobre relatórios paginados nem modelos DirectQuery com SSO."
+        }
+      ],
       "paragraphs": [
-        "No serviço, use Testar como função e confira o total do papel contra um valor que você já conhece. Com os dados de prática da Trama, o papel Recife deve mostrar receita paga de 480,00 e o total sem restrição deve ser 1.670,00.",
-        "Repita o teste com uma pessoa real no papel Leitor. O teste como função tem limites: por exemplo, não cobre relatórios paginados nem modelos DirectQuery com SSO."
+        "O Power BI Desktop deixa você ver o relatório como se fosse outra pessoa. Use isso antes de publicar."
       ]
     },
     {
-      "heading": "Atualização agendada também precisa de dono",
+      "heading": "Teste antes de publicar",
+      "steps": [
+        {
+          "text": "Ainda em Modelagem, clique em Exibir como, desmarque Nenhum e marque Equipe Recife. Confirme com OK.",
+          "image": {
+            "file": "pbi-003-exibir-como",
+            "alt": "Botão Exibir como destacado na guia Modelagem e a janela Exibir como funções com a opção Equipe Recife destacada.",
+            "caption": "Modelagem → Exibir como → Equipe Recife.",
+            "width": 940,
+            "height": 1072
+          }
+        },
+        {
+          "text": "Confira os números. Com a função, a receita paga deve ser 480,00. Sem ela, 1.670,00. Clique em Parar exibição para voltar ao normal.",
+          "image": {
+            "file": "pbi-003-teste",
+            "alt": "Faixa Exibindo agora como: Equipe Recife e a tabela mostrando só Recife, com 480,00 em 3 pedidos.",
+            "caption": "A faixa no topo avisa que você está vendo como a Equipe Recife. Curitiba e o pedido sem cadastro somem.",
+            "width": 1458,
+            "height": 346
+          }
+        },
+        {
+          "text": "Depois de publicar, abra Segurança no modelo semântico, no serviço, e adicione as pessoas à função. Ali também existe Testar como função."
+        }
+      ],
       "paragraphs": [
-        "No Power BI Pro são até 8 atualizações agendadas por dia; em Premium por usuário e em capacidade Premium ou Fabric, até 48. Algumas fontes precisam de gateway, principalmente as que ficam na rede da empresa.",
-        "O agendamento é desativado depois de quatro falhas seguidas, e é pausado após dois meses sem ninguém abrir um relatório do modelo. Mostre a data da última atualização no próprio relatório e defina quem consulta o histórico de atualização."
+        "Repita o teste com uma pessoa real que tenha o papel Leitor. O teste como função no serviço tem limites: por exemplo, não cobre relatórios paginados nem modelos DirectQuery com SSO."
       ]
+    },
+    {
+      "heading": "Uma regra para cada pessoa",
+      "paragraphs": [
+        "Criar uma função por cidade fica trabalhoso quando há muitas. No RLS dinâmico, uma tabela de acesso liga cada usuário à cidade dele, e `USERPRINCIPALNAME()` identifica quem abriu o relatório. Monte essa tabela com o valor que a função realmente devolve, porque ele pode ser diferente do e-mail da pessoa."
+      ],
+      "code": "-- Função dinâmica, em uma tabela acesso que você cria\n-- com as colunas user_email e city\n-- A relação precisa levar o filtro de acesso até clientes\n[user_email] = USERPRINCIPALNAME()"
+    },
+    {
+      "heading": "Uma regra para cada pessoa",
+      "paragraphs": [
+        "Criar uma função por cidade fica trabalhoso quando há muitas. No RLS dinâmico, uma tabela de acesso liga cada usuário à cidade dele, e `USERPRINCIPALNAME()` identifica quem abriu o relatório. Monte essa tabela com o valor que a função realmente devolve, porque ele pode ser diferente do e-mail da pessoa."
+      ],
+      "code": "-- Função dinâmica, em uma tabela acesso que você cria\n-- com as colunas user_email e city\n-- A relação precisa levar o filtro de acesso até clientes\n[user_email] = USERPRINCIPALNAME()"
     }
   ],
-  "exercise": "Crie um papel para a cidade Recife no modelo com clientes e pedidos de prática. Critério de aceite: receita paga de 480,00 com o papel e 1.670,00 sem ele, usando uma linha por pedido. Depois escreva, em três linhas, quem recebe aviso de falha, onde está a credencial e o que fazer se o agendamento for desativado.",
+  "exercise": "Crie a função Equipe Recife no seu arquivo. Critério de aceite: receita paga de 480,00 com a função e 1.670,00 sem ela. Depois escreva, em três linhas, quem recebe aviso de falha, onde está a credencial e o que fazer se o agendamento for desativado.",
   "pitfalls": [
     "Dar o papel Colaborador a quem deveria ver só uma região.",
     "Testar o RLS apenas com a própria conta de administrador.",

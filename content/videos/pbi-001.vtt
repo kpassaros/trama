@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:04.201
+O primeiro pedido desta loja vale cento e cinquenta reais.
+
+00:00:04.201 --> 00:00:06.960
+Mas, no Power BI, ele apareceu valendo quinze mil.
+
+00:00:07.220 --> 00:00:08.275
+O arquivo está certo.
+
+00:00:08.275 --> 00:00:13.600
+Nesta aula, vamos importar os dados da loja e corrigir esse valor, antes que ele vire um relatório errado.
+
+00:00:14.450 --> 00:00:18.550
+Na Página Inicial, clique em Obter dados e escolha Web.
+
+00:00:18.890 --> 00:00:22.809
+Cole o endereço do arquivo de pedidos, que está no texto da aula, e confirme.
+
+00:00:22.809 --> 00:00:24.030
+Não precisa baixar nada.
+
+00:00:24.880 --> 00:00:28.768
+O Power BI mostra uma prévia. Repare na última coluna:
+
+00:00:28.768 --> 00:00:31.360
+quinze mil, oito mil, cinquenta mil.
+
+00:00:31.680 --> 00:00:34.187
+O arquivo usa ponto para separar os centavos.
+
+00:00:34.187 --> 00:00:37.976
+E o programa, em português, leu esse ponto como separador de milhar.
+
+00:00:37.976 --> 00:00:41.040
+Então, em vez de carregar, clique em Transformar Dados.
+
+00:00:41.890 --> 00:00:44.389
+No editor, apague a etapa Tipo Alterado.
+
+00:00:44.389 --> 00:00:49.450
+Depois, clique no ícone de tipo da coluna de valor e escolha Usando a Localidade.
+
+00:00:49.730 --> 00:00:53.058
+Selecione Número decimal fixo e Inglês, Estados Unidos.
+
+00:00:53.058 --> 00:00:56.810
+É assim que você conta ao programa como o arquivo foi escrito.
+
+00:00:57.660 --> 00:01:00.720
+Pronto. O pedido voltou a valer cento e cinquenta reais.
+
+00:01:00.880 --> 00:01:03.181
+E a correção ficou guardada como uma etapa.
+
+00:01:03.181 --> 00:01:06.660
+Quando os dados forem atualizados, ela acontece de novo, sozinha.
+
+00:01:07.530 --> 00:01:08.377
+Outro cuidado.
+
+00:01:08.377 --> 00:01:12.370
+O pedido cento e nove aparece duas vezes, com as linhas idênticas.
+
+00:01:12.610 --> 00:01:17.782
+Selecione a coluna do código, abra Remover Linhas e escolha Remover Duplicadas.
+
+00:01:17.782 --> 00:01:19.550
+De doze linhas, ficam onze.
+
+00:01:20.460 --> 00:01:24.030
+Traga também clientes e itens, e clique em Fechar e Aplicar.
+
+00:01:24.030 --> 00:01:27.540
+Na exibição de modelo, o Power BI já ligou as três tabelas.
+
+00:01:27.800 --> 00:01:31.783
+O asterisco marca o lado que se repete. O número um marca o lado único.
+
+00:01:31.783 --> 00:01:34.140
+E o filtro caminha do um para o asterisco.
+
+00:01:35.010 --> 00:01:37.448
+E por que não juntar tudo em uma tabela só?
+
+00:01:37.448 --> 00:01:42.890
+Porque um pedido com dois produtos ocuparia duas linhas, e o valor dele seria somado duas vezes.
+
+00:01:43.150 --> 00:01:49.470
+A receita paga pularia de mil seiscentos e setenta para dois mil seiscentos e trinta, sem nenhuma venda nova.
+
+00:01:50.420 --> 00:01:53.485
+Com o modelo pronto, dá para ver a receita por cidade.
+
+00:01:53.485 --> 00:01:56.380
+Mas aparece uma barra em branco, com noventa reais.
+
+00:01:56.800 --> 00:02:00.396
+É o pedido cento e sete. O cliente dele não está no cadastro.
+
+00:02:00.396 --> 00:02:02.460
+Não esconda essa barra. Investigue.
+
+00:02:03.310 --> 00:02:04.923
+Antes de seguir, confira:
+
+00:02:04.923 --> 00:02:08.730
+onze pedidos, e o primeiro valendo cento e cinquenta reais.
+
+00:02:09.130 --> 00:02:13.530
+Agora é a sua vez. Abra a aula no Trama e monte o modelo da loja.

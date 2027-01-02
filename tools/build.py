@@ -22,6 +22,13 @@ def validate(tracks,lessons,refs):
             for block in section.get('codeBlocks', []):
                 if not block.get('code') or not block.get('language') or not block.get('label'):
                     raise ValueError('Bloco precisa de code, language e label: '+l['id'])
+            for step in section.get('steps', []):
+                if not step.get('text'): raise ValueError('Passo precisa de text: '+l['id'])
+            for image in [section.get('image')]+[x.get('image') for x in section.get('steps', [])]:
+                if not image: continue
+                if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',image.get('file','')) or not image.get('alt') or not image.get('caption') or not all(isinstance(image.get(k),int) for k in ('width','height')):
+                    raise ValueError('Imagem precisa de file, alt, caption, width e height: '+l['id'])
+                if not (ROOT/'content/imagens'/f"{image['file']}.webp").is_file(): raise ValueError(f"Falta content/imagens/{image['file']}.webp")
         if l.get('video'):
             v=l['video']
             if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',v.get('file','')) or not v.get('summary') or not isinstance(v.get('seconds'),int):
@@ -88,6 +95,7 @@ def build():
         encoded.unlink()
     shutil.copytree(ROOT/'content/data',OUT/'dados',dirs_exist_ok=True)
     if (ROOT/'content/videos').is_dir(): shutil.copytree(ROOT/'content/videos',OUT/'videos',dirs_exist_ok=True)
+    if (ROOT/'content/imagens').is_dir(): shutil.copytree(ROOT/'content/imagens',OUT/'imagens',dirs_exist_ok=True)
     if (ROOT/'docs').exists():
         shutil.copytree(ROOT/'docs',OUT/'docs',dirs_exist_ok=True)
         for encoded in (OUT/'docs').rglob('*.base64'):

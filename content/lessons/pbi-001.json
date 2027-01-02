@@ -1,56 +1,215 @@
 {
   "id": "pbi-001",
   "track": "power-bi",
-  "title": "Modelo semântico: tabelas, relações e granularidade",
+  "title": "Do arquivo ao modelo: importar, limpar e relacionar",
   "level": "Fundamentos",
-  "minutes": 11,
-  "objective": "Modelar dimensões e fatos para que filtros e totais tenham significado.",
-  "intro": "Um relatório consistente começa antes dos visuais. O modelo precisa explicitar o que cada fato representa, qual chave liga dimensões e fatos e como os filtros fluem. Um visual bonito não corrige duplicidades, relações ambíguas ou mistura de granularidades.",
-  "prerequisites": "Nenhum.",
+  "minutes": 18,
+  "objective": "Importar três tabelas no Power BI Desktop, corrigir os tipos, remover a linha repetida e conferir as relações do modelo.",
+  "intro": "Nesta aula você monta, no Power BI Desktop, o modelo de uma loja com pedidos, clientes e itens. As telas são do programa em português, com os mesmos dados de prática que você vai usar. Os destaques em roxo mostram onde clicar ou o que conferir.",
+  "video": {
+    "file": "pbi-001",
+    "seconds": 140,
+    "summary": "Nas telas do Power BI: importar pela Web, corrigir o valor que virou 15000, remover a duplicada e conferir as relações."
+  },
+  "prerequisites": "Power BI Desktop instalado (gratuito, pela Microsoft Store). Não precisa entrar com conta.",
   "sections": [
     {
-      "heading": "Fato e dimensão respondem perguntas diferentes",
+      "heading": "Importe a tabela de pedidos",
       "paragraphs": [
-        "Tabela fato costuma registrar eventos/medidas em granularidade definida; dimensão descreve entidades usadas para filtrar e agrupar. O desenho estrela é um ponto de partida frequente, não receita universal; valide a realidade dos dados."
+        "Os arquivos de prática ficam na internet, então o Power BI pode lê-los direto do endereço, sem baixar nada."
+      ],
+      "steps": [
+        {
+          "text": "Na guia Página Inicial, clique em Obter dados e escolha Web.",
+          "image": {
+            "file": "pbi-001-obter-dados",
+            "alt": "Menu Obter dados aberto na guia Página Inicial do Power BI Desktop, com a opção Web destacada.",
+            "caption": "Página Inicial → Obter dados → Web.",
+            "width": 1280,
+            "height": 948
+          }
+        },
+        {
+          "text": "Cole o endereço `https://kpassaros.github.io/trama/dados/pedidos.csv` e clique em OK. Se o programa perguntar como acessar, deixe Anônimo e clique em Conectar.",
+          "image": {
+            "file": "pbi-001-endereco",
+            "alt": "Janela Da Web com o endereço do arquivo pedidos.csv preenchido no campo URL.",
+            "caption": "O arquivo é público, por isso o acesso é anônimo.",
+            "width": 1056,
+            "height": 328
+          }
+        },
+        {
+          "text": "Olhe a prévia antes de carregar. O pedido 101 vale 150,00, mas aparece como 15000. Clique em Transformar Dados, e não em Carregar.",
+          "image": {
+            "file": "pbi-001-previa",
+            "alt": "Prévia de pedidos.csv. A coluna total_amount mostra 15000, 8000 e 50000, e o botão Transformar Dados está destacado.",
+            "caption": "O arquivo usa ponto nos centavos (150.00). Com o Power BI em português, o ponto foi lido como separador de milhar.",
+            "width": 1752,
+            "height": 1312
+          }
+        }
       ]
     },
     {
-      "heading": "Relações mudam as medidas",
+      "heading": "Corrija os valores com a localidade certa",
       "paragraphs": [
-        "Chaves únicas nas dimensões e relações com cardinalidade apropriada ajudam a propagar filtros de modo previsível. Relação muitos-para-muitos e filtro bidirecional podem ser válidos, mas aumentam ambiguidade e exigem teste."
+        "O Editor do Power Query abre com a lista Etapas Aplicadas à direita. Cada etapa transforma a tabela, na ordem, e pode ser apagada ou refeita. O arquivo original nunca muda."
+      ],
+      "steps": [
+        {
+          "text": "Em Etapas Aplicadas, selecione Tipo Alterado e aperte Delete. Os valores voltam a ser texto, como estão no arquivo: 150.00."
+        },
+        {
+          "text": "Clique no ícone ABC, à esquerda do nome total_amount, e escolha Usando a Localidade.",
+          "image": {
+            "file": "pbi-001-menu-tipo",
+            "alt": "Lista de tipos da coluna total_amount aberta no Power Query, com Usando a Localidade destacado no fim.",
+            "caption": "Usando a Localidade é a última opção da lista de tipos.",
+            "width": 1015,
+            "height": 365
+          }
+        },
+        {
+          "text": "Em Tipo de Dados, escolha Número decimal fixo. Em Localidade, escolha Inglês (Estados Unidos). Confirme com OK.",
+          "image": {
+            "file": "pbi-001-localidade",
+            "alt": "Janela Alterar Tipo com Localidade com Número decimal fixo e Inglês (Estados Unidos) selecionados.",
+            "caption": "O exemplo 2,100.50 na própria janela confirma que o ponto será lido como centavos.",
+            "width": 1272,
+            "height": 620
+          }
+        },
+        {
+          "text": "Clique no ícone ABC de order_date e escolha Data. Depois, faça o mesmo em order_id e escolha Número Inteiro.",
+          "image": {
+            "file": "pbi-001-valores-certos",
+            "alt": "Tabela pedidos com total_amount mostrando 150,00, 80,00 e 500,00, e a etapa Tipo Alterado com Localidade na lista.",
+            "caption": "Agora o pedido 101 vale 150,00. A correção virou uma etapa e vale também para as próximas atualizações.",
+            "width": 1403,
+            "height": 292
+          }
+        }
       ]
     },
     {
-      "heading": "Reconcilie antes de publicar",
+      "heading": "Remova o pedido repetido",
       "paragraphs": [
-        "Confira linhas, chaves, nulos, datas, filtros e totais contra a origem. Declare atualização, população e regra de cada KPI. RLS protege consumo por identidade/permissão configurada; não esconda coluna como substituto de segurança."
+        "O pedido 109 aparece duas vezes, com as duas linhas idênticas. Se ficar assim, a receita soma 210,00 a mais. Antes de remover uma repetição nos seus dados, confira se as linhas são mesmo iguais: duas linhas com o mesmo código e valores diferentes pedem investigação."
+      ],
+      "steps": [
+        {
+          "text": "Clique no título da coluna order_id para selecioná-la. Depois abra Remover Linhas e escolha Remover Duplicadas. A tabela passa de 12 para 11 linhas.",
+          "image": {
+            "file": "pbi-001-duplicadas",
+            "alt": "Menu Remover Linhas aberto com Remover Duplicadas destacado. O pedido 109 aparece nas linhas 9 e 10.",
+            "caption": "O pedido 109 está nas linhas 9 e 10. A comparação usa só a coluna selecionada.",
+            "width": 1065,
+            "height": 405
+          }
+        }
       ]
+    },
+    {
+      "heading": "Traga clientes e itens",
+      "paragraphs": [
+        "Ainda no Power Query, use Nova Fonte → Web para trazer as outras duas tabelas."
+      ],
+      "steps": [
+        {
+          "text": "Importe `https://kpassaros.github.io/trama/dados/clientes.csv`. Como todas as colunas são texto, o programa não reconhece os títulos. Clique em Usar a Primeira Linha como Cabeçalho.",
+          "image": {
+            "file": "pbi-001-cabecalho",
+            "alt": "Tabela clientes com colunas chamadas Column1 a Column4 e os títulos verdadeiros na primeira linha.",
+            "caption": "Os títulos estão na linha 1. O botão destacado os leva para o lugar certo.",
+            "width": 1165,
+            "height": 290
+          }
+        },
+        {
+          "text": "Importe `https://kpassaros.github.io/trama/dados/itens.csv` e corrija unit_price do mesmo jeito que total_amount: apague Tipo Alterado, use a localidade Inglês (Estados Unidos) e defina order_id e quantity como Número Inteiro."
+        },
+        {
+          "text": "Clique em Fechar e Aplicar, no canto esquerdo da Página Inicial."
+        }
+      ]
+    },
+    {
+      "heading": "Confira as relações",
+      "paragraphs": [
+        "O Power BI procura colunas com o mesmo nome e cria as relações sozinho. Ele acerta neste caso, mas pode errar em outros, então sempre confira."
+      ],
+      "steps": [
+        {
+          "text": "Abra a Exibição de modelo, o terceiro ícone da barra à esquerda.",
+          "image": {
+            "file": "pbi-001-modelo",
+            "alt": "Modelo com as tabelas itens, pedidos e clientes ligadas por duas relações de muitos para um.",
+            "caption": "O asterisco marca o lado que repete, e o 1 marca o lado único. A seta mostra para onde o filtro caminha.",
+            "width": 1440,
+            "height": 420
+          }
+        },
+        {
+          "text": "Clique em Gerenciar relações, abra os três pontos da linha pedidos e clientes e escolha Editar.",
+          "image": {
+            "file": "pbi-001-relacao",
+            "alt": "Janela Editar relacionamento entre pedidos e clientes pela coluna customer_id, com cardinalidade Muitos para um e direção Único.",
+            "caption": "Muitos pedidos para um cliente, com filtro em um só sentido. Clique em Cancelar para sair sem mudar nada.",
+            "width": 1372,
+            "height": 1550
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Por que não juntar tudo em uma tabela só",
+      "paragraphs": [
+        "Pedidos e clientes respondem perguntas diferentes. Pedidos é uma tabela fato: registra acontecimentos, uma linha por pedido. Clientes é uma dimensão: descreve quem comprou e serve para filtrar e agrupar.",
+        "Itens também é fato, mas com outra granularidade: uma linha por produto dentro do pedido. Se você mesclar itens em pedidos, o total do pedido se repete para cada produto, e a receita paga pula de 1.670,00 para 2.630,00. Mantendo as tabelas separadas e relacionadas, cada valor é somado uma vez."
+      ],
+      "image": {
+        "file": "pbi-001-grafico",
+        "alt": "Gráfico de colunas com a receita paga por cidade: Curitiba 1.100, Recife 480 e Em branco 90.",
+        "caption": "Com o modelo pronto, a cidade vem de clientes e a receita vem de pedidos. A barra Em branco é o pedido 107: o cliente C09 não existe na tabela clientes. Você cria a medida Receita paga na próxima aula.",
+        "width": 1425,
+        "height": 498
+      }
     }
   ],
-  "exercise": "Desenhe um modelo mínimo para eventos de pedidos, clientes, produtos e calendário. Anote granularidade, chaves e direção esperada de filtro. Não publique dados corporativos reais em workspace de teste.",
+  "exercise": "Monte o modelo com as três tabelas. Critério de aceite: pedidos com 11 linhas, pedido 101 valendo 150,00, clientes com 5 linhas, itens com 17 linhas e duas relações de muitos para um com filtro em um só sentido. Salve o arquivo, porque ele será usado nas duas próximas aulas.",
   "pitfalls": [
-    "Juntar duas tabelas fato de granularidade diferente sem agregação explícita.",
-    "Ativar filtros bidirecionais para “consertar” qualquer relacionamento.",
-    "Tratar um visual como prova de que os totais reconciliam."
+    "Clicar em Carregar sem olhar a prévia e levar 15000 no lugar de 150,00.",
+    "Mesclar tabelas de granularidades diferentes e somar o mesmo pedido várias vezes.",
+    "Aceitar as relações automáticas sem conferir as colunas e a direção do filtro.",
+    "Ativar filtro nos dois sentidos para “consertar” um relacionamento."
   ],
   "review": [
     {
-      "question": "Por que registrar a granularidade da fato?",
-      "answer": "Para saber o que uma linha significa e evitar somas/contagens inválidas."
+      "question": "Por que 150.00 virou 15000?",
+      "answer": "O Power BI em português leu o ponto como separador de milhar. Usando a Localidade informa que o arquivo segue o padrão inglês."
     },
     {
-      "question": "RLS é equivalente a esconder um campo?",
-      "answer": "Não; segurança depende de roles e identidades configuradas e testadas."
+      "question": "O que significam o asterisco e o 1 na relação?",
+      "answer": "O asterisco fica no lado em que a chave se repete, como pedidos. O 1 fica no lado em que ela é única, como clientes."
+    },
+    {
+      "question": "De onde vem a barra Em branco do gráfico?",
+      "answer": "De um pedido cujo cliente não existe na tabela clientes. É um problema de cadastro a investigar, não um erro do gráfico."
     }
   ],
   "references": [
     {
-      "label": "Microsoft Learn — Power BI",
-      "url": "https://learn.microsoft.com/en-us/power-bi/"
+      "label": "Microsoft Learn — relações no Power BI Desktop",
+      "url": "https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-create-and-manage-relationships"
     },
     {
-      "label": "Microsoft Learn — referência DAX",
-      "url": "https://learn.microsoft.com/en-us/dax/"
+      "label": "Microsoft Learn — esquema estrela no Power BI",
+      "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema"
+    },
+    {
+      "label": "Microsoft Learn — tipos de dados no Power Query",
+      "url": "https://learn.microsoft.com/en-us/power-query/data-types"
     }
   ]
 }
